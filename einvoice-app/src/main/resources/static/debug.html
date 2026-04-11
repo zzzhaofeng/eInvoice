@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发票解析调试台</title>
+    <style>
+        :root {
+            --bg: #f3f5f7;
+            --panel: #ffffff;
+            --border: #d8dee6;
+            --border-strong: #b8c3cf;
+            --text: #1f2933;
+            --muted: #5b6877;
+            --accent: #1e4f7a;
+            --accent-soft: #e8f0f7;
+            --danger: #b42318;
+            --danger-soft: #fff1f1;
+            --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, rgba(30, 79, 122, 0.08), transparent 28%),
+                linear-gradient(180deg, #f7f9fb 0%, #eef2f6 100%);
+            color: var(--text);
+            font: 14px/1.6 "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+        }
+
+        .page {
+            width: min(1120px, calc(100vw - 32px));
+            margin: 32px auto;
+            display: grid;
+            gap: 20px;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid rgba(184, 195, 207, 0.7);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .upload-panel {
+            padding: 28px;
+        }
+
+        .title {
+            margin: 0 0 6px;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .subtitle {
+            margin: 0 0 22px;
+            color: var(--muted);
+        }
+
+        .dropzone {
+            display: grid;
+            gap: 14px;
+            justify-items: center;
+            padding: 30px 20px;
+            border: 1.5px dashed var(--border-strong);
+            border-radius: 16px;
+            background: linear-gradient(180deg, #fcfdff 0%, #f6f9fc 100%);
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+            text-align: center;
+        }
+
+        .dropzone.dragover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            transform: translateY(-1px);
+        }
+
+        .dropzone strong {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .dropzone span {
+            color: var(--muted);
+        }
+
+        .file-meta {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-top: 16px;
+        }
+
+        .option-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: #fbfcfd;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .option-toggle input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+        }
+
+        .option-note {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .button {
+            appearance: none;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            padding: 10px 18px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .button.primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .button.primary:hover:not(:disabled) {
+            background: #173f62;
+        }
+
+        .button.ghost {
+            background: #fff;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .button.ghost:hover:not(:disabled) {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .button.tab {
+            background: transparent;
+            color: var(--muted);
+            border-color: transparent;
+        }
+
+        .button.tab.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-color: rgba(30, 79, 122, 0.12);
+        }
+
+        .button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .hidden-input {
+            display: none;
+        }
+
+        .result-panel {
+            padding: 20px 22px 22px;
+        }
+
+        .status-bar {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .status-item {
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #fbfcfd;
+        }
+
+        .status-item strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-item span {
+            display: block;
+            min-height: 22px;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .error-box {
+            display: none;
+            margin-bottom: 14px;
+            padding: 12px 14px;
+            border: 1px solid rgba(180, 35, 24, 0.15);
+            border-radius: 14px;
+            background: var(--danger-soft);
+            color: var(--danger);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .error-box.show {
+            display: block;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .tabs,
+        .json-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .json-meta {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .json-box {
+            margin: 0;
+            min-height: 480px;
+            max-height: 72vh;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #101923;
+            color: #dde7f1;
+            padding: 18px;
+            font: 13px/1.7 Consolas, "Courier New", monospace;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .empty {
+            color: #89a1b5;
+        }
+
+        @media (max-width: 920px) {
+            .status-bar,
+            .json-meta {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page {
+                width: min(100vw - 20px, 100%);
+                margin: 10px auto 18px;
+            }
+
+            .upload-panel,
+            .result-panel {
+                padding: 18px;
+            }
+
+            .status-bar,
+            .json-meta {
+                grid-template-columns: 1fr;
+            }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <section class="panel upload-panel">
+        <h1 class="title">发票解析调试台</h1>
+        <p class="subtitle">上传 PDF / OFD / XML 文件后，默认先返回票面数据。诊断数据和校验结果按需加载。</p>
+
+        <label id="dropzone" class="dropzone" for="fileInput">
+            <strong>上传发票文件</strong>
+            <span>点击选择文件，或将文件拖拽到此处</span>
+            <span id="fileMeta" class="file-meta">尚未选择文件</span>
+        </label>
+        <input id="fileInput" class="hidden-input" type="file" accept=".pdf,.ofd,.xml">
+
+        <div class="options">
+            <label class="option-toggle">
+                <input id="diagnosticsSwitch" type="checkbox">
+                <span>解析时附带诊断</span>
+            </label>
+            <label class="option-toggle">
+                <input id="validationSwitch" type="checkbox">
+                <span>解析后自动校验</span>
+            </label>
+            <span class="option-note">默认关闭。关闭时速度更快，需要时仍可通过下方页签手动加载。</span>
+        </div>
+
+        <div class="actions">
+            <button id="parseButton" class="button primary" type="button">开始解析</button>
+            <button id="clearButton" class="button ghost" type="button">清空</button>
+            <button id="chooseButton" class="button ghost" type="button">选择文件</button>
+        </div>
+    </section>
+
+    <section class="panel result-panel">
+        <div class="status-bar">
+            <div class="status-item"><strong>当前文件</strong><span id="metaFile">--</span></div>
+            <div class="status-item"><strong>票种</strong><span id="metaType">--</span></div>
+            <div class="status-item"><strong>主链</strong><span id="metaMode">--</span></div>
+            <div class="status-item"><strong>状态</strong><span id="metaStatus">等待解析</span></div>
+        </div>
+
+        <div id="errorBox" class="error-box"></div>
+
+        <div class="toolbar">
+            <div class="tabs">
+                <button class="button tab active" data-view="invoice-json" type="button">票面数据 JSON</button>
+                <button class="button tab" data-view="diagnostics-json" type="button">诊断 JSON</button>
+                <button class="button tab" data-view="validation-json" type="button">校验结果 JSON</button>
+            </div>
+            <div class="json-actions">
+                <button id="copyButton" class="button ghost" type="button">复制当前 JSON</button>
+                <button id="downloadButton" class="button ghost" type="button">下载当前 JSON</button>
+                <button id="busyBadge" class="button ghost" type="button" disabled>空闲</button>
+            </div>
+        </div>
+
+        <div class="json-meta">
+            <div class="status-item"><strong>当前视图</strong><span id="jsonMetaView">票面数据 JSON</span></div>
+            <div class="status-item"><strong>当前文件</strong><span id="jsonMetaFile">--</span></div>
+            <div class="status-item"><strong>当前票种</strong><span id="jsonMetaType">--</span></div>
+            <div class="status-item"><strong>当前耗时</strong><span id="jsonMetaDuration">--</span></div>
+        </div>
+
+        <pre id="jsonView" class="json-box"><span class="empty">{
+  "message": "等待解析结果"
+}</span></pre>
+    </section>
+</div>
+
+<script>
+(() => {
+    const state = {
+        file: null,
+        parseResponse: null,
+        validationResponse: null,
+        view: "invoice-json",
+        options: {
+            includeDiagnostics: false,
+            autoValidation: false
+        },
+        busy: false,
+        busyLabel: "",
+        durations: {
+            parse: "--",
+            diagnostics: "--",
+            validation: "--"
+        },
+        error: "",
+        parseSucceeded: false,
+        validationSucceeded: false
+    };
+
+    const el = {
+        fileInput: document.getElementById("fileInput"),
+        dropzone: document.getElementById("dropzone"),
+        fileMeta: document.getElementById("fileMeta"),
+        parseButton: document.getElementById("parseButton"),
+        clearButton: document.getElementById("clearButton"),
+        chooseButton: document.getElementById("chooseButton"),
+        diagnosticsSwitch: document.getElementById("diagnosticsSwitch"),
+        validationSwitch: document.getElementById("validationSwitch"),
+        busyBadge: document.getElementById("busyBadge"),
+        metaFile: document.getElementById("metaFile"),
+        metaType: document.getElementById("metaType"),
+        metaMode: document.getElementById("metaMode"),
+        metaStatus: document.getElementById("metaStatus"),
+        errorBox: document.getElementById("errorBox"),
+        jsonMetaView: document.getElementById("jsonMetaView"),
+        jsonMetaFile: document.getElementById("jsonMetaFile"),
+        jsonMetaType: document.getElementById("jsonMetaType"),
+        jsonMetaDuration: document.getElementById("jsonMetaDuration"),
+        jsonView: document.getElementById("jsonView"),
+        copyButton: document.getElementById("copyButton"),
+        downloadButton: document.getElementById("downloadButton"),
+        tabs: Array.from(document.querySelectorAll(".tab"))
+    };
+
+    bind();
+    render();
+
+    function bind() {
+        el.fileInput.addEventListener("change", event => {
+            state.file = event.target.files[0] || null;
+            render();
+        });
+
+        el.parseButton.addEventListener("click", parseFile);
+        el.clearButton.addEventListener("click", clearState);
+        el.chooseButton.addEventListener("click", () => el.fileInput.click());
+        el.copyButton.addEventListener("click", copyCurrentJson);
+        el.downloadButton.addEventListener("click", downloadCurrentJson);
+        el.diagnosticsSwitch.addEventListener("change", event => {
+            state.options.includeDiagnostics = Boolean(event.target.checked);
+            render();
+        });
+        el.validationSwitch.addEventListener("change", event => {
+            state.options.autoValidation = Boolean(event.target.checked);
+            render();
+        });
+
+        el.tabs.forEach(button => {
+            button.addEventListener("click", async () => {
+                await openView(button.dataset.view);
+            });
+        });
+
+        ["dragenter", "dragover"].forEach(name => {
+            el.dropzone.addEventListener(name, event => {
+                event.preventDefault();
+                el.dropzone.classList.add("dragover");
+            });
+        });
+
+        ["dragleave", "drop"].forEach(name => {
+            el.dropzone.addEventListener(name, event => {
+                event.preventDefault();
+                el.dropzone.classList.remove("dragover");
+            });
+        });
+
+        el.dropzone.addEventListener("drop", event => {
+            const file = event.dataTransfer && event.dataTransfer.files ? event.dataTransfer.files[0] : null;
+            if (!file) {
+                return;
+            }
+            el.fileInput.files = event.dataTransfer.files;
+            state.file = file;
+            render();
+        });
+    }
+
+    async function parseFile() {
+        if (!state.file || state.busy) {
+            return;
+        }
+
+        const includeDiagnostics = state.options.includeDiagnostics;
+        const autoValidation = state.options.autoValidation;
+
+        state.busy = true;
+        state.busyLabel = includeDiagnostics ? "解析中（含诊断）" : "解析中";
+        state.error = "";
+        state.view = "invoice-json";
+        state.parseResponse = null;
+        state.validationResponse = null;
+        state.parseSucceeded = false;
+        state.validationSucceeded = false;
+        state.durations.parse = "--";
+        state.durations.diagnostics = "--";
+        state.durations.validation = "--";
+        render();
+
+        try {
+            const parseStartedAt = performance.now();
+            state.parseResponse = await requestParse(includeDiagnostics);
+            const parseElapsed = `${Math.round(performance.now() - parseStartedAt)} ms`;
+            state.parseSucceeded = true;
+            state.durations.parse = parseElapsed;
+            if (includeDiagnostics) {
+                state.durations.diagnostics = parseElapsed;
+            }
+
+            if (autoValidation) {
+                state.busyLabel = "校验中";
+                render();
+                const validationStartedAt = performance.now();
+                state.validationResponse = await requestValidation(state.parseResponse.invoice);
+                state.validationSucceeded = true;
+                state.durations.validation = `${Math.round(performance.now() - validationStartedAt)} ms`;
+            }
+        } catch (error) {
+            if (error && error.payload) {
+                state.validationResponse = error.payload;
+            }
+            state.error = error instanceof Error ? error.message : String(error);
+        } finally {
+            state.busy = false;
+            state.busyLabel = "";
+            render();
+        }
+    }
+
+    async function openView(view) {
+        state.view = view;
+        render();
+
+        if (!state.parseResponse || state.busy) {
+            return;
+        }
+
+        if (view === "diagnostics-json" && !hasDiagnostics()) {
+            await loadDiagnostics();
+            return;
+        }
+
+        if (view === "validation-json" && !state.validationResponse) {
+            await loadValidation();
+        }
+    }
+
+    async function loadDiagnostics() {
+        if (!state.file || state.busy || hasDiagnostics()) {
+            return;
+        }
+
+        state.busy = true;
+        state.busyLabel = "加载诊断中";
+        state.error = "";
+        render();
+
+        const startedAt = performance.now();
+        try {
+            // 诊断信息按需加载，避免首页等待叠加额外请求。
+            state.parseResponse = await requestParse(true);
+            state.parseSucceeded = true;
+        } catch (error) {
+            state.error = error instanceof Error ? error.message : String(error);
+        } finally {
+            state.busy = false;
+            state.busyLabel = "";
+            state.durations.diagnostics = `${Math.round(performance.now() - startedAt)} ms`;
+            render();
+        }
+    }
+
+    async function loadValidation() {
+        if (!state.parseResponse || state.busy || state.validationResponse) {
+            return;
+        }
+
+        state.busy = true;
+        state.busyLabel = "校验中";
+        state.error = "";
+        render();
+
+        const startedAt = performance.now();
+        try {
+            state.validationResponse = await requestValidation(state.parseResponse.invoice);
+            state.validationSucceeded = true;
+        } catch (error) {
+            if (error && error.payload) {
+                state.validationResponse = error.payload;
+            }
+            state.validationSucceeded = false;
+            state.error = error instanceof Error ? error.message : String(error);
+        } finally {
+            state.busy = false;
+            state.busyLabel = "";
+            state.durations.validation = `${Math.round(performance.now() - startedAt)} ms`;
+            render();
+        }
+    }
+
+    function clearState() {
+        state.file = null;
+        state.parseResponse = null;
+        state.validationResponse = null;
+        state.view = "invoice-json";
+        state.busy = false;
+        state.busyLabel = "";
+        state.durations.parse = "--";
+        state.durations.diagnostics = "--";
+        state.durations.validation = "--";
+        state.error = "";
+        state.parseSucceeded = false;
+        state.validationSucceeded = false;
+        el.fileInput.value = "";
+        render();
+    }
+
+    async function copyCurrentJson() {
+        if (!state.parseResponse) {
+            return;
+        }
+        await navigator.clipboard.writeText(JSON.stringify(currentViewData(), null, 2));
+    }
+
+    function downloadCurrentJson() {
+        if (!state.parseResponse) {
+            return;
+        }
+        const blob = new Blob([JSON.stringify(currentViewData(), null, 2)], {
+            type: "application/json;charset=utf-8"
+        });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = `${state.file ? state.file.name : "invoice"}.${state.view}.json`;
+        anchor.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function render() {
+        el.fileMeta.textContent = state.file
+                ? `文件：${state.file.name} | 大小：${(state.file.size / 1024).toFixed(1)} KB`
+                : "尚未选择文件";
+        el.busyBadge.textContent = state.busy ? state.busyLabel : "空闲";
+        el.parseButton.disabled = !state.file || state.busy;
+        el.clearButton.disabled = state.busy;
+        el.chooseButton.disabled = state.busy;
+        el.diagnosticsSwitch.disabled = state.busy;
+        el.validationSwitch.disabled = state.busy;
+        el.diagnosticsSwitch.checked = state.options.includeDiagnostics;
+        el.validationSwitch.checked = state.options.autoValidation;
+        el.copyButton.disabled = !state.parseResponse || state.busy;
+        el.downloadButton.disabled = !state.parseResponse || state.busy;
+
+        const invoice = parseInvoice();
+        const metadata = diagnosticsMetadata();
+
+        el.metaFile.textContent = state.file ? state.file.name : "--";
+        el.metaType.textContent = readValue(invoice, "documentInfo.invoiceTypeName") || "--";
+        el.metaMode.textContent = metadata.extractionMode || "--";
+        el.metaStatus.textContent = statusText();
+
+        el.jsonMetaView.textContent = currentViewLabel();
+        el.jsonMetaFile.textContent = state.file ? state.file.name : "--";
+        el.jsonMetaType.textContent = readValue(invoice, "documentInfo.invoiceTypeName") || "--";
+        el.jsonMetaDuration.textContent = currentDuration();
+
+        el.errorBox.classList.toggle("show", Boolean(state.error));
+        el.errorBox.textContent = state.error;
+
+        el.tabs.forEach(button => {
+            button.classList.toggle("active", button.dataset.view === state.view);
+        });
+
+        el.jsonView.textContent = JSON.stringify(currentViewData(), null, 2);
+    }
+
+    function currentViewData() {
+        if (state.view === "diagnostics-json") {
+            return hasDiagnostics()
+                    ? state.parseResponse.diagnostics
+                    : { message: state.busy ? "诊断数据加载中" : "当前还没有诊断数据" };
+        }
+        if (state.view === "validation-json") {
+            return state.validationResponse || { message: state.busy ? "校验结果加载中" : "当前还没有校验结果" };
+        }
+        return parseInvoice() || { message: "当前还没有票面数据" };
+    }
+
+    function currentViewLabel() {
+        if (state.view === "diagnostics-json") {
+            return "诊断 JSON";
+        }
+        if (state.view === "validation-json") {
+            return "校验结果 JSON";
+        }
+        return "票面数据 JSON";
+    }
+
+    function currentDuration() {
+        if (state.view === "diagnostics-json") {
+            return state.durations.diagnostics;
+        }
+        if (state.view === "validation-json") {
+            return state.durations.validation;
+        }
+        return state.durations.parse;
+    }
+
+    function parseInvoice() {
+        return state.parseResponse ? state.parseResponse.invoice : null;
+    }
+
+    function hasDiagnostics() {
+        return Boolean(state.parseResponse && state.parseResponse.diagnostics);
+    }
+
+    function diagnosticsMetadata() {
+        return hasDiagnostics() ? state.parseResponse.diagnostics.metadata || {} : {};
+    }
+
+    async function requestParse(includeDiagnostics) {
+        const form = new FormData();
+        form.append("file", state.file);
+        form.append("sourceFormat", "AUTO");
+        form.append("templateId", "AUTO");
+        if (includeDiagnostics) {
+            form.append("includeDiagnostics", "true");
+        }
+
+        const response = await fetch(api("api/v1/einvoices/parse"), {
+            method: "POST",
+            body: form
+        });
+        const body = await bodyOf(response);
+        if (!response.ok) {
+            throw new Error(errorMessage(body, "解析失败"));
+        }
+        return body;
+    }
+
+    async function requestValidation(invoice) {
+        const response = await fetch(api("api/v1/einvoices/validate"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                scope: "DOCUMENT_ONLY",
+                invoice: invoice
+            })
+        });
+        const body = await bodyOf(response);
+        if (!response.ok) {
+            const error = new Error(errorMessage(body, "校验失败"));
+            error.payload = normalizeErrorPayload(body, response.status, "校验失败");
+            throw error;
+        }
+        return body;
+    }
+
+    async function bodyOf(response) {
+        const contentType = response.headers.get("content-type") || "";
+        if (contentType.includes("application/json")) {
+            return response.json();
+        }
+        return response.text();
+    }
+
+    function errorMessage(body, fallback) {
+        if (typeof body === "string") {
+            return body || fallback;
+        }
+        if (body && typeof body === "object") {
+            return body.message || body.error || fallback;
+        }
+        return fallback;
+    }
+
+    function normalizeErrorPayload(body, status, fallback) {
+        if (body && typeof body === "object") {
+            return body;
+        }
+        return {
+            status: status || 500,
+            error: fallback,
+            message: errorMessage(body, fallback)
+        };
+    }
+
+    function api(path) {
+        return new URL(path, window.location.href).toString();
+    }
+
+    function readValue(source, path) {
+        if (!source) {
+            return "";
+        }
+        return path.split(".").reduce((current, key) => current && current[key], source) || "";
+    }
+
+    function statusText() {
+        if (state.busy) {
+            return state.busyLabel || "处理中";
+        }
+        if (state.error) {
+            if (state.parseSucceeded && state.validationResponse && !state.validationSucceeded) {
+                return "解析成功，校验失败";
+            }
+            if (state.parseSucceeded) {
+                return "解析成功，附加数据加载失败";
+            }
+            return "处理失败";
+        }
+        if (state.parseSucceeded && state.validationSucceeded) {
+            return "解析与校验完成";
+        }
+        if (state.parseSucceeded && hasDiagnostics()) {
+            return "解析与诊断完成";
+        }
+        if (state.parseSucceeded) {
+            return "解析完成";
+        }
+        return "等待解析";
+    }
+})();
+</script>
+</body>
+</html>

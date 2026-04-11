@@ -1,0 +1,298 @@
+﻿{
+  "id": "digital-real-estate-lease",
+  "name": "Digital Real Estate Lease Invoice",
+  "description": "Layout-anchor-first profile for real-estate-lease digital-origin PDF invoices under 当前版式与XML规范. 当前特定字段优先走布局锚点解析，文本正则仅保留为降级路径。",
+  "invoiceTypes": [
+    "real_estate_lease"
+  ],
+  "templateVersion": "4.0.0",
+  "detectionKeywords": [
+    "电子发票",
+    "发票号码",
+    "开票日期",
+    "价税合计",
+    "不动产经营租赁",
+    "不动产地址",
+    "租赁期起止"
+  ],
+  "anchors": [
+    {
+      "id": "real-estate-lease-title-line",
+      "type": "text-equals",
+      "text": "\u7535\u5b50\u53d1\u7968\uff08\u666e\u901a\u53d1\u7968\uff09"
+    },
+    {
+      "id": "real-estate-lease-invoice-number-line",
+      "type": "text-prefix",
+      "text": "\u53d1\u7968\u53f7\u7801"
+    },
+    {
+      "id": "real-estate-lease-issue-date-line",
+      "type": "text-prefix",
+      "text": "\u5f00\u7968\u65e5\u671f"
+    },
+    {
+      "id": "real-estate-lease-seller-name-line",
+      "type": "text-prefix",
+      "text": "\u9500\u552e\u65b9\u540d\u79f0"
+    },
+    {
+      "id": "real-estate-lease-seller-tax-id-line",
+      "type": "text-prefix",
+      "text": "\u9500\u552e\u65b9\u7edf\u4e00\u793e\u4f1a\u4fe1\u7528\u4ee3\u7801/\u7eb3\u7a0e\u4eba\u8bc6\u522b\u53f7"
+    },
+    {
+      "id": "real-estate-lease-buyer-name-line",
+      "type": "text-prefix",
+      "text": "\u8d2d\u4e70\u65b9\u540d\u79f0"
+    },
+    {
+      "id": "real-estate-lease-buyer-tax-id-line",
+      "type": "text-prefix",
+      "text": "\u8d2d\u4e70\u65b9\u7edf\u4e00\u793e\u4f1a\u4fe1\u7528\u4ee3\u7801/\u7eb3\u7a0e\u4eba\u8bc6\u522b\u53f7"
+    },
+    {
+      "id": "real-estate-lease-address",
+      "type": "text-prefix",
+      "text": "不动产地址"
+    },
+    {
+      "id": "real-estate-lease-term",
+      "type": "text-prefix",
+      "text": "租赁期起止"
+    },
+    {
+      "id": "real-estate-lease-cross-region",
+      "type": "text-prefix",
+      "text": "跨地（市）标志"
+    },
+    {
+      "id": "real-estate-lease-warrant-number",
+      "type": "text-prefix",
+      "text": "产权证书/不动产权证号"
+    },
+    {
+      "id": "real-estate-lease-warrant-number-alt",
+      "type": "text-prefix",
+      "text": "产权证书（不动产权证号码）"
+    },
+    {
+      "id": "real-estate-lease-plate-number",
+      "type": "text-prefix",
+      "text": "车牌号"
+    },
+    {
+      "id": "real-estate-lease-fields-footer",
+      "type": "text-prefix",
+      "text": "项目名称"
+    },
+    {
+      "id": "real-estate-lease-total-line",
+      "type": "text-prefix",
+      "text": "合计"
+    },
+    {
+      "id": "real-estate-lease-tax-line",
+      "type": "text-prefix",
+      "text": "\u7a0e\u989d"
+    },
+    {
+      "id": "real-estate-lease-total-amount-upper-line",
+      "type": "text-prefix",
+      "text": "价税合计（大写）"
+    },
+    {
+      "id": "real-estate-lease-total-amount-lower-line",
+      "type": "text-prefix",
+      "text": "价税合计（小写）"
+    },
+    {
+      "id": "real-estate-lease-drawer-line",
+      "type": "text-prefix",
+      "text": "开票人"
+    }
+  ],
+  "regions": [
+    {
+      "id": "real-estate-lease-standard-line-items",
+      "mode": "table",
+      "pageAnchorIds": [
+        "real-estate-lease-fields-footer"
+      ],
+      "startAnchorIds": [
+        "real-estate-lease-fields-footer"
+      ],
+      "endAnchorIds": [
+        "real-estate-lease-total-line",
+        "real-estate-lease-total-amount-upper-line",
+        "real-estate-lease-total-amount-lower-line",
+        "real-estate-lease-drawer-line"
+      ],
+      "columns": [
+        {
+          "id": "model",
+          "keywords": [
+            "规格型号"
+          ]
+        },
+        {
+          "id": "unit",
+          "keywords": [
+            "单位"
+          ]
+        },
+        {
+          "id": "count",
+          "keywords": [
+            "数量"
+          ]
+        },
+        {
+          "id": "price",
+          "keywords": [
+            "单价"
+          ]
+        },
+        {
+          "id": "amount",
+          "keywords": [
+            "金额"
+          ]
+        },
+        {
+          "id": "tax_rate",
+          "keywords": [
+            "税率/征收率"
+          ]
+        },
+        {
+          "id": "tax_amount",
+          "keywords": [
+            "税额"
+          ]
+        }
+      ]
+    }
+  ],
+  "fieldRules": [
+    {
+      "fieldKey": "documentInfo.title",
+      "scope": "TEXT",
+      "pattern": "(?m)(?<value>电子发票[（(][^)）\\r\\n]+[)）])"
+    },
+    {
+      "fieldKey": "documentInfo.label",
+      "scope": "TEXT",
+      "pattern": "(?m)(?<value>不动产经营租赁服务|不动产租赁)"
+    },
+    {
+      "fieldKey": "documentInfo.invoiceNumber",
+      "scope": "TEXT",
+      "pattern": "发票号码[:：]?\\s*(?<value>\\d{20})"
+    },
+    {
+      "fieldKey": "documentInfo.issueDate",
+      "scope": "TEXT",
+      "pattern": "开票日期[:：]?\\s*(?<value>\\d{4}[年/-]\\d{2}[月/-]\\d{2}日?)"
+    },
+    {
+      "fieldKey": "seller.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "seller.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "buyer.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "buyer.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "specificInfo.realEstateLease.realEstateAddress",
+      "scope": "TEXT",
+      "pattern": "不动产地址[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.realEstateLease.leaseTermBeginsAndEnds",
+      "scope": "TEXT",
+      "pattern": "租赁期起止[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.realEstateLease.crossRegionIdentifier",
+      "scope": "TEXT",
+      "pattern": "跨地[（(]市[)）]标志[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.realEstateLease.realEstateWarrantNumber",
+      "scope": "TEXT",
+      "pattern": "(?:产权证书/不动产权证号|产权证书[（(]不动产权证(?:号码|号)[)）])[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.realEstateLease.plateNumber",
+      "scope": "TEXT",
+      "pattern": "车牌号[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "totals.amountExcludingTax",
+      "scope": "TEXT",
+      "pattern": "合计\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.taxAmount",
+      "scope": "TEXT",
+      "pattern": "税额\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTaxUpper",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]大写[)）]\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTax",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]小写[)）]\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "remarks.drawer",
+      "scope": "TEXT",
+      "pattern": "开票人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.payee",
+      "scope": "TEXT",
+      "pattern": "收款人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.reviewer",
+      "scope": "TEXT",
+      "pattern": "复核人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    }
+  ],
+  "lineItemStartKeywords": [
+    "项目名称",
+    "应税明细"
+  ],
+  "lineItemEndKeywords": [
+    "合计",
+    "价税合计",
+    "备注",
+    "开票人"
+  ],
+  "unsupportedFields": [
+    "taxSupervisionInfo.*"
+  ],
+  "attributes": {
+    "requiredKeywords": [
+      "不动产经营租赁"
+    ]
+  }
+}
+

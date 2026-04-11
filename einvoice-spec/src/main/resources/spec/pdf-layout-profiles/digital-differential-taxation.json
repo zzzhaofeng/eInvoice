@@ -1,0 +1,259 @@
+﻿{
+  "id": "digital-differential-taxation",
+  "name": "Digital Differential Taxation Invoice",
+  "description": "Baseline text profile for differential-taxation digital-origin PDF invoices under 当前版式与XML规范.",
+  "invoiceTypes": [
+    "differential_taxation"
+  ],
+  "templateVersion": "4.0.0",
+  "detectionKeywords": [
+    "电子发票",
+    "发票号码",
+    "开票日期",
+    "价税合计",
+    "差额征税",
+    "差额开票",
+    "全额开票"
+  ],
+  "anchors": [
+    {
+      "id": "differential-taxation-title-line",
+      "type": "text-prefix",
+      "text": "\u7535\u5b50\u53d1\u7968\uff08\u666e\u901a\u53d1\u7968\uff09"
+    },
+    {
+      "id": "differential-taxation-invoice-number-line",
+      "type": "text-prefix",
+      "text": "\u53d1\u7968\u53f7\u7801"
+    },
+    {
+      "id": "differential-taxation-issue-date-line",
+      "type": "text-prefix",
+      "text": "\u5f00\u7968\u65e5\u671f"
+    },
+    {
+      "id": "differential-taxation-seller-name-line",
+      "type": "text-prefix",
+      "text": "\u9500\u552e\u65b9\u540d\u79f0"
+    },
+    {
+      "id": "differential-taxation-seller-tax-id-line",
+      "type": "text-prefix",
+      "text": "\u9500\u552e\u65b9\u7edf\u4e00\u793e\u4f1a\u4fe1\u7528\u4ee3\u7801/\u7eb3\u7a0e\u4eba\u8bc6\u522b\u53f7"
+    },
+    {
+      "id": "differential-taxation-buyer-name-line",
+      "type": "text-prefix",
+      "text": "\u8d2d\u4e70\u65b9\u540d\u79f0"
+    },
+    {
+      "id": "differential-taxation-buyer-tax-id-line",
+      "type": "text-prefix",
+      "text": "\u8d2d\u4e70\u65b9\u7edf\u4e00\u793e\u4f1a\u4fe1\u7528\u4ee3\u7801/\u7eb3\u7a0e\u4eba\u8bc6\u522b\u53f7"
+    },
+    {
+      "id": "differential-taxation-line-items-header",
+      "type": "text-prefix",
+      "text": "\u9879\u76ee\u540d\u79f0"
+    },
+    {
+      "id": "differential-taxation-remark-line",
+      "type": "text-prefix",
+      "text": "\u5907\u6ce8"
+    },
+    {
+      "id": "differential-taxation-total-line",
+      "type": "text-prefix",
+      "text": "\u5408\u8ba1"
+    },
+    {
+      "id": "differential-taxation-tax-line",
+      "type": "text-prefix",
+      "text": "\u7a0e\u989d"
+    },
+    {
+      "id": "differential-taxation-total-amount-upper-line",
+      "type": "text-prefix",
+      "text": "\u4ef7\u7a0e\u5408\u8ba1\uff08\u5927\u5199\uff09"
+    },
+    {
+      "id": "differential-taxation-total-amount-lower-line",
+      "type": "text-prefix",
+      "text": "\u4ef7\u7a0e\u5408\u8ba1\uff08\u5c0f\u5199\uff09"
+    },
+    {
+      "id": "differential-taxation-drawer-line",
+      "type": "text-prefix",
+      "text": "\u5f00\u7968\u4eba"
+    }
+  ],
+  "regions": [
+    {
+      "id": "differential-taxation-standard-line-items",
+      "mode": "table",
+      "pageAnchorIds": [
+        "differential-taxation-line-items-header"
+      ],
+      "startAnchorIds": [
+        "differential-taxation-line-items-header"
+      ],
+      "endAnchorIds": [
+        "differential-taxation-remark-line",
+        "differential-taxation-total-line",
+        "differential-taxation-total-amount-upper-line",
+        "differential-taxation-total-amount-lower-line",
+        "differential-taxation-drawer-line"
+      ],
+      "columns": [
+        {
+          "id": "model",
+          "keywords": [
+            "\u89c4\u683c\u578b\u53f7"
+          ]
+        },
+        {
+          "id": "unit",
+          "keywords": [
+            "\u5355\u4f4d"
+          ]
+        },
+        {
+          "id": "count",
+          "keywords": [
+            "\u6570\u91cf"
+          ]
+        },
+        {
+          "id": "price",
+          "keywords": [
+            "\u5355\u4ef7"
+          ]
+        },
+        {
+          "id": "amount",
+          "keywords": [
+            "\u91d1\u989d"
+          ]
+        },
+        {
+          "id": "tax_rate",
+          "keywords": [
+            "\u7a0e\u7387/\u5f81\u6536\u7387"
+          ]
+        },
+        {
+          "id": "tax_amount",
+          "keywords": [
+            "\u7a0e\u989d"
+          ]
+        }
+      ]
+    }
+  ],
+  "fieldRules": [
+    {
+      "fieldKey": "documentInfo.title",
+      "scope": "TEXT",
+      "pattern": "(?m)(?<value>电子发票[（(][^)）\\r\\n]+[)）])"
+    },
+    {
+      "fieldKey": "documentInfo.label",
+      "scope": "TEXT",
+      "pattern": "(?m)(?<value>差额征税(?:[-－—]\\s*(?:差额开票|全额开票))?)"
+    },
+    {
+      "fieldKey": "documentInfo.invoiceNumber",
+      "scope": "TEXT",
+      "pattern": "发票号码[:：]?\\s*(?<value>\\d{20})"
+    },
+    {
+      "fieldKey": "documentInfo.issueDate",
+      "scope": "TEXT",
+      "pattern": "开票日期[:：]?\\s*(?<value>\\d{4}[年/-]\\d{2}[月/-]\\d{2}日?)"
+    },
+    {
+      "fieldKey": "seller.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "seller.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "buyer.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "buyer.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "specificInfo.differentialTaxation.deduction",
+      "scope": "TEXT",
+      "pattern": "(?m)(?:差额征税扣除额(?:信息)?[。.;；\\s]*)?(?:扣除额)[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "specificInfo.differentialTaxation.salesIncludingTax",
+      "scope": "TEXT",
+      "pattern": "(?m)(?:含税销售额)[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.amountExcludingTax",
+      "scope": "TEXT",
+      "pattern": "合计\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.taxAmount",
+      "scope": "TEXT",
+      "pattern": "税额\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTaxUpper",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]大写[)）]\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTax",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]小写[)）]\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "remarks.drawer",
+      "scope": "TEXT",
+      "pattern": "开票人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.payee",
+      "scope": "TEXT",
+      "pattern": "收款人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.reviewer",
+      "scope": "TEXT",
+      "pattern": "复核人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    }
+  ],
+  "lineItemStartKeywords": [
+    "项目名称",
+    "应税明细"
+  ],
+  "lineItemEndKeywords": [
+    "合计",
+    "价税合计",
+    "备注",
+    "开票人"
+  ],
+  "unsupportedFields": [
+    "taxSupervisionInfo.*"
+  ],
+  "attributes": {
+    "requiredKeywords": [
+      "差额征税"
+    ]
+  }
+}
+

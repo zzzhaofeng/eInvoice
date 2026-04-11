@@ -1,0 +1,239 @@
+{
+  "id": "base-digital-special",
+  "name": "Base Digital Special Invoice",
+  "description": "Baseline text profile for digital special PDF invoices under the current specification baseline.",
+  "invoiceTypes": [
+    "digital_special"
+  ],
+  "templateVersion": "4.0.0",
+  "detectionKeywords": [
+    "\u7535\u5b50\u53d1\u7968",
+    "\u589e\u503c\u7a0e\u4e13\u7528\u53d1\u7968",
+    "\u53d1\u7968\u53f7\u7801",
+    "\u5f00\u7968\u65e5\u671f",
+    "\u4ef7\u7a0e\u5408\u8ba1"
+  ],
+  "anchors": [
+    {
+      "id": "base-special-title-number-line",
+      "type": "text-prefix",
+      "text": "\u7535\u5b50\u53d1\u7968\uff08\u589e\u503c\u7a0e\u4e13\u7528\u53d1\u7968\uff09"
+    },
+    {
+      "id": "base-special-issue-date-line",
+      "type": "text-prefix",
+      "text": "\u5f00\u7968\u65e5\u671f"
+    },
+    {
+      "id": "base-special-party-name-line",
+      "type": "text-prefix",
+      "text": "\u8d2d \u540d\u79f0"
+    },
+    {
+      "id": "base-special-party-tax-id-line",
+      "type": "text-prefix",
+      "text": "\u4fe1 \u7edf\u4e00\u793e\u4f1a\u4fe1\u7528\u4ee3\u7801/\u7eb3\u7a0e\u4eba\u8bc6\u522b\u53f7"
+    },
+    {
+      "id": "base-special-line-items-header",
+      "type": "text-prefix",
+      "text": "\u9879\u76ee\u540d\u79f0"
+    },
+    {
+      "id": "base-special-line-items-total",
+      "type": "text-prefix",
+      "text": "\u5408\u8ba1"
+    },
+    {
+      "id": "base-special-total-amount-line",
+      "type": "text-prefix",
+      "text": "\u4ef7\u7a0e\u5408\u8ba1\uff08\u5927\u5199\uff09"
+    },
+    {
+      "id": "base-special-drawer-line",
+      "type": "text-prefix",
+      "text": "\u5f00\u7968\u4eba"
+    }
+  ],
+  "regions": [
+    {
+      "id": "base-special-standard-line-items",
+      "mode": "table",
+      "pageAnchorIds": [
+        "base-special-line-items-header"
+      ],
+      "startAnchorIds": [
+        "base-special-line-items-header"
+      ],
+      "endAnchorIds": [
+        "base-special-line-items-total",
+        "base-special-total-amount-line",
+        "base-special-drawer-line"
+      ],
+      "columns": [
+        {
+          "id": "model",
+          "keywords": [
+            "\u89c4\u683c\u578b\u53f7"
+          ]
+        },
+        {
+          "id": "unit",
+          "keywords": [
+            "\u5355\u4f4d"
+          ]
+        },
+        {
+          "id": "count",
+          "keywords": [
+            "\u6570\u91cf"
+          ]
+        },
+        {
+          "id": "price",
+          "keywords": [
+            "\u5355\u4ef7"
+          ]
+        },
+        {
+          "id": "amount",
+          "keywords": [
+            "\u91d1\u989d"
+          ]
+        },
+        {
+          "id": "tax_rate",
+          "keywords": [
+            "\u7a0e\u7387/\u5f81\u6536\u7387"
+          ]
+        },
+        {
+          "id": "tax_amount",
+          "keywords": [
+            "\u7a0e\u989d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base-special-remark-block",
+      "mode": "line",
+      "pageAnchorIds": [
+        "base-special-total-amount-line"
+      ],
+      "startAnchorIds": [
+        "base-special-total-amount-line"
+      ],
+      "endAnchorIds": [
+        "base-special-drawer-line"
+      ]
+    }
+  ],
+  "fieldRules": [
+    {
+      "fieldKey": "documentInfo.title",
+      "scope": "TEXT",
+      "pattern": "(?m)(?<value>\\u7535\\u5b50\\u53d1\\u7968[\\uff08(][^)\\uff09\\r\\n]+[)\\uff09])"
+    },
+    {
+      "fieldKey": "documentInfo.invoiceNumber",
+      "scope": "TEXT",
+      "pattern": "\\u53d1\\u7968\\u53f7\\u7801[:\\uff1a]?\\s*(?<value>\\d{20})"
+    },
+    {
+      "fieldKey": "documentInfo.issueDate",
+      "scope": "TEXT",
+      "pattern": "\\u5f00\\u7968\\u65e5\\u671f[:\\uff1a]?\\s*(?<value>\\d{4}[\\u5e74-]\\d{2}[\\u6708-]\\d{2}\\u65e5?)"
+    },
+    {
+      "fieldKey": "seller.name",
+      "scope": "TEXT",
+      "pattern": "(?:[(\\uff08]?\\u9500\\u552e\\u65b9[)\\uff09]?\\s*\\u540d\\u79f0|\\u9500\\s*\\u540d\\u79f0)[:\\uff1a]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "seller.taxId",
+      "scope": "TEXT",
+      "pattern": "(?:[(\\uff08]?\\u9500\\u552e\\u65b9[)\\uff09]?\\s*\\u7edf\\u4e00\\u793e\\u4f1a\\u4fe1\\u7528\\u4ee3\\u7801/\\u7eb3\\u7a0e\\u4eba\\u8bc6\\u522b\\u53f7|\\u9500\\s*\\u7edf\\u4e00\\u793e\\u4f1a\\u4fe1\\u7528\\u4ee3\\u7801/\\u7eb3\\u7a0e\\u4eba\\u8bc6\\u522b\\u53f7)[:\\uff1a]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "buyer.name",
+      "scope": "TEXT",
+      "pattern": "(?:[(\\uff08]?\\u8d2d\\u4e70\\u65b9[)\\uff09]?\\s*\\u540d\\u79f0|\\u8d2d\\s*\\u540d\\u79f0)[:\\uff1a]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "buyer.taxId",
+      "scope": "TEXT",
+      "pattern": "(?:[(\\uff08]?\\u8d2d\\u4e70\\u65b9[)\\uff09]?\\s*\\u7edf\\u4e00\\u793e\\u4f1a\\u4fe1\\u7528\\u4ee3\\u7801/\\u7eb3\\u7a0e\\u4eba\\u8bc6\\u522b\\u53f7|\\u8d2d\\s*\\u7edf\\u4e00\\u793e\\u4f1a\\u4fe1\\u7528\\u4ee3\\u7801/\\u7eb3\\u7a0e\\u4eba\\u8bc6\\u522b\\u53f7)[:\\uff1a]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "totals.amountExcludingTax",
+      "scope": "TEXT",
+      "pattern": "\\u5408\\s*\\u8ba1\\s*[\\u00a5\\uffe5]?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.taxAmount",
+      "scope": "TEXT",
+      "pattern": "\\u7a0e\\u989d\\s*[\\u00a5\\uffe5]?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTaxUpper",
+      "scope": "TEXT",
+      "pattern": "\\u4ef7\\u7a0e\\u5408\\u8ba1[\\uff08(]\\u5927\\u5199[)\\uff09]\\s*(?<value>[^\\r\\n\\uff08(]+)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTax",
+      "scope": "TEXT",
+      "pattern": "(?:\\u4ef7\\u7a0e\\u5408\\u8ba1[\\uff08(]\\u5c0f\\u5199[)\\uff09]|[\\uff08(]\\u5c0f\\u5199[)\\uff09])\\s*[\\u00a5\\uffe5]?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "remarks.drawer",
+      "scope": "TEXT",
+      "pattern": "\\u5f00\\u7968\\u4eba[:\\uff1a]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.payee",
+      "scope": "TEXT",
+      "pattern": "\\u6536\\u6b3e\\u4eba[:\\uff1a]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.reviewer",
+      "scope": "TEXT",
+      "pattern": "\\u590d\\u6838\\u4eba[:\\uff1a]?\\s*(?<value>[^\\r\\n]+)"
+    }
+  ],
+  "lineItemStartKeywords": [
+    "\u9879\u76ee\u540d\u79f0",
+    "\u5e94\u7a0e\u660e\u7ec6"
+  ],
+  "lineItemEndKeywords": [
+    "\u5408\u8ba1",
+    "\u4ef7\u7a0e\u5408\u8ba1",
+    "\u5907\u6ce8",
+    "\u5f00\u7968\u4eba"
+  ],
+  "unsupportedFields": [
+    "taxSupervisionInfo.*"
+  ],
+  "attributes": {
+    "requiredKeywords": [
+      "\u589e\u503c\u7a0e\u4e13\u7528\u53d1\u7968"
+    ],
+    "supportedFields": [
+      "documentInfo.invoiceTypeCode",
+      "documentInfo.invoiceTypeName",
+      "documentInfo.eInvoiceTypeCode",
+      "documentInfo.eInvoiceTypeName",
+      "documentInfo.generalOrSpecialVatCode",
+      "documentInfo.generalOrSpecialVatName",
+      "remarks.remark",
+      "remarks.bankInfos",
+      "remarks.paymentChannel",
+      "remarks.transactionNumber",
+      "buyer.bankName",
+      "buyer.bankAccount",
+      "seller.bankName",
+      "seller.bankAccount",
+      "additionalInfo.transactionRecords"
+    ]
+  }
+}

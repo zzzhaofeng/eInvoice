@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "scope": "DOCUMENT_ONLY",
+  "executedRuleCount": 24,
+  "skippedRuleCount": 6,
+  "findings": [
+    {
+      "ruleId": "qr-crc-format",
+      "severity": "WARN",
+      "message": "二维码 CRC 当前仍处于证据门禁状态。"
+    }
+  ]
+}

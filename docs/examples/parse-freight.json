@@ -1,0 +1,39 @@
+{
+  "invoice": {
+    "documentInfo": {
+      "invoiceNumber": "24442000000030000001",
+      "issueDate": "2026-04-10",
+      "label": "货物运输服务"
+    },
+    "buyer": {
+      "name": "托运方示例有限公司"
+    },
+    "seller": {
+      "name": "承运方示例物流有限公司"
+    },
+    "totals": {
+      "amountIncludingTax": 5650.0
+    },
+    "lineItems": [
+      {
+        "serialNumber": "1",
+        "name": "货物运输服务",
+        "amount": 5000.0,
+        "taxRateDisplay": "13%",
+        "taxAmount": 650.0,
+        "vehicleType": "重型货车"
+      }
+    ],
+    "specificInfo": {
+      "freightServices": [
+        {
+          "departure": "武汉",
+          "destination": "长沙",
+          "typeOfTransportationMeans": "公路运输",
+          "transportationMeansNo": "鄂A12345",
+          "nameOfGoodsTransported": "麦芽"
+        }
+      ]
+    }
+  }
+}

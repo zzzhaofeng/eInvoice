@@ -1,0 +1,330 @@
+﻿{
+  "id": "digital-real-estate-sale",
+  "name": "Digital Real Estate Sale Invoice",
+  "description": "Layout-anchor-first profile for real-estate-sale digital-origin PDF invoices under 当前版式与XML规范. 当前特定字段优先走布局锚点解析，文本正则仅保留为降级路径。",
+  "invoiceTypes": [
+    "real_estate_sale"
+  ],
+  "templateVersion": "4.0.0",
+  "detectionKeywords": [
+    "电子发票",
+    "发票号码",
+    "开票日期",
+    "价税合计",
+    "不动产销售",
+    "不动产地址",
+    "土地增值税项目编号"
+  ],
+  "anchors": [
+    {
+      "id": "real-estate-sale-title-line",
+      "type": "text-equals",
+      "text": "\u7535\u5b50\u53d1\u7968\uff08\u666e\u901a\u53d1\u7968\uff09"
+    },
+    {
+      "id": "real-estate-sale-invoice-number-line",
+      "type": "text-prefix",
+      "text": "\u53d1\u7968\u53f7\u7801"
+    },
+    {
+      "id": "real-estate-sale-issue-date-line",
+      "type": "text-prefix",
+      "text": "\u5f00\u7968\u65e5\u671f"
+    },
+    {
+      "id": "real-estate-sale-seller-name-line",
+      "type": "text-prefix",
+      "text": "\u9500\u552e\u65b9\u540d\u79f0"
+    },
+    {
+      "id": "real-estate-sale-seller-tax-id-line",
+      "type": "text-prefix",
+      "text": "\u9500\u552e\u65b9\u7edf\u4e00\u793e\u4f1a\u4fe1\u7528\u4ee3\u7801/\u7eb3\u7a0e\u4eba\u8bc6\u522b\u53f7"
+    },
+    {
+      "id": "real-estate-sale-buyer-name-line",
+      "type": "text-prefix",
+      "text": "\u8d2d\u4e70\u65b9\u540d\u79f0"
+    },
+    {
+      "id": "real-estate-sale-buyer-tax-id-line",
+      "type": "text-prefix",
+      "text": "\u8d2d\u4e70\u65b9\u7edf\u4e00\u793e\u4f1a\u4fe1\u7528\u4ee3\u7801/\u7eb3\u7a0e\u4eba\u8bc6\u522b\u53f7"
+    },
+    {
+      "id": "real-estate-sale-unit-number",
+      "type": "text-prefix",
+      "text": "不动产单元代码/网签合同备案编号"
+    },
+    {
+      "id": "real-estate-sale-unit-number-alt",
+      "type": "text-prefix",
+      "text": "不动产单元编码（网签合同编号）"
+    },
+    {
+      "id": "real-estate-sale-address",
+      "type": "text-prefix",
+      "text": "不动产地址"
+    },
+    {
+      "id": "real-estate-sale-land-project-number",
+      "type": "text-prefix",
+      "text": "土地增值税项目编号"
+    },
+    {
+      "id": "real-estate-sale-cross-region",
+      "type": "text-prefix",
+      "text": "跨地（市）标志"
+    },
+    {
+      "id": "real-estate-sale-approved-tax-price",
+      "type": "text-prefix",
+      "text": "核定计税价格"
+    },
+    {
+      "id": "real-estate-sale-actual-transaction-amount",
+      "type": "text-prefix",
+      "text": "实际成交含税金额"
+    },
+    {
+      "id": "real-estate-sale-actual-transaction-amount-alt",
+      "type": "text-prefix",
+      "text": "房屋实际成交含税金额"
+    },
+    {
+      "id": "real-estate-sale-warrant-number",
+      "type": "text-prefix",
+      "text": "产权证书/不动产权证号"
+    },
+    {
+      "id": "real-estate-sale-warrant-number-alt",
+      "type": "text-prefix",
+      "text": "产权证书（不动产权证号码）"
+    },
+    {
+      "id": "real-estate-sale-fields-footer",
+      "type": "text-prefix",
+      "text": "项目名称"
+    },
+    {
+      "id": "real-estate-sale-total-line",
+      "type": "text-prefix",
+      "text": "合计"
+    },
+    {
+      "id": "real-estate-sale-tax-line",
+      "type": "text-prefix",
+      "text": "\u7a0e\u989d"
+    },
+    {
+      "id": "real-estate-sale-total-amount-upper-line",
+      "type": "text-prefix",
+      "text": "价税合计（大写）"
+    },
+    {
+      "id": "real-estate-sale-total-amount-lower-line",
+      "type": "text-prefix",
+      "text": "价税合计（小写）"
+    },
+    {
+      "id": "real-estate-sale-drawer-line",
+      "type": "text-prefix",
+      "text": "开票人"
+    }
+  ],
+  "regions": [
+    {
+      "id": "real-estate-sale-standard-line-items",
+      "mode": "table",
+      "pageAnchorIds": [
+        "real-estate-sale-fields-footer"
+      ],
+      "startAnchorIds": [
+        "real-estate-sale-fields-footer"
+      ],
+      "endAnchorIds": [
+        "real-estate-sale-total-line",
+        "real-estate-sale-total-amount-upper-line",
+        "real-estate-sale-total-amount-lower-line",
+        "real-estate-sale-drawer-line"
+      ],
+      "columns": [
+        {
+          "id": "model",
+          "keywords": [
+            "规格型号"
+          ]
+        },
+        {
+          "id": "unit",
+          "keywords": [
+            "单位"
+          ]
+        },
+        {
+          "id": "count",
+          "keywords": [
+            "数量"
+          ]
+        },
+        {
+          "id": "price",
+          "keywords": [
+            "单价"
+          ]
+        },
+        {
+          "id": "amount",
+          "keywords": [
+            "金额"
+          ]
+        },
+        {
+          "id": "tax_rate",
+          "keywords": [
+            "税率/征收率"
+          ]
+        },
+        {
+          "id": "tax_amount",
+          "keywords": [
+            "税额"
+          ]
+        }
+      ]
+    }
+  ],
+  "fieldRules": [
+    {
+      "fieldKey": "documentInfo.title",
+      "scope": "TEXT",
+      "pattern": "(?m)(?<value>电子发票[（(][^)）\\r\\n]+[)）])"
+    },
+    {
+      "fieldKey": "documentInfo.label",
+      "scope": "TEXT",
+      "pattern": "(?m)(?<value>不动产销售服务|不动产销售)"
+    },
+    {
+      "fieldKey": "documentInfo.invoiceNumber",
+      "scope": "TEXT",
+      "pattern": "发票号码[:：]?\\s*(?<value>\\d{20})"
+    },
+    {
+      "fieldKey": "documentInfo.issueDate",
+      "scope": "TEXT",
+      "pattern": "开票日期[:：]?\\s*(?<value>\\d{4}[年/-]\\d{2}[月/-]\\d{2}日?)"
+    },
+    {
+      "fieldKey": "seller.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "seller.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "buyer.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "buyer.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "specificInfo.realEstateSales.realEstateUnitNumber",
+      "scope": "TEXT",
+      "pattern": "不动产单元(?:代码|编码)(?:/网签合同(?:备案)?编号|[（(]网签合同(?:备案)?编号[)）])[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.realEstateSales.realEstateAddress",
+      "scope": "TEXT",
+      "pattern": "不动产地址[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.realEstateSales.landValueAddedTaxProjectNumber",
+      "scope": "TEXT",
+      "pattern": "土地增值税项目编号[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.realEstateSales.crossRegionIdentifier",
+      "scope": "TEXT",
+      "pattern": "跨地[（(]市[)）]标志[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.realEstateSales.approvedTaxPrice",
+      "scope": "TEXT",
+      "pattern": "核定计税价格[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "specificInfo.realEstateSales.actualTransactionAmountIncludingTax",
+      "scope": "TEXT",
+      "pattern": "(?:实际成交含税金额|房屋实际成交含税金额)[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "specificInfo.realEstateSales.realEstateWarrantNumber",
+      "scope": "TEXT",
+      "pattern": "(?:产权证书/不动产权证号|产权证书[（(]不动产权证(?:号码|号)[)）])[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "totals.amountExcludingTax",
+      "scope": "TEXT",
+      "pattern": "合计\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.taxAmount",
+      "scope": "TEXT",
+      "pattern": "税额\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTaxUpper",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]大写[)）]\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTax",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]小写[)）]\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "remarks.drawer",
+      "scope": "TEXT",
+      "pattern": "开票人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.payee",
+      "scope": "TEXT",
+      "pattern": "收款人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.reviewer",
+      "scope": "TEXT",
+      "pattern": "复核人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    }
+  ],
+  "lineItemStartKeywords": [
+    "项目名称",
+    "应税明细"
+  ],
+  "lineItemEndKeywords": [
+    "合计",
+    "价税合计",
+    "备注",
+    "开票人"
+  ],
+  "unsupportedFields": [
+    "taxSupervisionInfo.*"
+  ],
+  "attributes": {
+    "requiredKeywords": [
+      "不动产销售",
+      "不动产地址",
+      "土地增值税项目编号"
+    ]
+  }
+}
+

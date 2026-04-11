@@ -1,0 +1,388 @@
+﻿{
+  "id": "digital-medical-outpatient",
+  "name": "Digital Medical Outpatient Invoice",
+  "description": "Layout-first profile for medical-outpatient digital-origin PDF invoices under 当前版式与XML规范. 当前覆盖票头、购销方、金额汇总、开票人、单值门诊要素，以及主票 7 列发票明细、省市自定义要素和 otherDetails 列表的页级 regions + anchors + columns 解析，并保留简单行式文本兜底。",
+  "invoiceTypes": [
+    "medical_outpatient"
+  ],
+  "templateVersion": "4.0.0",
+  "detectionKeywords": [
+    "电子发票",
+    "发票号码",
+    "开票日期",
+    "价税合计",
+    "医疗服务（门诊）",
+    "门诊号",
+    "就诊时间",
+    "医保编号"
+  ],
+  "anchors": [
+    {
+      "id": "outpatient-title-line",
+      "type": "text-prefix",
+      "text": "电子发票（"
+    },
+    {
+      "id": "outpatient-invoice-number-line",
+      "type": "text-prefix",
+      "text": "发票号码"
+    },
+    {
+      "id": "outpatient-issue-date-line",
+      "type": "text-prefix",
+      "text": "开票日期"
+    },
+    {
+      "id": "outpatient-seller-name-line",
+      "type": "text-prefix",
+      "text": "销售方名称"
+    },
+    {
+      "id": "outpatient-seller-tax-id-line",
+      "type": "text-prefix",
+      "text": "销售方统一社会信用代码/纳税人识别号"
+    },
+    {
+      "id": "outpatient-buyer-name-line",
+      "type": "text-prefix",
+      "text": "购买方名称"
+    },
+    {
+      "id": "outpatient-buyer-tax-id-line",
+      "type": "text-prefix",
+      "text": "购买方统一社会信用代码/纳税人识别号"
+    },
+    {
+      "id": "outpatient-total-line",
+      "type": "text-prefix",
+      "text": "合计"
+    },
+    {
+      "id": "outpatient-tax-line",
+      "type": "text-prefix",
+      "text": "税额"
+    },
+    {
+      "id": "outpatient-total-amount-upper-line",
+      "type": "text-prefix",
+      "text": "价税合计（大写）"
+    },
+    {
+      "id": "outpatient-total-amount-lower-line",
+      "type": "text-prefix",
+      "text": "价税合计（小写）"
+    },
+    {
+      "id": "outpatient-drawer-line",
+      "type": "text-prefix",
+      "text": "开票人"
+    },
+    {
+      "id": "outpatient-invoice-details-header",
+      "type": "text-contains",
+      "text": "\u8d39\u7528\u660e\u7ec6"
+    },
+    {
+      "id": "outpatient-province-custom-header",
+      "type": "text-prefix",
+      "text": "\u7701\u5e02\u81ea\u5b9a\u4e49\u8981\u7d20\u5e8f\u53f7"
+    },
+    {
+      "id": "outpatient-other-details-header",
+      "type": "text-prefix",
+      "text": "\u660e\u7ec6\u5e8f\u53f7"
+    }
+  ],
+  "regions": [
+    {
+      "id": "outpatient-invoice-details",
+      "mode": "table",
+      "pageAnchorIds": [
+        "outpatient-invoice-details-header"
+      ],
+      "startAnchorIds": [
+        "outpatient-invoice-details-header"
+      ],
+      "endAnchorIds": [
+        "outpatient-province-custom-header",
+        "outpatient-other-details-header"
+      ],
+      "columns": [
+        {
+          "id": "cost_details",
+          "keywords": [
+            "\u8d39\u7528\u660e\u7ec6"
+          ]
+        },
+        {
+          "id": "unit",
+          "keywords": [
+            "\u5355\u4f4d"
+          ]
+        },
+        {
+          "id": "quantity",
+          "keywords": [
+            "\u6570\u91cf"
+          ]
+        },
+        {
+          "id": "amount",
+          "keywords": [
+            "\u91d1\u989d"
+          ]
+        },
+        {
+          "id": "tax",
+          "keywords": [
+            "\u7a0e\u989d"
+          ]
+        },
+        {
+          "id": "other",
+          "keywords": [
+            "\u5176\u4ed6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outpatient-province-custom-elements",
+      "mode": "table",
+      "pageAnchorIds": [
+        "outpatient-province-custom-header"
+      ],
+      "startAnchorIds": [
+        "outpatient-province-custom-header"
+      ],
+      "endAnchorIds": [
+        "outpatient-other-details-header"
+      ],
+      "columns": [
+        {
+          "id": "name",
+          "keywords": [
+            "\u7701\u5e02\u81ea\u5b9a\u4e49\u8981\u7d20\u540d\u79f0"
+          ]
+        },
+        {
+          "id": "content",
+          "keywords": [
+            "\u7701\u5e02\u81ea\u5b9a\u4e49\u8981\u7d20\u5185\u5bb9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outpatient-other-details",
+      "mode": "table",
+      "pageAnchorIds": [
+        "outpatient-other-details-header"
+      ],
+      "startAnchorIds": [
+        "outpatient-other-details-header"
+      ],
+      "endAnchorIds": [],
+      "columns": [
+        {
+          "id": "other",
+          "keywords": [
+            "\u5176\u4ed6"
+          ]
+        },
+        {
+          "id": "cost_details",
+          "keywords": [
+            "\u8d39\u7528\u660e\u7ec6"
+          ]
+        },
+        {
+          "id": "miis_code",
+          "keywords": [
+            "\u8d2f\u6807\u7801"
+          ]
+        }
+      ]
+    }
+  ],
+  "fieldRules": [
+    {
+      "fieldKey": "documentInfo.title",
+      "scope": "TEXT",
+      "pattern": "(?m)(?<value>电子发票[（(][^)）\\r\\n]+[)）])"
+    },
+    {
+      "fieldKey": "documentInfo.label",
+      "scope": "TEXT",
+      "pattern": "(?m)(?<value>医疗服务[（(]门诊[)）])"
+    },
+    {
+      "fieldKey": "documentInfo.invoiceNumber",
+      "scope": "TEXT",
+      "pattern": "发票号码[:：]?\\s*(?<value>\\d{20})"
+    },
+    {
+      "fieldKey": "documentInfo.issueDate",
+      "scope": "TEXT",
+      "pattern": "开票日期[:：]?\\s*(?<value>\\d{4}[年/-]\\d{2}[月/-]\\d{2}(?:日?|\\s+\\d{2}:\\d{2}:\\d{2}))"
+    },
+    {
+      "fieldKey": "seller.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "seller.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "buyer.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "buyer.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.bizCode",
+      "scope": "TEXT",
+      "pattern": "业务流水号[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.patientNumber",
+      "scope": "TEXT",
+      "pattern": "门诊号[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.medicalDate",
+      "scope": "TEXT",
+      "pattern": "就诊时间[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.orgType",
+      "scope": "TEXT",
+      "pattern": "(?:医疗机构类型代码|医疗机构类型)[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.otherOrgType",
+      "scope": "TEXT",
+      "pattern": "其他医疗机构类型[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.medicalInsuranceType",
+      "scope": "TEXT",
+      "pattern": "(?:医保类型代码|医保类型)[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.otherMedicalInsuranceType",
+      "scope": "TEXT",
+      "pattern": "其他医保类型[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.medicalInsuranceId",
+      "scope": "TEXT",
+      "pattern": "医保编号[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.gender",
+      "scope": "TEXT",
+      "pattern": "性别[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.fundPayAmount",
+      "scope": "TEXT",
+      "pattern": "医保统筹基金支付(?:金额)?[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,4})?)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.otherPayAmount",
+      "scope": "TEXT",
+      "pattern": "其他支付(?:金额)?[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,4})?)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.accountPayAmount",
+      "scope": "TEXT",
+      "pattern": "个人账户支付(?:金额)?[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,4})?)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.ownPayAmount",
+      "scope": "TEXT",
+      "pattern": "个人现金支付(?:金额)?[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,4})?)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.selfpaymentAmount",
+      "scope": "TEXT",
+      "pattern": "个人自付(?:金额)?[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,4})?)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.selfpaymentCost",
+      "scope": "TEXT",
+      "pattern": "个人自费(?:金额)?[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,4})?)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.patientName",
+      "scope": "TEXT",
+      "pattern": "患者姓名[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.patientIdType",
+      "scope": "TEXT",
+      "pattern": "患者身份证件类型[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServiceOutpatient.patientIdNumber",
+      "scope": "TEXT",
+      "pattern": "患者身份证件号码[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "totals.amountExcludingTax",
+      "scope": "TEXT",
+      "pattern": "合计\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.taxAmount",
+      "scope": "TEXT",
+      "pattern": "税额\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTaxUpper",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]大写[)）]\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTax",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]小写[)）]\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "remarks.drawer",
+      "scope": "TEXT",
+      "pattern": "开票人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.payee",
+      "scope": "TEXT",
+      "pattern": "收款人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.reviewer",
+      "scope": "TEXT",
+      "pattern": "复核人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    }
+  ],
+  "lineItemStartKeywords": [],
+  "lineItemEndKeywords": [],
+  "unsupportedFields": [
+    "lineItems",
+    "taxSupervisionInfo.*"
+  ],
+  "attributes": {
+    "requiredKeywords": [
+      "门诊号",
+      "就诊时间"
+    ]
+  }
+}
+

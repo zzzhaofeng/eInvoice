@@ -1,0 +1,22 @@
+{
+  "invoice": {
+    "documentInfo": {
+      "invoiceNumber": "889900112233",
+      "issueDate": "2026-04-10",
+      "title": "航空运输电子客票行程单",
+      "eInvoiceTypeCode": "06",
+      "eInvoiceTypeName": "航空运输电子客票行程单",
+      "generalOrSpecialVatCode": "06",
+      "generalOrSpecialVatName": "航空运输电子客票行程单"
+    },
+    "buyer": {
+      "name": "张某某"
+    },
+    "seller": {
+      "name": "示例航空公司"
+    },
+    "totals": {
+      "amountIncludingTax": 1280.0
+    }
+  }
+}

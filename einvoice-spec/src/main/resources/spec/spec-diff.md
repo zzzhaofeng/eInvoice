@@ -1,0 +1,322 @@
+# Spec Diff Register
+
+## 本轮新增
+
+- `pdf-layout-profiles/index.json`
+  - 已新增并接入：
+    - `digital-construction-service.json`
+    - `digital-railway.json`
+    - `digital-civil-aviation.json`
+- `PdfInvoiceParser`
+  - 已补建设服务 PDF 发票级字段提取链路
+  - 已补铁路 / 民航 PDF 头部票种字段自动补齐链路
+- `SpecCatalog.resolvePdfLayoutProfile(...)`
+  - 已补同分择优逻辑：当基础模板与专用模板命中共同关键字时，优先满足 `requiredKeywords / requiredAnyKeywords` 的专用 profile
+- `OfdInvoiceParser`
+  - 已补无内嵌 `original_invoice.xml` 时的 `text-fallback`
+  - 当前会提取 `Doc_*/Pages/*/Content.xml` 等版式 XML 中的 `TextObject` 文本，按页重建文本后复用 `PdfInvoiceParser`
+- `IssuedInvoiceDocument.ParseMetadata`
+  - 已新增 `ofdParseStrategy`
+  - 当前用于区分：
+    - `embedded-xml`
+    - `text-fallback`
+- `validation-rule-catalog.json`
+  - 新增 `party-contact-field-length`
+  - 新增 `remark-core-field-length`
+  - 新增 `line-item-amount-sum`
+  - 新增 `line-item-tax-formula`
+  - 新增 `line-item-tax-calculation-sum`
+  - 新增 `line-item-field-format`
+  - 新增 `line-item-dictionary`
+  - 新增 `red-invoice-field-length`
+  - 新增 `platform-number-field-length`
+  - 新增 `construction-service-field-format`
+  - 新增 `differential-tax-line-tax-formula`
+  - 新增 `real-estate-lease-field-format`
+  - 新增 `real-estate-sale-field-format`
+  - 新增 `medical-province-custom-element-name-content-pair`
+  - 新增 `medical-org-type-mutual-exclusive`
+  - 新增 `medical-insurance-type-mutual-exclusive`
+  - 新增 `medical-insurance-type-range`
+  - 新增 `medical-gender-range`
+  - 新增 `medical-date-format`
+  - 新增 `medical-id-field-length`
+  - 新增 `medical-basic-field-length`
+  - 新增 `medical-list-serial-number-check`
+  - 新增 `medical-inpatient-fee-detail-reference-match`
+  - 新增 `medical-inpatient-fee-detail-amount-match`
+  - 新增 `medical-invoice-detail-amount-sum-match`
+  - 新增 `medical-invoice-detail-tax-sum-match`
+- `field-catalog.json`
+  - 已新增并绑定购销方拆分银行字段
+    - `seller.bankName`
+    - `seller.bankAccount`
+    - `buyer.bankName`
+    - `buyer.bankAccount`
+  - 已将 `party-contact-field-length` 绑定到
+    - `seller.name`
+    - `seller.address`
+    - `seller.phone`
+    - `seller.bankName`
+    - `seller.bankAccount`
+    - `buyer.name`
+    - `buyer.address`
+    - `buyer.phone`
+    - `buyer.bankName`
+    - `buyer.bankAccount`
+  - 已将 `remark-core-field-length` 绑定到
+    - `remarks.remark`
+    - `remarks.payee`
+    - `remarks.reviewer`
+    - `remarks.drawer`
+  - 已将 `line-item-amount-sum` 绑定到 `lineItems`
+  - 已将 `line-item-tax-formula` 绑定到 `lineItems`
+  - 已将 `line-item-tax-calculation-sum` 绑定到 `lineItems`
+  - 已将 `line-item-field-format` 绑定到 `lineItems`
+  - 已将 `line-item-dictionary` 绑定到 `lineItems`
+  - 已将 `red-invoice-field-length` 绑定到
+    - `specificInfo.redEInvoice.originalInvoiceCode`
+    - `specificInfo.redEInvoice.creditNoteNumber`
+  - 已将 `platform-number-field-length` 绑定到 `documentInfo.platformNumber`
+  - 已将 `construction-service-field-format` 绑定到
+    - `specificInfo.constructionServices.occurredSite`
+    - `specificInfo.constructionServices.itemName`
+    - `specificInfo.constructionServices.landValueAddedTaxProjectNumber`
+    - `specificInfo.constructionServices.crossRegionIdentifier`
+  - 已将 `differential-tax-line-tax-formula` 绑定到
+    - `lineItems`
+    - `specificInfo.differentialTaxation.deduction`
+    - `specificInfo.differentialTaxation.salesIncludingTax`
+  - 已将 `medical-list-serial-number-check` 绑定到
+    - `specificInfo.medicalServiceOutpatient.provinceCustomElements`
+    - `specificInfo.medicalServiceOutpatient.otherDetails`
+    - `specificInfo.medicalServicesInpatient.provinceCustomElements`
+    - `specificInfo.medicalServicesInpatient.invoiceDetails`
+    - `specificInfo.medicalServicesInpatient.otherDetails`
+    - `specificInfo.medicalServicesInpatient.feeDetails`
+  - 已将 `medical-list-field-format` 继续绑定到医疗主票 `invoiceDetails` 核心字段
+    - `specificInfo.medicalServiceOutpatient.invoiceDetails`
+    - `specificInfo.medicalServiceOutpatient.invoiceDetails.itemName`
+    - `specificInfo.medicalServiceOutpatient.invoiceDetails.unit`
+    - `specificInfo.medicalServiceOutpatient.invoiceDetails.quantityDisplay`
+    - `specificInfo.medicalServiceOutpatient.invoiceDetails.amount`
+    - `specificInfo.medicalServiceOutpatient.invoiceDetails.taxAmount`
+    - `specificInfo.medicalServicesInpatient.invoiceDetails`
+    - `specificInfo.medicalServicesInpatient.invoiceDetails.itemName`
+    - `specificInfo.medicalServicesInpatient.invoiceDetails.amount`
+    - `specificInfo.medicalServicesInpatient.invoiceDetails.taxAmount`
+  - 已将 `real-estate-sale-field-format` 绑定到
+    - `specificInfo.realEstateSales.realEstateWarrantNumber`
+    - `specificInfo.realEstateSales.realEstateAddress`
+    - `specificInfo.realEstateSales.realEstateUnitNumber`
+    - `specificInfo.realEstateSales.actualTransactionAmountIncludingTax`
+    - `specificInfo.realEstateSales.landValueAddedTaxProjectNumber`
+    - `specificInfo.realEstateSales.crossRegionIdentifier`
+    - `specificInfo.realEstateSales.approvedTaxPrice`
+  - 已将 `real-estate-lease-field-format` 绑定到
+    - `specificInfo.realEstateLease.realEstateWarrantNumber`
+    - `specificInfo.realEstateLease.realEstateAddress`
+    - `specificInfo.realEstateLease.leaseTermBeginsAndEnds`
+    - `specificInfo.realEstateLease.crossRegionIdentifier`
+  - 已将 `medical-province-custom-element-name-content-pair` 绑定到
+    - `specificInfo.medicalServiceOutpatient.provinceCustomElements`
+    - `specificInfo.medicalServicesInpatient.provinceCustomElements`
+  - 已将 `medical-org-type-mutual-exclusive` 绑定到
+    - `specificInfo.medicalServiceOutpatient.orgType`
+    - `specificInfo.medicalServiceOutpatient.otherOrgType`
+    - `specificInfo.medicalServicesInpatient.orgType`
+    - `specificInfo.medicalServicesInpatient.otherOrgType`
+  - 已将 `medical-insurance-type-mutual-exclusive` 绑定到
+    - `specificInfo.medicalServiceOutpatient.medicalInsuranceType`
+    - `specificInfo.medicalServiceOutpatient.otherMedicalInsuranceType`
+    - `specificInfo.medicalServicesInpatient.medicalInsuranceType`
+    - `specificInfo.medicalServicesInpatient.otherMedicalInsuranceType`
+  - 已将 `medical-insurance-type-range` 绑定到
+    - `specificInfo.medicalServiceOutpatient.medicalInsuranceType`
+    - `specificInfo.medicalServicesInpatient.medicalInsuranceType`
+  - 已将 `medical-gender-range` 绑定到
+    - `specificInfo.medicalServiceOutpatient.gender`
+    - `specificInfo.medicalServicesInpatient.gender`
+  - 已将 `medical-date-format` 绑定到
+    - `specificInfo.medicalServiceOutpatient.medicalDate`
+    - `specificInfo.medicalServicesInpatient.inHospitalDate`
+    - `specificInfo.medicalServicesInpatient.outHospitalDate`
+  - 已将 `medical-id-field-length` 绑定到
+    - `specificInfo.medicalServiceOutpatient.medicalInsuranceId`
+    - `specificInfo.medicalServiceOutpatient.patientIdType`
+    - `specificInfo.medicalServiceOutpatient.patientIdNumber`
+    - `specificInfo.medicalServicesInpatient.medicalInsuranceId`
+    - `specificInfo.medicalServicesInpatient.patientIdType`
+    - `specificInfo.medicalServicesInpatient.patientIdNumber`
+  - 已将 `medical-basic-field-length` 绑定到
+    - `specificInfo.medicalServiceOutpatient.bizCode`
+    - `specificInfo.medicalServiceOutpatient.patientNumber`
+    - `specificInfo.medicalServiceOutpatient.otherOrgType`
+    - `specificInfo.medicalServiceOutpatient.otherMedicalInsuranceType`
+    - `specificInfo.medicalServiceOutpatient.patientName`
+    - `specificInfo.medicalServicesInpatient.bizCode`
+    - `specificInfo.medicalServicesInpatient.caseNumber`
+    - `specificInfo.medicalServicesInpatient.hospitalizationNumber`
+    - `specificInfo.medicalServicesInpatient.departmentName`
+    - `specificInfo.medicalServicesInpatient.otherOrgType`
+    - `specificInfo.medicalServicesInpatient.otherMedicalInsuranceType`
+    - `specificInfo.medicalServicesInpatient.patientName`
+  - 已将 `medical-inpatient-fee-detail-quantity-length` 绑定到
+    - `specificInfo.medicalServicesInpatient.feeDetails.quantityValueDisplay`
+  - 已将 `medical-inpatient-fee-detail-reference-match`、`medical-inpatient-fee-detail-amount-match` 绑定到 `specificInfo.medicalServicesInpatient.feeDetails`
+  - 已将 `medical-invoice-detail-amount-sum-match`、`medical-invoice-detail-tax-sum-match` 绑定到
+    - `specificInfo.medicalServiceOutpatient.invoiceDetails`
+    - `specificInfo.medicalServicesInpatient.invoiceDetails`
+
+## Authoritative Source
+
+- 官方依据：`当前版式与XML规范`
+- 当前仓库内未发现独立的第二份“生成规则模板”文件。
+- 因此本次 `einvoice-spec` 扩充，统一以该 PDF 为正式依据。
+
+## This Round
+
+- 日期：`2026-03-25`
+- 范围：`M1 规范资产第一轮扩充`
+- 目标：
+  - 扩字段目录
+  - 扩票种注册表
+  - 扩XML映射表
+  - 扩校验规则目录
+  - 不在本轮宣称已完成严格版式PDF解析
+
+## Explicit Decisions
+
+- `field-catalog.json`
+  - 保留 `required` 作为当前运行时强校验开关。
+  - 新增 `normativeRequired` 表示规范层面的正式必填要求，供后续规则引擎接管。
+  - 对已经存在 PDF profile 或 PDF 专用解析路径的字段，`visibleSources` 需要同步补到 `PDF`，避免 completeness 误判为 `NOT_VISIBLE`。
+  - 本轮已将 `specificInfo.redEInvoice`、`specificInfo.redEInvoice.originalInvoiceCode`、`specificInfo.redEInvoice.creditNoteNumber` 的 `visibleSources` 同步补到 `PDF`，与新落地的红字 PDF 文本提取保持一致。
+  - 本轮继续补齐了 `medicalServicesInpatient` 已解析但未登记的叶子字段目录项，并补齐了 parser 中引用的容器级 `specificInfo.*` 根节点目录项。
+  - 同时为这些容器级根节点补上了 `FieldPathAccessor.getValue(...)` 读取支撑，使当前 `XmlInvoiceParser / PdfInvoiceParser` 与 `field-catalog.json` 的审计差异收敛为 `0`（不计 `raw / present` 运行时辅助字段）。
+  - 本轮继续将 `construction_service` 的 PDF 多行明细扩展列表纳入字段目录：当前已新增 `specificInfo.constructionServices.details` 及其 `name / occurredSite / itemName / amount / taxRate / taxRateDisplay / taxAmount` 七个叶子字段，并显式标记为 `PDF` 可见。
+  - `FieldPathAccessor.getValue(...)` 现已继续支持 `object-list` 叶子路径聚合读取，`CompletenessAnalyzer` 也开始沿祖先 `fieldSources` 推断覆盖范围；因此当前 `lineItems`、医疗列表和建筑服务明细列表叶子字段都能直接参与 completeness / required / rule 前置判定。
+
+- `invoice-type-registry.json`
+  - 对已在规范文本中明确出现、且当前可稳定识别的票种建立注册项。
+  - 对卷烟、电子烟、拖拉机和联合收割机，按 当前规范 记录为“隐性标签”。
+  - 卷烟、电子烟对应的 PDF profile 已补充少量常见商品词兜底识别，如 `雪茄烟`、`烟丝`、`烟弹`，但仍不构成完全可靠的隐性标签反推能力。
+  - 第三轮核对后，修正了 `real_estate_lease` 的票面标签约束，使其与规范中“应展示不动产经营租赁服务标签”的要求一致。
+  - 第四轮核对后，继续修正了 `freight_transport / passenger_transport / construction_service / scrap_product_purchase` 的票面标签约束，使其与规范中的可见标签要求一致。
+  - 同时将 `agricultural_sale.tagText` 对齐为规范总则中的票面文案 `自产农产票销售`，避免把规范写法误判为标签缺失。
+  - 第二轮核对后，修正了部分 XML 节点名：
+    - `freight_transport -> FreightService`
+    - `passenger_transport -> PassengerTransportation`
+    - `vehicle_vessel_tax_collection -> TaxationOfVehicleAndVesselUseTax`
+    - `construction_service -> ConstructionServices`
+    - `medical_outpatient -> MedicalService-Outpatient`
+  - 本轮继续将 `construction_service.xmlMarkers` 从仅复数 `ConstructionServices` 扩展为同时兼容 `ConstructionService`，与 `XmlInvoiceParser` 的双别名解析保持一致，避免单数节点样本在票种识别上退回基础普票。
+
+- `xml-mapping-registry.json`
+  - 优先登记确定性较高的 XML 节点名和备选路径。
+  - 对尚未拿到完整样本验证的字段，允许先登记候选路径，但不在本轮承诺全部已验证。
+
+- `validation-rule-catalog.json`
+  - 规则目录允许先于执行器完整落地。
+  - 通过 `implemented` 显式区分“已编码执行”和“仅完成规范登记”。
+  - 本轮新增了 `real-estate-sale-field-format`，用于约束不动产销售服务字段长度与金额精度符合规范中的 `varchar(28/120/28/16/1)`、`number(18,2)` 定义。
+  - 本轮新增了 `real-estate-sale-approved-tax-price-required-fields`，用于约束不动产销售服务在核定计税场景下必须提供 `ActualTransactionAmountIncludingTax`。
+  - 本轮新增了 `real-estate-lease-field-format`，用于约束不动产经营租赁服务 `realEstateWarrantNumber / realEstateAddress / leaseTermBeginsAndEnds / crossRegionIdentifier` 符合规范中的 `varchar(28/120)`、`date(40)`、`varchar(1)` 定义，并兼容当前 PDF 票面 `yyyy-MM-dd至yyyy-MM-dd` 的租期展示形式。
+  - 本轮新增了 `party-contact-field-length`，用于约束购销方 `name / address / phone / bankName / bankAccount` 符合规范正文中已明确给出的 `300 / 300 / 60 / 120 / 50` 位长度上限。
+  - 本轮新增了 `remark-core-field-length`，用于约束 `remarks.remark / remarks.payee / remarks.reviewer / remarks.drawer` 符合规范正文中已明确给出的 `450 / 150 / 75 / 300` 位长度上限。
+  - `digital-real-estate-sale.json` 进一步兼容了规范字段标题别名，如 `不动产单元编码（网签合同编号）`、`房屋实际成交含税金额`、`产权证书（不动产权证号码）`。
+  - `digital-real-estate-lease.json` 已兼容规范字段标题别名 `产权证书（不动产权证号码）`。
+  - `digital-medical-outpatient.json`、`digital-medical-inpatient.json` 已兼容门诊/住院支付金额字段的规范标题别名，如 `医保统筹基金支付金额`、`其他支付金额`、`个人账户支付金额`、`个人现金支付金额`、`个人自付金额`、`个人自费金额`。
+  - `MedicalService-Outpatient.QuantityOfProvinceCustomElement`、`MedicalServices-Inpatient.QuantityOfProvinceCustomElement` 已补入统一模型，并登记到 `field-catalog.json`，当前仅标记为 `XML / OFD` 可见字段。
+  - `medical-province-custom-element-count-match` 已补强到 `ValidationEngine`，校验医疗门诊 / 住院 `QuantityOfProvinceCustomElement` 必须符合 `number(2)` 整数定义，且与 `ProvinceCustomElement` 列表条数一致。
+  - `medical-province-custom-element-name-content-pair` 已落地到 `ValidationEngine`，校验医疗门诊 / 住院 `ProvinceCustomElement` 中 `name / content` 任一非空时另一栏不得为空。
+  - `medical-org-type-mutual-exclusive` 已落地到 `ValidationEngine`，校验医疗门诊 / 住院 `OrgType / OtherOrgType` 不得同时填写。
+  - `medical-insurance-type-mutual-exclusive` 已落地到 `ValidationEngine`，校验医疗门诊 / 住院 `MedicalInsuranceType / OtherMedicalInsuranceType` 不得同时填写。
+  - `medical-insurance-type-range` 已落地到 `ValidationEngine`，校验医疗门诊 / 住院 `MedicalInsuranceType` 代码范围只能为 `01~05`。
+  - `medical-gender-range` 已落地到 `ValidationEngine`，校验医疗门诊 / 住院 `Gender` 代码范围只能为 `1 / 2`。
+  - `medical-date-format` 已落地到 `ValidationEngine`，校验医疗门诊 `MedicalDate` 必须符合 `yyyy-MM-dd HH:mm:ss`，住院 `InHospitalDate / OutHospitalDate` 必须符合 `yyyyMMdd`。
+  - `medical-id-field-length` 已落地到 `ValidationEngine`，校验医疗门诊 / 住院 `MedicalInsuranceID`、`PatientIdType / PatientIDType`、`PatientIdNumber / PatientIDNumber` 长度符合规范中的 `varchar(20/3/30)`。
+  - `medical-basic-field-length` 已落地到 `ValidationEngine`，校验医疗门诊 / 住院 `BizCode`、`PatientNumber / CaseNumber / HospitalizationNumber`、`DepartmentName`、`OrgType`、`OtherOrgType`、`OtherMedicalInsuranceType`、`PatientName`、`PayerParty`、`Payee` 长度符合规范中的 `varchar` 长度定义。
+  - `medical-payment-amount-format` 已落地到 `ValidationEngine`，校验医疗门诊 / 住院单值支付金额字段符合规范中的 `number(18,4)`。
+  - `medical-list-field-format` 已落地到 `ValidationEngine`，校验门诊 / 住院主票 `invoiceDetails` 核心字段，以及门诊 / 住院 `ProvinceCustomElement`、门诊 `OtherDetailsOfOutpatientClinic`、住院 `OtherDetailsOfHospitalization / FeeDetails` 中正文已明示的序号长度、文本长度以及收费明细 `Amount / ComTaxAm / TaxRate` 的精度定义。
+  - `digital-vehicle-vessel-tax-collection.json` 已兼容规范字段标题别名 `车辆识别代码（车架号码）`。
+  - 通用 `PdfInvoiceParser` 已补抓红字发票核心字段 `被红冲蓝字数电发票号码（备注）` 与 `红字发票信息确认单编号`，不再只依赖 XML/OFD 侧 `RedEInvoice` 子树。
+  - `red-invoice-confirmation-match` 已在 `FULL_COMPLIANCE` 范围内落地，当前通过 `generationContext.redInvoiceContext` 消费红字确认单关键标识、状态字段和确认单摘要，校验对应蓝字发票号码、确认单编号、确认单状态/有效性/已使用、购销方、金额和明细一致性。
+  - 通用 `ValidationEngine` 已补 `line-item-amount-sum`，对齐规范 OCR 中“金额汇总校验 | 所有商品行不含税金额之和 - 合计金额 | <= 0.01”。
+  - 通用 `ValidationEngine` 已补 `line-item-tax-formula`，对齐规范 OCR 中“普通征税单行税额校验 | 不含税金额 * 税率（不含税税率） - 税额 | <= 0.06”。
+  - 通用 `ValidationEngine` 已补 `line-item-tax-calculation-sum`，对齐规范 OCR 中“普通征税汇总税额校验 | 不含税金额 * 税率（不含税税率）第1行 + ... + 第N行 - 税额合计 | <= 1.27”。
+  - 通用 `ValidationEngine` 已补 `line-item-field-format`，当前对当前统一模型已稳定承接的明细序号、项目名称、规格型号、单位、金额、税率、税额、含税金额、税收分类编码、对应蓝字发票明细序号执行长度和数值精度校验；其中金额类字段当前按去尾零后的归一化数值判断，避免把仅多出尾零的合法值误报为超精度。
+  - 通用 `ValidationEngine` 已补 `line-item-dictionary`，当前校验通用 `lineItems` 中 `LineNature` 取值范围为 `00 / 01 / 02`，并校验 `PreferentialPolicyFlag` 在非空时取值范围为 `01~18`。
+  - 通用 `ValidationEngine` 已补 `red-invoice-field-length`，当前校验红字发票 `OriginalInvoiceCode / CreditNoteNumber` 长度不超过规范中的 `20 / 20` 位上限；`creditNoteUuid` 当前仍保留为后续解析闭环项，本轮不纳入该规则。
+  - 通用 `ValidationEngine` 已补 `platform-number-field-length`，当前校验 `documentInfo.platformNumber` 长度不超过规范中的 `20` 位上限；同时已补解析测试，显式锁定现有 `ptbh -> documentInfo.platformNumber` 的 XML/OFD 落值链路。
+  - 通用 `ValidationEngine` 已补 `construction-service-field-format`，当前校验 `XML / OFD / PDF` 建设服务 `OccurredSite / ItemName / LandValueAddedTaxProjectNumber / CrossRegionIdentifier` 长度不超过规范中的 `120 / 80 / 16 / 1` 位上限；PDF 侧除发票级字段外，也继续校验 `specificInfo.constructionServices.details[].occurredSite / itemName`。
+  - 通用 `ValidationEngine` 已补 `differential-tax-line-tax-formula`，当前已扩到 `XML / OFD / PDF`，并对齐规范 OCR 中“差额征税单行税额校验 | (含税金额 - 扣除金额) / (1 + 税率) * 税率 - 税额 | <= 蓝字 0.06 / 红字 1.27”。
+  - 差额征税 PDF profile 已补 `specificInfo.differentialTaxation.deduction / salesIncludingTax`；其中 `salesIncludingTax` 在票面未显式出现时，当前按 `差额开票 -> 价税合计 + deduction`、`全额开票 -> 价税合计` 推导。
+  - 差额征税税额校验已补“全额开票扣除额不参与税额计算”分支，避免把规范允许展示但不参与税额反算的 `deduction` 误纳入 `全额开票` 场景。
+  - 医疗 PDF 主票 `invoiceDetails` 的金额汇总和税额汇总已拆分为两条规则登记，避免单个规则目录项同时承载 `ERROR` 与 `WARN` 两类 finding。
+
+- `medical_outpatient` PDF 明细建模
+  - 门诊票票面中的 7 列“发票明细”已单独建模为 `specificInfo.medicalServiceOutpatient.invoiceDetails`。
+  - 不再尝试把该结构强行映射到通用 `lineItems`。
+  - 也不与 XML 的 `MedicalService-Outpatient.OtherDetailsOfOutpatientClinic` 混用，因为二者字段语义并不一致。
+  - 为保留票面原始数量展示值，项目模型额外补充了 `specificInfo.medicalServiceOutpatient.invoiceDetails[].quantityDisplay`；该字段属于仓库内解析补偿字段，不是规范中的独立 XML 节点。
+  - `specificInfo.medicalServiceOutpatient.invoiceDetails`、`specificInfo.medicalServiceOutpatient.provinceCustomElements`、`specificInfo.medicalServiceOutpatient.otherDetails` 的 PDF 侧当前已支持页级 `regions + anchors + columns` 解析，并保留简单行式文本兜底；但暂未扩展为通用区域/表格级分页反解。
+  - 当前 `PdfInvoiceParser` 已将 PDF 容器级来源跟踪收口为通用 `specificInfo` 根节点补记；门诊根节点 `specificInfo.medicalServiceOutpatient` 在任一子字段已落值、但根节点尚未记来源时，也会自动补记 `fieldSources.strategy = pdf-specific-root`。
+  - `PdfRemarkParsingTest` 已补服务层入口锁定，当前普通门诊样例与定位列样例都会显式校验 `detectedSourceFormat = PDF`，并确认根节点 `specificInfo.medicalServiceOutpatient` 的 `fieldSources.strategy = pdf-specific-root`。
+
+- `medical_inpatient` PDF 明细建模
+  - 住院主票票面中的 8 列“发票明细”已单独建模为 `specificInfo.medicalServicesInpatient.invoiceDetails`。
+  - 不再尝试把该结构强行映射到通用 `lineItems`。
+  - 该结构也不与 `MedicalServices-Inpatient.FeeDetails` 混用，因为后者对应的是住院收费清单，不是主票发票明细。
+- 为保留 `FeeDetails.Quantity` 原文和 PDF 票面“数量/单位”原始展示段，项目模型额外补充了 `specificInfo.medicalServicesInpatient.feeDetails[].quantityDisplay`；同时新增 `specificInfo.medicalServicesInpatient.feeDetails[].quantityValueDisplay` 统一承载纯数量原文。这两个字段都属于仓库内解析补偿字段，不是规范中的独立节点。
+- 由于 PDF 住院收费清单页常把数量和单位并排或合并显示为 `2/次`、`1 天`、`1/天` 等形式，`quantityDisplay` 目前仍视为“票面展示串”，不直接等同于规范里的纯 `Quantity` 字段；`quantityValueDisplay` 则保留从该展示串中拆出的纯数量文本。
+- 在此基础上，已新增 `medical-inpatient-fee-detail-quantity-length`，当前统一对 `XML / OFD / PDF` 中可对应 `FeeDetails.Quantity` 纯数量原文的 `quantityValueDisplay` 执行 `varchar(25)` 长度校验。
+  - `specificInfo.medicalServicesInpatient.invoiceDetails`、`specificInfo.medicalServicesInpatient.provinceCustomElements`、`specificInfo.medicalServicesInpatient.otherDetails`、`MedicalServices-Inpatient.FeeDetails` 的 PDF 侧当前已支持页级 `regions + anchors + columns` 解析，并保留简单行式文本兜底；但暂未扩展为通用区域/表格级分页反解。
+  - 当前 `PdfInvoiceParser` 已将 PDF 容器级来源跟踪收口为通用 `specificInfo` 根节点补记；住院根节点 `specificInfo.medicalServicesInpatient` 在任一子字段已落值、但根节点尚未记来源时，也会自动补记 `fieldSources.strategy = pdf-specific-root`。
+  - `PdfRemarkParsingTest` 已补服务层入口锁定，当前普通住院样例与定位列样例都会显式校验 `detectedSourceFormat = PDF`，并确认根节点 `specificInfo.medicalServicesInpatient` 的 `fieldSources.strategy = pdf-specific-root`。
+
+- `real_estate_sale` PDF 根节点来源跟踪
+  - `specificInfo.realEstateSales` 已纳入通用 `specificInfo` 根节点补记链路；当前只要 PDF 已解析出产权证书号、不动产地址、不动产单元编码、实际成交含税金额等任一已登记字段，就会自动补记根节点 `fieldSources.strategy = pdf-specific-root`。
+  - `PdfInvoiceParserTest` 已新增非医疗锁定样例，显式确认 `specificInfo.realEstateSales.realEstateAddress` 单字段落值也能触发根节点来源补记。
+  - `PdfRemarkParsingTest` 已继续补服务层入口锁定，当前 `real_estate_sale` 普通样例与规范标题别名样例都会显式校验 `detectedSourceFormat = PDF`，并确认根节点 `specificInfo.realEstateSales` 的 `fieldSources.strategy = pdf-specific-root`。
+
+- 其他 PDF `specificInfo` 根节点来源跟踪
+  - `specificInfo.realEstateLease`、`specificInfo.redEInvoice`、`specificInfo.tractorAndHarvester`、`specificInfo.taxationOfVehicleAndVesselUseTax` 当前也已纳入通用 `specificInfo` 根节点补记链路；只要任一已登记叶子字段因 PDF 解析落值，根节点就会自动补记 `fieldSources.strategy = pdf-specific-root`。
+  - `PdfRemarkParsingTest` 已继续补服务层入口锁定：当前 `real_estate_lease` 普通样例与规范标题别名样例、`red_invoice` 备注字段样例、`vehicle_vessel_tax_collection` 普通样例与规范标题别名样例，以及 `tractor_harvester` PDF 样例，都会显式校验 `detectedSourceFormat = PDF`，并确认相应根节点来源已补记。
+  - `freight_transport / passenger_transport` 属于 parser 直接按明细区域落根节点来源的场景；`specificInfo.freightServices / specificInfo.passengerTransportations` 当前仍保持 `fieldSources.strategy = template-lines`，不会被通用 `specificInfo` 根节点补记覆盖。`PdfRemarkParsingTest` 已继续补普通样例与跨页样例锁定这一差异。
+
+## Known Gaps
+
+- PDF 仍然不是严格版式解析：
+  - 目前解析器仍以文本提取和正则模板为主。
+  - 尚未按页坐标、锚点区域、表格列边界执行严格提取。
+
+- 特定要素编码映射仍有待确认：
+  - 规范中给出了特定要素取值范围，但当前仓库没有完整“代码 -> 票种”正式对照表。
+  - 因此本轮票种注册表以“票种语义名 + XML节点名 + 票面标题关键词”为主。
+
+- 民航、铁路、报废产品收购等类型：
+  - 已在注册表登记。
+  - 其中民航、铁路当前只能从规范头部编码表确认到 `GeneralOrSpecialVAT=06/05` 对应“航空运输客票电子行程单 / 铁路电子客票”。
+  - 当前仓库已经在 XML/OFD/PDF 三侧补了 `EInvoiceType / GeneralOrSpecialVAT` 头部编码字段与独立 PDF profile，并补了票种识别、字典一致性校验和特定票种匹配校验；但更细的业务字段模型与规则仍未闭环，因此还不能按完整业务票种直接落地。
+  - `scrap_product_purchase` 重新核查后，规范 OCR 未检出独立 `ScrapProductPurchase` / `报废产品收购` 的 `SpecificInformation` 子节点，因此当前不再将其视为“尚缺 XML/OFD 侧独立 `specificInfo` 模型”的明确缺口。
+
+- 二维码：
+  - 已登记 QR 主串字段和 CRC 规则。
+  - 当前工程已经实现 PDF 首页面二维码图像解码、主串字段解析和 CRC 校验。
+  - XML 与 OFD 侧仍未做到二维码提取与校验能力对齐。
+
+## Next Milestones
+
+- `M2`
+  - 补全 XML/OFD 字段覆盖
+  - 把 `specificInfo` 从宽泛 `Map` 拆到强类型模型
+
+- `M3`
+  - 建立按票种/版式拆分的 PDF layout profile
+  - 引入坐标级字段提取和明细表格解析
+
+- `M4`
+  - 让 `validation-rule-catalog` 与规则执行器一一对齐
+  - 对 `implemented=false` 的规则逐条落地
+

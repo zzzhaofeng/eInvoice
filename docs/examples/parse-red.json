@@ -1,0 +1,35 @@
+{
+  "invoice": {
+    "documentInfo": {
+      "invoiceNumber": "24442000000022334455",
+      "issueDate": "2026-04-10",
+      "title": "电子发票（普通发票）",
+      "redBlueFlag": "RED",
+      "invoiceTypeName": "增值税电子普通发票"
+    },
+    "buyer": {
+      "name": "购方示例有限公司"
+    },
+    "seller": {
+      "name": "销方示例有限公司"
+    },
+    "totals": {
+      "amountIncludingTax": -113.0
+    },
+    "lineItems": [
+      {
+        "serialNumber": "1",
+        "name": "咨询服务",
+        "amount": -100.0,
+        "taxAmount": -13.0,
+        "correspondingBlueLineNumber": "1"
+      }
+    ],
+    "specificInfo": {
+      "redEInvoice": {
+        "originalInvoiceCode": "044002000111",
+        "creditNoteNumber": "HZ202604100001"
+      }
+    }
+  }
+}

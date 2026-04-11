@@ -1,0 +1,259 @@
+﻿{
+  "id": "digital-freight-transport",
+  "name": "Digital Freight Transport Invoice",
+  "description": "Layout-first profile for freight-transport digital-origin PDF invoices under 当前版式与XML规范. 当前主链优先走项目区和货物运输信息区的布局区域解析，文本拆行仅保留为降级路径。",
+  "invoiceTypes": [
+    "freight_transport"
+  ],
+  "templateVersion": "4.0.0",
+  "detectionKeywords": [
+    "电子发票",
+    "发票号码",
+    "开票日期",
+    "价税合计",
+    "货物运输服务",
+    "运输工具种类"
+  ],
+  "anchors": [
+    {
+      "id": "freight-title-number-line",
+      "type": "text-prefix",
+      "text": "电子发票（"
+    },
+    {
+      "id": "freight-issue-date-line",
+      "type": "text-prefix",
+      "text": "开票日期"
+    },
+    {
+      "id": "freight-party-name-line",
+      "type": "text-prefix",
+      "text": "购 名称"
+    },
+    {
+      "id": "freight-party-tax-id-line",
+      "type": "text-prefix",
+      "text": "信 统一社会信用代码/纳税人识别号"
+    },
+    {
+      "id": "freight-project-header",
+      "type": "text-prefix",
+      "text": "项目名称"
+    },
+    {
+      "id": "freight-detail-header",
+      "type": "text-prefix",
+      "text": "运输工具种类"
+    },
+    {
+      "id": "freight-footer-total",
+      "type": "text-prefix",
+      "text": "合计"
+    },
+    {
+      "id": "freight-total-amount-line",
+      "type": "text-prefix",
+      "text": "价税合计"
+    },
+    {
+      "id": "freight-footer-remark",
+      "type": "text-prefix",
+      "text": "备注"
+    },
+    {
+      "id": "freight-footer-drawer",
+      "type": "text-prefix",
+      "text": "开票人"
+    }
+  ],
+  "regions": [
+    {
+      "id": "freight-project-line-items",
+      "mode": "table",
+      "startAnchorIds": [
+        "freight-project-header"
+      ],
+      "endAnchorIds": [
+        "freight-detail-header",
+        "freight-footer-total",
+        "freight-footer-remark",
+        "freight-footer-drawer"
+      ],
+      "columns": [
+        {
+          "id": "unit",
+          "keywords": [
+            "单位"
+          ]
+        },
+        {
+          "id": "count",
+          "keywords": [
+            "数量"
+          ]
+        },
+        {
+          "id": "price",
+          "keywords": [
+            "单价"
+          ]
+        },
+        {
+          "id": "amount",
+          "keywords": [
+            "金额"
+          ]
+        },
+        {
+          "id": "tax_rate",
+          "keywords": [
+            "税率/征收率"
+          ]
+        },
+        {
+          "id": "tax_amount",
+          "keywords": [
+            "税额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freight-service-details",
+      "mode": "table",
+      "pageAnchorIds": [
+        "freight-detail-header"
+      ],
+      "startAnchorIds": [
+        "freight-detail-header"
+      ],
+      "endAnchorIds": [
+        "freight-footer-total",
+        "freight-footer-remark",
+        "freight-footer-drawer"
+      ],
+      "columns": [
+        {
+          "id": "transport_no",
+          "keywords": [
+            "运输工具牌号"
+          ]
+        },
+        {
+          "id": "departure",
+          "keywords": [
+            "起运地"
+          ]
+        },
+        {
+          "id": "destination",
+          "keywords": [
+            "到达地"
+          ]
+        },
+        {
+          "id": "goods_name",
+          "keywords": [
+            "运输货物名称"
+          ]
+        }
+      ]
+    }
+  ],
+  "fieldRules": [
+    {
+      "fieldKey": "documentInfo.title",
+      "scope": "TEXT",
+      "pattern": "(?m)(?<value>电子发票[（(][^)）\\r\\n]+[)）])"
+    },
+    {
+      "fieldKey": "documentInfo.label",
+      "scope": "TEXT",
+      "pattern": "(?m)(?<value>货物运输服务)"
+    },
+    {
+      "fieldKey": "documentInfo.invoiceNumber",
+      "scope": "TEXT",
+      "pattern": "发票号码[:：]?\\s*(?<value>\\d{20})"
+    },
+    {
+      "fieldKey": "documentInfo.issueDate",
+      "scope": "TEXT",
+      "pattern": "开票日期[:：]?\\s*(?<value>\\d{4}[年/-]\\d{2}[月/-]\\d{2}日?)"
+    },
+    {
+      "fieldKey": "seller.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "seller.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "buyer.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "buyer.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "totals.amountExcludingTax",
+      "scope": "TEXT",
+      "pattern": "合计\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.taxAmount",
+      "scope": "TEXT",
+      "pattern": "税额\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTaxUpper",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]大写[)）]\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTax",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]小写[)）]\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "remarks.drawer",
+      "scope": "TEXT",
+      "pattern": "开票人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.payee",
+      "scope": "TEXT",
+      "pattern": "收款人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.reviewer",
+      "scope": "TEXT",
+      "pattern": "复核人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    }
+  ],
+  "lineItemStartKeywords": [
+    "项目名称",
+    "应税明细"
+  ],
+  "lineItemEndKeywords": [
+    "合计",
+    "价税合计",
+    "备注",
+    "开票人"
+  ],
+  "unsupportedFields": [
+    "taxSupervisionInfo.*"
+  ],
+  "attributes": {
+    "requiredKeywords": [
+      "货物运输服务"
+    ]
+  }
+}
+

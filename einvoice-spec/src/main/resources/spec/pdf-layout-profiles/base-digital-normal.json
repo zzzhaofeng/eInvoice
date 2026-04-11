@@ -1,0 +1,291 @@
+﻿{
+  "id": "base-digital-normal",
+  "name": "Base Digital Normal Invoice",
+  "description": "Baseline text profile derived from 当前版式与XML规范 for digital-origin PDF parsing.",
+  "invoiceTypes": [
+    "digital_normal"
+  ],
+  "templateVersion": "4.0.0",
+  "detectionKeywords": [
+    "电子发票",
+    "发票号码",
+    "开票日期",
+    "价税合计"
+  ],
+  "anchors": [
+    {
+      "id": "base-normal-title-number-line",
+      "type": "text-prefix",
+      "text": "电子发票（普通发票）"
+    },
+    {
+      "id": "base-normal-title-line",
+      "type": "text-equals",
+      "text": "电子发票（普通发票）"
+    },
+    {
+      "id": "base-normal-invoice-number-line",
+      "type": "text-prefix",
+      "text": "发票号码"
+    },
+    {
+      "id": "base-normal-issue-date-line",
+      "type": "text-prefix",
+      "text": "开票日期"
+    },
+    {
+      "id": "base-normal-party-name-line",
+      "type": "text-prefix",
+      "text": "购 名称"
+    },
+    {
+      "id": "base-normal-party-tax-id-line",
+      "type": "text-prefix",
+      "text": "信 统一社会信用代码/纳税人识别号"
+    },
+    {
+      "id": "base-normal-seller-name-line",
+      "type": "text-prefix",
+      "text": "销售方名称"
+    },
+    {
+      "id": "base-normal-seller-tax-id-line",
+      "type": "text-prefix",
+      "text": "销售方统一社会信用代码/纳税人识别号"
+    },
+    {
+      "id": "base-normal-buyer-name-line",
+      "type": "text-prefix",
+      "text": "购买方名称"
+    },
+    {
+      "id": "base-normal-buyer-tax-id-line",
+      "type": "text-prefix",
+      "text": "购买方统一社会信用代码/纳税人识别号"
+    },
+    {
+      "id": "base-normal-line-items-header",
+      "type": "text-prefix",
+      "text": "项目名称"
+    },
+    {
+      "id": "base-normal-total-line",
+      "type": "text-prefix",
+      "text": "合计"
+    },
+    {
+      "id": "base-normal-tax-line",
+      "type": "text-prefix",
+      "text": "税额"
+    },
+    {
+      "id": "base-normal-total-amount-upper-line",
+      "type": "text-prefix",
+      "text": "价税合计（大写）"
+    },
+    {
+      "id": "base-normal-total-amount-lower-line",
+      "type": "text-prefix",
+      "text": "价税合计（小写）"
+    },
+    {
+      "id": "base-normal-remark-header",
+      "type": "text-prefix",
+      "text": "备注"
+    },
+    {
+      "id": "base-normal-remark-header-split",
+      "type": "text-prefix",
+      "text": "备"
+    },
+    {
+      "id": "base-normal-drawer-line",
+      "type": "text-prefix",
+      "text": "开票人"
+    }
+  ],
+  "regions": [
+    {
+      "id": "base-normal-standard-line-items",
+      "mode": "table",
+      "pageAnchorIds": [
+        "base-normal-line-items-header"
+      ],
+      "startAnchorIds": [
+        "base-normal-line-items-header"
+      ],
+      "endAnchorIds": [
+        "base-normal-total-line",
+        "base-normal-total-amount-upper-line",
+        "base-normal-total-amount-lower-line",
+        "base-normal-remark-header",
+        "base-normal-remark-header-split",
+        "base-normal-drawer-line"
+      ],
+      "columns": [
+        {
+          "id": "model",
+          "keywords": [
+            "规格型号"
+          ]
+        },
+        {
+          "id": "unit",
+          "keywords": [
+            "单位"
+          ]
+        },
+        {
+          "id": "count",
+          "keywords": [
+            "数量"
+          ]
+        },
+        {
+          "id": "price",
+          "keywords": [
+            "单价"
+          ]
+        },
+        {
+          "id": "amount",
+          "keywords": [
+            "金额"
+          ]
+        },
+        {
+          "id": "tax_rate",
+          "keywords": [
+            "税率/征收率"
+          ]
+        },
+        {
+          "id": "tax_amount",
+          "keywords": [
+            "税额"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base-normal-remark-block",
+      "mode": "line",
+      "pageAnchorIds": [
+        "base-normal-remark-header",
+        "base-normal-remark-header-split"
+      ],
+      "startAnchorIds": [
+        "base-normal-remark-header",
+        "base-normal-remark-header-split"
+      ],
+      "endAnchorIds": [
+        "base-normal-drawer-line"
+      ]
+    }
+  ],
+  "fieldRules": [
+    {
+      "fieldKey": "documentInfo.title",
+      "scope": "TEXT",
+      "pattern": "(?m)(?<value>电子发票[（(][^)）\\r\\n]+[)）])"
+    },
+    {
+      "fieldKey": "documentInfo.invoiceNumber",
+      "scope": "TEXT",
+      "pattern": "发票号码[:：]?\\s*(?<value>\\d{20})"
+    },
+    {
+      "fieldKey": "documentInfo.issueDate",
+      "scope": "TEXT",
+      "pattern": "开票日期[:：]?\\s*(?<value>\\d{4}[年/-]\\d{2}[月/-]\\d{2}日?)"
+    },
+    {
+      "fieldKey": "seller.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "seller.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "buyer.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "buyer.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "totals.amountExcludingTax",
+      "scope": "TEXT",
+      "pattern": "合计\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.taxAmount",
+      "scope": "TEXT",
+      "pattern": "税额\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTaxUpper",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]大写[)）]\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTax",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]小写[)）]\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "remarks.drawer",
+      "scope": "TEXT",
+      "pattern": "开票人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.payee",
+      "scope": "TEXT",
+      "pattern": "收款人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.reviewer",
+      "scope": "TEXT",
+      "pattern": "复核人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    }
+  ],
+  "lineItemStartKeywords": [
+    "项目名称",
+    "应税明细"
+  ],
+  "lineItemEndKeywords": [
+    "合计",
+    "价税合计",
+    "备注",
+    "开票人"
+  ],
+  "unsupportedFields": [
+    "taxSupervisionInfo.*"
+  ],
+  "attributes": {
+    "supportedFields": [
+      "documentInfo.invoiceTypeCode",
+      "documentInfo.invoiceTypeName",
+      "documentInfo.eInvoiceTypeCode",
+      "documentInfo.eInvoiceTypeName",
+      "documentInfo.generalOrSpecialVatCode",
+      "documentInfo.generalOrSpecialVatName",
+      "remarks.remark",
+      "remarks.bankInfos",
+      "remarks.paymentChannel",
+      "remarks.transactionNumber",
+      "buyer.bankName",
+      "buyer.bankAccount",
+      "seller.bankName",
+      "seller.bankAccount",
+      "additionalInfo.transactionRecords"
+    ]
+  }
+}
+

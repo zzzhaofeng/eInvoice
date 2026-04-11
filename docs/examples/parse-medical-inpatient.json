@@ -1,0 +1,51 @@
+{
+  "invoice": {
+    "documentInfo": {
+      "invoiceNumber": "24442000000040000001",
+      "issueDate": "2026-04-10",
+      "label": "医疗服务（住院）"
+    },
+    "buyer": {
+      "name": "张某某"
+    },
+    "seller": {
+      "name": "示例医院"
+    },
+    "totals": {
+      "amountIncludingTax": 3286.5
+    },
+    "lineItems": [
+      {
+        "serialNumber": "1",
+        "name": "医疗服务",
+        "amount": 3286.5
+      }
+    ],
+    "specificInfo": {
+      "medicalServicesInpatient": {
+        "bizCode": "ZY202604100001",
+        "hospitalizationNumber": "ZYH00012345",
+        "departmentName": "内科",
+        "inHospitalDate": "2026-04-01",
+        "outHospitalDate": "2026-04-10",
+        "patientName": "张某某",
+        "medicalInsuranceId": "4201XXXXXXXX0001",
+        "invoiceDetails": [
+          {
+            "serialNumber": "1",
+            "itemName": "床位费",
+            "amount": 800.0
+          }
+        ],
+        "feeDetails": [
+          {
+            "hospitalizationChargesDetailedSerialNumber": "1",
+            "costDetails": "检验费",
+            "quantity": 2,
+            "amount": 320.0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,518 @@
+﻿{
+  "id": "digital-medical-inpatient",
+  "name": "Digital Medical Inpatient Invoice",
+  "description": "Layout-first profile for medical-inpatient digital-origin PDF invoices under 当前版式与XML规范. 当前覆盖票头、购销方、金额汇总、开票人、单值住院要素，以及主票发票明细、省市自定义要素、otherDetails 列表和收费清单页 5 列 feeDetails 的页级 regions + anchors + columns 解析，并保留简单行式文本兜底。",
+  "invoiceTypes": [
+    "medical_inpatient"
+  ],
+  "templateVersion": "4.0.0",
+  "detectionKeywords": [
+    "电子发票",
+    "发票号码",
+    "开票日期",
+    "价税合计",
+    "医疗服务（住院）",
+    "病历号",
+    "住院号",
+    "住院时间起"
+  ],
+  "anchors": [
+    {
+      "id": "inpatient-title-line",
+      "type": "text-prefix",
+      "text": "电子发票（"
+    },
+    {
+      "id": "inpatient-invoice-number-line",
+      "type": "text-prefix",
+      "text": "发票号码"
+    },
+    {
+      "id": "inpatient-issue-date-line",
+      "type": "text-prefix",
+      "text": "开票日期"
+    },
+    {
+      "id": "inpatient-seller-name-line",
+      "type": "text-prefix",
+      "text": "销售方名称"
+    },
+    {
+      "id": "inpatient-seller-tax-id-line",
+      "type": "text-prefix",
+      "text": "销售方统一社会信用代码/纳税人识别号"
+    },
+    {
+      "id": "inpatient-buyer-name-line",
+      "type": "text-prefix",
+      "text": "购买方名称"
+    },
+    {
+      "id": "inpatient-buyer-tax-id-line",
+      "type": "text-prefix",
+      "text": "购买方统一社会信用代码/纳税人识别号"
+    },
+    {
+      "id": "inpatient-total-line",
+      "type": "text-prefix",
+      "text": "合计"
+    },
+    {
+      "id": "inpatient-tax-line",
+      "type": "text-prefix",
+      "text": "税额"
+    },
+    {
+      "id": "inpatient-total-amount-upper-line",
+      "type": "text-prefix",
+      "text": "价税合计（大写）"
+    },
+    {
+      "id": "inpatient-total-amount-lower-line",
+      "type": "text-prefix",
+      "text": "价税合计（小写）"
+    },
+    {
+      "id": "inpatient-drawer-line",
+      "type": "text-prefix",
+      "text": "开票人"
+    },
+    {
+      "id": "inpatient-invoice-details-header",
+      "type": "text-contains",
+      "text": "项目名称 金额 税额 备注 项目名称"
+    },
+    {
+      "id": "inpatient-province-custom-header",
+      "type": "text-prefix",
+      "text": "省市自定义要素序号"
+    },
+    {
+      "id": "inpatient-other-details-header",
+      "type": "text-equals",
+      "text": "明细序号 备注"
+    },
+    {
+      "id": "inpatient-fee-details-header",
+      "type": "text-prefix",
+      "text": "住院收费明细序号"
+    },
+    {
+      "id": "medical-fee-list-header",
+      "type": "text-contains",
+      "text": "费用明细",
+      "attributes": {
+        "section": "medical_fee_list",
+        "role": "header"
+      }
+    },
+    {
+      "id": "medical-fee-list-subtotal",
+      "type": "text-prefix",
+      "text": "小计",
+      "attributes": {
+        "section": "medical_fee_list",
+        "role": "footer"
+      }
+    },
+    {
+      "id": "medical-fee-list-payee",
+      "type": "text-prefix",
+      "text": "收款单位",
+      "attributes": {
+        "section": "medical_fee_list",
+        "role": "footer"
+      }
+    }
+  ],
+  "regions": [
+    {
+      "id": "inpatient-invoice-details",
+      "mode": "table",
+      "pageAnchorIds": [
+        "inpatient-invoice-details-header"
+      ],
+      "startAnchorIds": [
+        "inpatient-invoice-details-header"
+      ],
+      "endAnchorIds": [
+        "inpatient-province-custom-header",
+        "inpatient-other-details-header",
+        "inpatient-fee-details-header"
+      ],
+      "columns": [
+        {
+          "id": "first_item_name",
+          "keywords": [
+            "项目名称"
+          ]
+        },
+        {
+          "id": "first_amount",
+          "keywords": [
+            "金额"
+          ]
+        },
+        {
+          "id": "first_tax",
+          "keywords": [
+            "税额"
+          ]
+        },
+        {
+          "id": "first_remark",
+          "keywords": [
+            "备注"
+          ]
+        },
+        {
+          "id": "second_item_name",
+          "keywords": [
+            "项目名称"
+          ],
+          "attributes": {
+            "occurrence": 2
+          }
+        },
+        {
+          "id": "second_amount",
+          "keywords": [
+            "金额"
+          ],
+          "attributes": {
+            "occurrence": 2
+          }
+        },
+        {
+          "id": "second_tax",
+          "keywords": [
+            "税额"
+          ],
+          "attributes": {
+            "occurrence": 2
+          }
+        },
+        {
+          "id": "second_remark",
+          "keywords": [
+            "备注"
+          ],
+          "attributes": {
+            "occurrence": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "inpatient-province-custom-elements",
+      "mode": "table",
+      "pageAnchorIds": [
+        "inpatient-province-custom-header"
+      ],
+      "startAnchorIds": [
+        "inpatient-province-custom-header"
+      ],
+      "endAnchorIds": [
+        "inpatient-other-details-header",
+        "inpatient-fee-details-header"
+      ],
+      "columns": [
+        {
+          "id": "name",
+          "keywords": [
+            "省市自定义要素名称"
+          ]
+        },
+        {
+          "id": "content",
+          "keywords": [
+            "省市自定义要素内容"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inpatient-other-details",
+      "mode": "table",
+      "pageAnchorIds": [
+        "inpatient-other-details-header"
+      ],
+      "startAnchorIds": [
+        "inpatient-other-details-header"
+      ],
+      "endAnchorIds": [
+        "inpatient-fee-details-header"
+      ],
+      "columns": [
+        {
+          "id": "remark",
+          "keywords": [
+            "备注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medical-fee-list-page",
+      "mode": "table",
+      "pageAnchorIds": [
+        "medical-fee-list-header"
+      ],
+      "startAnchorIds": [
+        "medical-fee-list-header"
+      ],
+      "endAnchorIds": [
+        "medical-fee-list-subtotal",
+        "medical-fee-list-payee"
+      ],
+      "columns": [
+        {
+          "id": "quantity",
+          "keywords": [
+            "数量",
+            "单位"
+          ]
+        },
+        {
+          "id": "amount",
+          "keywords": [
+            "金额"
+          ]
+        },
+        {
+          "id": "tax",
+          "keywords": [
+            "税额"
+          ]
+        },
+        {
+          "id": "remark",
+          "keywords": [
+            "备注"
+          ]
+        }
+      ]
+    }
+  ],
+  "fieldRules": [
+    {
+      "fieldKey": "documentInfo.title",
+      "scope": "TEXT",
+      "pattern": "(?m)(?<value>电子发票[（(][^)）\\r\\n]+[)）])"
+    },
+    {
+      "fieldKey": "documentInfo.label",
+      "scope": "TEXT",
+      "pattern": "(?m)(?<value>医疗服务[（(]住院[)）])"
+    },
+    {
+      "fieldKey": "documentInfo.invoiceNumber",
+      "scope": "TEXT",
+      "pattern": "发票号码[:：]?\\s*(?<value>\\d{20})"
+    },
+    {
+      "fieldKey": "documentInfo.issueDate",
+      "scope": "TEXT",
+      "pattern": "开票日期[:：]?\\s*(?<value>\\d{4}[年/-]\\d{2}[月/-]\\d{2}(?:日?|\\s+\\d{2}:\\d{2}:\\d{2}))"
+    },
+    {
+      "fieldKey": "seller.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "seller.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "buyer.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "buyer.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.bizCode",
+      "scope": "TEXT",
+      "pattern": "业务流水号[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.caseNumber",
+      "scope": "TEXT",
+      "pattern": "病历号[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.hospitalizationNumber",
+      "scope": "TEXT",
+      "pattern": "住院号[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.departmentName",
+      "scope": "TEXT",
+      "pattern": "住院科别[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.inHospitalDate",
+      "scope": "TEXT",
+      "pattern": "住院时间起[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.outHospitalDate",
+      "scope": "TEXT",
+      "pattern": "住院时间止[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.prepayAmount",
+      "scope": "TEXT",
+      "pattern": "预缴金额[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,4})?)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.rechargeAmount",
+      "scope": "TEXT",
+      "pattern": "补缴金额[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,4})?)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.refundAmount",
+      "scope": "TEXT",
+      "pattern": "退费金额[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,4})?)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.orgType",
+      "scope": "TEXT",
+      "pattern": "(?:医疗机构类型代码|医疗机构类型)[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.otherOrgType",
+      "scope": "TEXT",
+      "pattern": "其他医疗机构类型[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.medicalInsuranceType",
+      "scope": "TEXT",
+      "pattern": "(?:医保类型代码|医保类型)[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.otherMedicalInsuranceType",
+      "scope": "TEXT",
+      "pattern": "其他医保类型[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.medicalInsuranceId",
+      "scope": "TEXT",
+      "pattern": "医保编号[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.gender",
+      "scope": "TEXT",
+      "pattern": "性别[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.fundPayAmount",
+      "scope": "TEXT",
+      "pattern": "医保统筹基金支付(?:金额)?[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,4})?)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.otherPayAmount",
+      "scope": "TEXT",
+      "pattern": "其他支付(?:金额)?[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,4})?)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.accountPayAmount",
+      "scope": "TEXT",
+      "pattern": "个人账户支付(?:金额)?[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,4})?)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.ownPayAmount",
+      "scope": "TEXT",
+      "pattern": "个人现金支付(?:金额)?[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,4})?)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.selfpaymentAmount",
+      "scope": "TEXT",
+      "pattern": "个人自付(?:金额)?[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,4})?)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.selfpaymentCost",
+      "scope": "TEXT",
+      "pattern": "个人自费(?:金额)?[:：]?\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,4})?)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.patientName",
+      "scope": "TEXT",
+      "pattern": "患者姓名[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.patientIdType",
+      "scope": "TEXT",
+      "pattern": "患者身份证件类型[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.patientIdNumber",
+      "scope": "TEXT",
+      "pattern": "患者身份证件号码[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.payerParty",
+      "scope": "TEXT",
+      "pattern": "交款人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "specificInfo.medicalServicesInpatient.payee",
+      "scope": "TEXT",
+      "pattern": "收款单位[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "totals.amountExcludingTax",
+      "scope": "TEXT",
+      "pattern": "合计\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.taxAmount",
+      "scope": "TEXT",
+      "pattern": "税额\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTaxUpper",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]大写[)）]\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTax",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]小写[)）]\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "remarks.drawer",
+      "scope": "TEXT",
+      "pattern": "开票人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.payee",
+      "scope": "TEXT",
+      "pattern": "收款人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.reviewer",
+      "scope": "TEXT",
+      "pattern": "复核人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    }
+  ],
+  "lineItemStartKeywords": [],
+  "lineItemEndKeywords": [],
+  "unsupportedFields": [
+    "lineItems",
+    "taxSupervisionInfo.*"
+  ],
+  "attributes": {
+    "requiredKeywords": [
+      "住院号",
+      "住院时间起",
+      "住院时间止"
+    ]
+  }
+}
+

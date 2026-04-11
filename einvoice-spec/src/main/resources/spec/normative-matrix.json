@@ -1,0 +1,2317 @@
+[
+  {
+    "key": "invoiceType.digital_special",
+    "entityType": "invoice-type",
+    "name": "数字化电子发票（增值税专用发票）",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["digital_special"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["基础数电专票属于规范正式票种。"]
+  },
+  {
+    "key": "invoiceType.digital_normal",
+    "entityType": "invoice-type",
+    "name": "数字化电子发票（普通发票）",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["digital_normal"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["基础数电普票属于规范正式票种。"]
+  },
+  {
+    "key": "invoiceType.construction_service",
+    "entityType": "invoice-type",
+    "name": "建筑服务发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["construction_service"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范明确 ConstructionServices 节点及票面标签。"]
+  },
+  {
+    "key": "invoiceType.real_estate_sale",
+    "entityType": "invoice-type",
+    "name": "不动产销售服务发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["real_estate_sale"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范明确 RealEstateSales 节点及票面标签。"]
+  },
+  {
+    "key": "invoiceType.real_estate_lease",
+    "entityType": "invoice-type",
+    "name": "不动产经营租赁服务发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["real_estate_lease"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范明确 RealEstateLease 节点，并在 当前规范 增加车牌号。"]
+  },
+  {
+    "key": "invoiceType.medical_outpatient",
+    "entityType": "invoice-type",
+    "name": "医疗服务（门诊）发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["medical_outpatient"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范明确 MedicalService-Outpatient 节点和票面标签。"]
+  },
+  {
+    "key": "invoiceType.medical_inpatient",
+    "entityType": "invoice-type",
+    "name": "医疗服务（住院）发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["medical_inpatient"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范明确 MedicalServices-Inpatient 与 FeeDetails 节点。"]
+  },
+  {
+    "key": "invoiceType.toll",
+    "entityType": "invoice-type",
+    "name": "通行费发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["toll"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["当前规范 恢复通行费版式规则。"]
+  },
+  {
+    "key": "invoiceType.freight_transport",
+    "entityType": "invoice-type",
+    "name": "货物运输服务发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["freight_transport"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范明确 FreightService 节点及票面标签。"]
+  },
+  {
+    "key": "invoiceType.passenger_transport",
+    "entityType": "invoice-type",
+    "name": "旅客运输服务发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["passenger_transport"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范明确 PassengerTransportation 节点及票面标签。"]
+  },
+  {
+    "key": "invoiceType.vehicle_vessel_tax_collection",
+    "entityType": "invoice-type",
+    "name": "代收车船税发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["vehicle_vessel_tax_collection"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范明确 TaxationOfVehicleAndVesselUseTax 节点及票面标签。"]
+  },
+  {
+    "key": "invoiceType.red_invoice",
+    "entityType": "invoice-type",
+    "name": "红字发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["red_invoice"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["红字票为覆盖型特征，可叠加在基础版或特定要素票种之上。"]
+  },
+  {
+    "key": "invoiceType.differential_taxation",
+    "entityType": "invoice-type",
+    "name": "差额征税发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["differential_taxation"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范明确 DifferentialTaxation 节点和票面标签。"]
+  },
+  {
+    "key": "invoiceType.agricultural_sale",
+    "entityType": "invoice-type",
+    "name": "自产农产品销售发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["agricultural_sale"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范明确 AgriculturalProductsSales 节点及票面标签。"]
+  },
+  {
+    "key": "invoiceType.agricultural_purchase",
+    "entityType": "invoice-type",
+    "name": "农产品收购发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["agricultural_purchase"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范明确 AgriculturalProductsPurchase 节点及票面标签，并增加支付信息展示规则。"]
+  },
+  {
+    "key": "invoiceType.photovoltaic_purchase",
+    "entityType": "invoice-type",
+    "name": "光伏收购发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["photovoltaic_purchase"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范明确 PhotovoltaicPurchase 节点及票面标签。"]
+  },
+  {
+    "key": "invoiceType.rare_earth",
+    "entityType": "invoice-type",
+    "name": "稀土发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["rare_earth"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范明确 RareEarth 节点，票面标签展示 XT。"]
+  },
+  {
+    "key": "invoiceType.refined_oil",
+    "entityType": "invoice-type",
+    "name": "成品油发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["refined_oil"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范明确 RefinedOil 节点及票面标签，并增加支付信息展示规则。"]
+  },
+  {
+    "key": "invoiceType.scrap_product_purchase",
+    "entityType": "invoice-type",
+    "name": "报废产品收购发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["scrap_product_purchase"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范明确票面标签与支付信息展示规则；当前未稳定证明独立 SpecificInformation 子节点。"]
+  },
+  {
+    "key": "invoiceType.tobacco",
+    "entityType": "invoice-type",
+    "name": "卷烟发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["tobacco"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["当前规范 规定卷烟为隐性标签。"]
+  },
+  {
+    "key": "invoiceType.electronic_tobacco",
+    "entityType": "invoice-type",
+    "name": "电子烟发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["electronic_tobacco"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["当前规范 规定电子烟为隐性标签。"]
+  },
+  {
+    "key": "invoiceType.tractor_harvester",
+    "entityType": "invoice-type",
+    "name": "拖拉机和联合收割机发票",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["tractor_harvester"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["当前规范 规定拖拉机和联合收割机为隐性标签。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.agriculturalProductsSales",
+    "entityType": "field-group",
+    "name": "农产品销售特定要素容器节点",
+    "evidenceStatus": "evidence-insufficient",
+    "invoiceTypes": ["agricultural_sale"],
+    "appliesTo": ["XML", "OFD"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.agriculturalProductsSales"],
+      "gateType": "container-only",
+      "specLineRanges": ["3542"]
+    },
+    "notes": ["当前仅能稳定证明 AgriculturalProductsSales 容器节点存在，尚无足够证据将其子字段纳入公共 typed schema。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.agriculturalProductsPurchase",
+    "entityType": "field-group",
+    "name": "农产品收购特定要素容器节点",
+    "evidenceStatus": "evidence-insufficient",
+    "invoiceTypes": ["agricultural_purchase"],
+    "appliesTo": ["XML", "OFD"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.agriculturalProductsPurchase"],
+      "gateType": "container-only",
+      "specLineRanges": ["3542"]
+    },
+    "notes": ["当前仅能稳定证明 AgriculturalProductsPurchase 容器节点存在，尚无足够证据将其子字段纳入公共 typed schema。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.photovoltaicPurchase",
+    "entityType": "field-group",
+    "name": "光伏收购特定要素容器节点",
+    "evidenceStatus": "evidence-insufficient",
+    "invoiceTypes": ["photovoltaic_purchase"],
+    "appliesTo": ["XML", "OFD"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.photovoltaicPurchase"],
+      "gateType": "container-only",
+      "specLineRanges": ["3542"]
+    },
+    "notes": ["当前仅能稳定证明 PhotovoltaicPurchase 容器节点存在，尚无足够证据将其子字段纳入公共 typed schema。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.rareEarth",
+    "entityType": "field-group",
+    "name": "稀土特定要素容器节点",
+    "evidenceStatus": "evidence-insufficient",
+    "invoiceTypes": ["rare_earth"],
+    "appliesTo": ["XML", "OFD"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.rareEarth"],
+      "gateType": "container-only",
+      "specLineRanges": ["3542"]
+    },
+    "notes": ["当前仅能稳定证明 RareEarth 容器节点存在，尚无足够证据将其子字段纳入公共 typed schema。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.refinedOil",
+    "entityType": "field-group",
+    "name": "成品油特定要素容器节点",
+    "evidenceStatus": "evidence-insufficient",
+    "invoiceTypes": ["refined_oil"],
+    "appliesTo": ["XML", "OFD"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.refinedOil"],
+      "gateType": "container-only",
+      "specLineRanges": ["3542"]
+    },
+    "notes": ["当前仅能稳定证明 RefinedOil 容器节点存在，尚无足够证据将其子字段纳入公共 typed schema。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.tobacco",
+    "entityType": "field-group",
+    "name": "卷烟特定要素容器节点",
+    "evidenceStatus": "evidence-insufficient",
+    "invoiceTypes": ["tobacco"],
+    "appliesTo": ["XML", "OFD"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.tobacco"],
+      "gateType": "container-only",
+      "specLineRanges": ["3542"]
+    },
+    "notes": ["当前仅能稳定证明 Tobacco 容器节点存在，尚无足够证据将其子字段纳入公共 typed schema。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.electronicTobacco",
+    "entityType": "field-group",
+    "name": "电子烟特定要素容器节点",
+    "evidenceStatus": "evidence-insufficient",
+    "invoiceTypes": ["electronic_tobacco"],
+    "appliesTo": ["XML", "OFD"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.electronicTobacco"],
+      "gateType": "container-only",
+      "specLineRanges": ["3542"]
+    },
+    "notes": ["当前仅能稳定证明 ElectronicTobacco 容器节点存在，尚无足够证据将其子字段纳入公共 typed schema。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.constructionServices",
+    "entityType": "field-group",
+    "name": "建筑服务特定要素 typed 根节点",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["construction_service"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.constructionServices"]
+    },
+    "notes": ["ConstructionServices 根节点及已公开字段已在 parser、field catalog、xml mapping 和 validation rules 中对齐；PDF 侧 details[] 仅作为布局扩展列表。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.realEstateSales",
+    "entityType": "field-group",
+    "name": "不动产销售特定要素 typed 根节点",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["real_estate_sale"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.realEstateSales"]
+    },
+    "notes": ["RealEstateSales 根节点及已公开字段已完成 typed schema、XML 映射和字段规则对齐。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.medicalServiceOutpatient",
+    "entityType": "field-group",
+    "name": "医疗服务门诊特定要素 typed 根节点",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["medical_outpatient"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.medicalServiceOutpatient"]
+    },
+    "notes": ["MedicalService-Outpatient / MedicalServices-Outpatient 根节点已统一归并到公共 typed schema；更细的 orgType / patientIdType 规则仍按既有门禁维持。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.medicalServicesInpatient",
+    "entityType": "field-group",
+    "name": "医疗服务住院特定要素 typed 根节点",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["medical_inpatient"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.medicalServicesInpatient"]
+    },
+    "notes": ["MedicalServices-Inpatient 根节点已与公共 typed schema、XML 映射和字段规则对齐。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.differentialTaxation",
+    "entityType": "field-group",
+    "name": "差额征税特定要素 typed 根节点",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["differential_taxation"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.differentialTaxation"]
+    },
+    "notes": ["DifferentialTaxation 根节点及 deduction / salesIncludingTax 字段已完成 typed schema、XML 映射和规则对齐。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.redEInvoice",
+    "entityType": "field-group",
+    "name": "红字电子发票特定要素 typed 根节点",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["red_invoice"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.redEInvoice"]
+    },
+    "notes": ["RedEInvoice 根节点及 originalInvoiceCode / creditNoteNumber 已完成 typed schema 对齐；creditNoteUuid 继续维持证据门禁。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.realEstateLease",
+    "entityType": "field-group",
+    "name": "不动产租赁特定要素 typed 根节点",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["real_estate_lease"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.realEstateLease"]
+    },
+    "notes": ["RealEstateLease 根节点及已公开字段已完成 typed schema、XML 映射和字段规则对齐；plateNumber 更细长度规则继续维持门禁。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.freightServices",
+    "entityType": "field-group",
+    "name": "货物运输服务 typed 列表根节点",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["freight_transport"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.freightServices"]
+    },
+    "notes": ["FreightService / FreightTransport 别名节点当前统一归并到 public typed list 根节点。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.passengerTransportations",
+    "entityType": "field-group",
+    "name": "旅客运输 typed 列表根节点",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["passenger_transport"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.passengerTransportations"]
+    },
+    "notes": ["PassengerTransportation / PassengerTransport 别名节点当前统一归并到 public typed list 根节点。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.taxationOfVehicleAndVesselUseTax",
+    "entityType": "field-group",
+    "name": "代征车船使用税特定要素 typed 根节点",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["vehicle_vessel_tax_collection"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.taxationOfVehicleAndVesselUseTax"]
+    },
+    "notes": ["TaxationOfVehicleAndVesselUseTax / VehicleAndVesselTaxCollection 根节点及已公开字段已完成 typed schema 与别名映射对齐。"]
+  },
+  {
+    "key": "fieldGroup.specificInfo.tractorAndHarvester",
+    "entityType": "field-group",
+    "name": "拖拉机和联合收割机特定要素 typed 根节点",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["tractor_harvester"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "attributes": {
+      "fieldKeys": ["specificInfo.tractorAndHarvester"]
+    },
+    "notes": ["TractorandHarvester 根节点及 engineCode / chassisCode 字段已完成 typed schema、XML 映射和字段规则对齐。"]
+  },
+  {
+    "key": "invoiceType.civil_aviation.header",
+    "entityType": "field-group",
+    "name": "航空运输客票电子行程单头部票种字段",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["civil_aviation"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范头部票种类 GeneralOrSpecialVAT 的 06 对应航空运输客票电子行程单。"]
+  },
+  {
+    "key": "invoiceType.civil_aviation.detail",
+    "entityType": "field-group",
+    "name": "Civil aviation detail boundary",
+    "evidenceStatus": "blocked",
+    "blocked": true,
+    "invoiceTypes": ["civil_aviation"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "attributes": {
+      "blockedReason": "header-only-evidence",
+      "specLineRanges": ["101", "3355-3368"],
+      "publicSurface": "header-only",
+      "blockedPublicFields": ["lineItems", "specificInfo.*"],
+      "structuredSuppressionPaths": ["xml-structured", "ofd-embedded-xml"]
+    },
+    "notes": ["Current specification evidence only supports the header invoice-type fields; civil aviation detail fields remain blocked until stronger source evidence exists.", "Structured XML and OFD embedded-xml paths must not promote GoodsInfos or SpecificInformation detail content for this family onto the declared public surface."]
+  },
+  {
+    "key": "invoiceType.railway.header",
+    "entityType": "field-group",
+    "name": "铁路电子客票头部票种字段",
+    "evidenceStatus": "normative",
+    "invoiceTypes": ["railway"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "notes": ["规范头部票种类 GeneralOrSpecialVAT 的 05 对应铁路电子客票。"]
+  },
+  {
+    "key": "invoiceType.railway.detail",
+    "entityType": "field-group",
+    "name": "铁路电子客票专有业务字段",
+    "evidenceStatus": "blocked",
+    "blocked": true,
+    "invoiceTypes": ["railway"],
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "attributes": {
+      "blockedReason": "header-only-evidence",
+      "specLineRanges": ["101", "3355-3368"],
+      "publicSurface": "header-only",
+      "blockedPublicFields": ["lineItems", "specificInfo.*"],
+      "structuredSuppressionPaths": ["xml-structured", "ofd-embedded-xml"]
+    },
+    "notes": ["当前 当前规范文本 只能稳定证明头部票种编码，未足以支撑更细专有业务字段闭环。"]
+  },
+  {
+    "key": "capability.xml.structured",
+    "entityType": "capability",
+    "name": "XML 结构化解析",
+    "evidenceStatus": "sample-backed",
+    "appliesTo": ["XML", "OFD"],
+    "notes": ["当前仓库已具备结构化 XML 解析，但仍存在部分 SpecificInformation 深度不一致问题。"]
+  },
+  {
+    "key": "capability.ofd.layout",
+    "entityType": "capability",
+    "name": "OFD 版式解析",
+    "evidenceStatus": "example-backed",
+    "appliesTo": ["OFD"],
+    "notes": ["当前 OFD 版式链已区分 structured layout 与 text-fallback；当页面中存在 ImageObject / PathObject 等图像图形对象时，会输出 ofd-layout，否则保持 ofd-layout-text。"]
+  },
+  {
+    "key": "capability.pdf.layout",
+    "entityType": "capability",
+    "name": "PDF 版式解析",
+    "evidenceStatus": "example-backed",
+    "appliesTo": ["PDF"],
+    "notes": ["当前 PDF 主链已进入布局抽取阶段，但尚未完成全票种严格版式反解。"]
+  },
+  {
+    "key": "capability.pdf.layout.differential_taxation",
+    "entityType": "capability",
+    "name": "差额征税 PDF profile 主链",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["differential_taxation"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-differential-taxation"
+    },
+    "notes": ["当前已具备独立 PDF profile，并对差额征税字段维持版式主链加文本降级的现状登记。"]
+  },
+  {
+    "key": "layout.pdf.digital-differential-taxation.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "Differential-taxation public field anchor group",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["differential_taxation"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-differential-taxation",
+      "anchorIds": [
+        "differential-taxation-title-line",
+        "differential-taxation-invoice-number-line",
+        "differential-taxation-issue-date-line",
+        "differential-taxation-seller-name-line",
+        "differential-taxation-seller-tax-id-line",
+        "differential-taxation-buyer-name-line",
+        "differential-taxation-buyer-tax-id-line",
+        "differential-taxation-total-line",
+        "differential-taxation-tax-line",
+        "differential-taxation-total-amount-upper-line",
+        "differential-taxation-total-amount-lower-line",
+        "differential-taxation-drawer-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["Layout-anchor ownership for differential-taxation public header, totals, and drawer fields."]
+  },
+  {
+    "key": "layout.pdf.digital-differential-taxation.standard-line-items",
+    "entityType": "layout-region",
+    "name": "Differential-taxation standard line-items layout region",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["differential_taxation"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-differential-taxation",
+      "regionId": "differential-taxation-standard-line-items",
+      "anchorIds": [
+        "differential-taxation-line-items-header",
+        "differential-taxation-remark-line",
+        "differential-taxation-total-line",
+        "differential-taxation-total-amount-upper-line",
+        "differential-taxation-total-amount-lower-line",
+        "differential-taxation-drawer-line"
+      ],
+      "columnIds": ["model", "unit", "count", "price", "amount", "tax_rate", "tax_amount"],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["Layout-table ownership for differential-taxation standard line items."]
+  },
+  {
+    "key": "capability.pdf.layout.agricultural_sale",
+    "entityType": "capability",
+    "name": "自产农产品销售 PDF profile 主链",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["agricultural_sale"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-agricultural-sale"
+    },
+    "notes": ["当前已具备独立 PDF profile，用于承接自产农产品销售票面标签与基础字段解析。"]
+  },
+  {
+    "key": "capability.pdf.layout.agricultural_purchase",
+    "entityType": "capability",
+    "name": "农产品收购 PDF profile 主链",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["agricultural_purchase"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-agricultural-purchase"
+    },
+    "notes": ["当前已具备独立 PDF profile，用于承接农产品收购票面标签与支付信息解析。"]
+  },
+  {
+    "key": "capability.pdf.layout.photovoltaic_purchase",
+    "entityType": "capability",
+    "name": "光伏收购 PDF profile 主链",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["photovoltaic_purchase"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-photovoltaic-purchase"
+    },
+    "notes": ["当前已具备独立 PDF profile，用于承接光伏收购票面标签与基础字段解析。"]
+  },
+  {
+    "key": "capability.pdf.layout.rare_earth",
+    "entityType": "capability",
+    "name": "稀土 PDF profile 主链",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["rare_earth"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-rare-earth"
+    },
+    "notes": ["当前已具备独立 PDF profile，用于承接稀土票面标签与基础字段解析。"]
+  },
+  {
+    "key": "capability.pdf.layout.refined_oil",
+    "entityType": "capability",
+    "name": "成品油 PDF profile 主链",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["refined_oil"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-refined-oil"
+    },
+    "notes": ["当前已具备独立 PDF profile，用于承接成品油票面标签与支付信息解析。"]
+  },
+  {
+    "key": "layout.pdf.digital-agricultural-sale.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "Agricultural-sale public field anchor group",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["agricultural_sale"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-agricultural-sale",
+      "anchorIds": [
+        "agricultural-sale-title-line",
+        "agricultural-sale-invoice-number-line",
+        "agricultural-sale-issue-date-line",
+        "agricultural-sale-seller-name-line",
+        "agricultural-sale-seller-tax-id-line",
+        "agricultural-sale-buyer-name-line",
+        "agricultural-sale-buyer-tax-id-line",
+        "agricultural-sale-total-line",
+        "agricultural-sale-tax-line",
+        "agricultural-sale-total-amount-upper-line",
+        "agricultural-sale-total-amount-lower-line",
+        "agricultural-sale-drawer-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["Layout-anchor ownership for agricultural-sale public header, totals, and drawer fields."]
+  },
+  {
+    "key": "layout.pdf.digital-agricultural-purchase.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "Agricultural-purchase public field anchor group",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["agricultural_purchase"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-agricultural-purchase",
+      "anchorIds": [
+        "agricultural-purchase-title-line",
+        "agricultural-purchase-invoice-number-line",
+        "agricultural-purchase-issue-date-line",
+        "agricultural-purchase-seller-name-line",
+        "agricultural-purchase-seller-tax-id-line",
+        "agricultural-purchase-buyer-name-line",
+        "agricultural-purchase-buyer-tax-id-line",
+        "agricultural-purchase-total-line",
+        "agricultural-purchase-tax-line",
+        "agricultural-purchase-total-amount-upper-line",
+        "agricultural-purchase-total-amount-lower-line",
+        "agricultural-purchase-drawer-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["Layout-anchor ownership for agricultural-purchase public header, totals, and drawer fields."]
+  },
+  {
+    "key": "layout.pdf.digital-photovoltaic-purchase.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "Photovoltaic-purchase public field anchor group",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["photovoltaic_purchase"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-photovoltaic-purchase",
+      "anchorIds": [
+        "photovoltaic-purchase-title-line",
+        "photovoltaic-purchase-invoice-number-line",
+        "photovoltaic-purchase-issue-date-line",
+        "photovoltaic-purchase-seller-name-line",
+        "photovoltaic-purchase-seller-tax-id-line",
+        "photovoltaic-purchase-buyer-name-line",
+        "photovoltaic-purchase-buyer-tax-id-line",
+        "photovoltaic-purchase-total-line",
+        "photovoltaic-purchase-tax-line",
+        "photovoltaic-purchase-total-amount-upper-line",
+        "photovoltaic-purchase-total-amount-lower-line",
+        "photovoltaic-purchase-drawer-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["Layout-anchor ownership for photovoltaic-purchase public header, totals, and drawer fields."]
+  },
+  {
+    "key": "layout.pdf.digital-rare-earth.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "Rare-earth public field anchor group",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["rare_earth"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-rare-earth",
+      "anchorIds": [
+        "rare-earth-title-line",
+        "rare-earth-invoice-number-line",
+        "rare-earth-issue-date-line",
+        "rare-earth-seller-name-line",
+        "rare-earth-seller-tax-id-line",
+        "rare-earth-buyer-name-line",
+        "rare-earth-buyer-tax-id-line",
+        "rare-earth-total-line",
+        "rare-earth-tax-line",
+        "rare-earth-total-amount-upper-line",
+        "rare-earth-total-amount-lower-line",
+        "rare-earth-drawer-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["Layout-anchor ownership for rare-earth public header, totals, and drawer fields."]
+  },
+  {
+    "key": "layout.pdf.digital-refined-oil.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "Refined-oil public field anchor group",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["refined_oil"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-refined-oil",
+      "anchorIds": [
+        "refined-oil-title-line",
+        "refined-oil-invoice-number-line",
+        "refined-oil-issue-date-line",
+        "refined-oil-seller-name-line",
+        "refined-oil-seller-tax-id-line",
+        "refined-oil-buyer-name-line",
+        "refined-oil-buyer-tax-id-line",
+        "refined-oil-total-line",
+        "refined-oil-tax-line",
+        "refined-oil-total-amount-upper-line",
+        "refined-oil-total-amount-lower-line",
+        "refined-oil-drawer-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["Layout-anchor ownership for refined-oil public header, totals, and drawer fields."]
+  },
+  {
+    "key": "layout.pdf.digital-agricultural-sale.standard-line-items",
+    "entityType": "layout-region",
+    "name": "Agricultural-sale standard line-items layout region",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["agricultural_sale"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-agricultural-sale",
+      "regionId": "agricultural-sale-standard-line-items",
+      "anchorIds": [
+        "agricultural-sale-line-items-header",
+        "agricultural-sale-total-line",
+        "agricultural-sale-total-amount-upper-line",
+        "agricultural-sale-total-amount-lower-line",
+        "agricultural-sale-drawer-line"
+      ],
+      "columnIds": ["model", "unit", "count", "price", "amount", "tax_rate", "tax_amount"],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["Layout-table ownership for agricultural-sale standard line items."]
+  },
+  {
+    "key": "layout.pdf.digital-agricultural-purchase.standard-line-items",
+    "entityType": "layout-region",
+    "name": "Agricultural-purchase standard line-items layout region",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["agricultural_purchase"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-agricultural-purchase",
+      "regionId": "agricultural-purchase-standard-line-items",
+      "anchorIds": [
+        "agricultural-purchase-line-items-header",
+        "agricultural-purchase-remark-line",
+        "agricultural-purchase-total-line",
+        "agricultural-purchase-total-amount-upper-line",
+        "agricultural-purchase-total-amount-lower-line",
+        "agricultural-purchase-drawer-line"
+      ],
+      "columnIds": ["model", "unit", "count", "price", "amount", "tax_rate", "tax_amount"],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["Layout-table ownership for agricultural-purchase standard line items."]
+  },
+  {
+    "key": "layout.pdf.digital-photovoltaic-purchase.standard-line-items",
+    "entityType": "layout-region",
+    "name": "Photovoltaic-purchase standard line-items layout region",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["photovoltaic_purchase"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-photovoltaic-purchase",
+      "regionId": "photovoltaic-purchase-standard-line-items",
+      "anchorIds": [
+        "photovoltaic-purchase-line-items-header",
+        "photovoltaic-purchase-total-line",
+        "photovoltaic-purchase-total-amount-upper-line",
+        "photovoltaic-purchase-total-amount-lower-line",
+        "photovoltaic-purchase-drawer-line"
+      ],
+      "columnIds": ["model", "unit", "count", "price", "amount", "tax_rate", "tax_amount"],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["Layout-table ownership for photovoltaic-purchase standard line items."]
+  },
+  {
+    "key": "layout.pdf.digital-rare-earth.standard-line-items",
+    "entityType": "layout-region",
+    "name": "Rare-earth standard line-items layout region",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["rare_earth"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-rare-earth",
+      "regionId": "rare-earth-standard-line-items",
+      "anchorIds": [
+        "rare-earth-line-items-header",
+        "rare-earth-total-line",
+        "rare-earth-total-amount-upper-line",
+        "rare-earth-total-amount-lower-line",
+        "rare-earth-drawer-line"
+      ],
+      "columnIds": ["model", "unit", "count", "price", "amount", "tax_rate", "tax_amount"],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["Layout-table ownership for rare-earth standard line items."]
+  },
+  {
+    "key": "layout.pdf.digital-refined-oil.standard-line-items",
+    "entityType": "layout-region",
+    "name": "Refined-oil standard line-items layout region",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["refined_oil"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-refined-oil",
+      "regionId": "refined-oil-standard-line-items",
+      "anchorIds": [
+        "refined-oil-line-items-header",
+        "refined-oil-total-line",
+        "refined-oil-total-amount-upper-line",
+        "refined-oil-total-amount-lower-line",
+        "refined-oil-drawer-line"
+      ],
+      "columnIds": ["model", "unit", "count", "price", "amount", "tax_rate", "tax_amount"],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["Layout-table ownership for refined-oil standard line items."]
+  },
+  {
+    "key": "capability.pdf.layout.toll",
+    "entityType": "capability",
+    "name": "通行费 PDF 布局表格解析",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["toll"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-toll"
+    },
+    "notes": ["当前已接入通行费公共头部/金额锚点主链，以及明细表头锚点、列边界和跨页表格解析主链。"]
+  },
+  {
+    "key": "layout.pdf.digital-toll.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "通行费公共头部与汇总锚点组",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["toll"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-toll",
+      "anchorIds": [
+        "toll-title-line",
+        "toll-invoice-number-line",
+        "toll-issue-date-line",
+        "toll-seller-name-line",
+        "toll-seller-tax-id-line",
+        "toll-buyer-name-line",
+        "toll-buyer-tax-id-line",
+        "toll-line-items-footer-total",
+        "toll-tax-line",
+        "toll-total-amount-upper-line",
+        "toll-total-amount-lower-line",
+        "toll-line-items-footer-drawer"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["当前用于通行费票头、购销方、金额汇总与开票人的布局锚点主链解析。"]
+  },
+  {
+    "key": "layout.pdf.digital-toll.line-items",
+    "entityType": "layout-region",
+    "name": "Toll line-items layout region",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["toll"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-toll",
+      "regionId": "toll-line-items",
+      "anchorIds": [
+        "toll-line-items-header",
+        "toll-line-items-footer-total",
+        "toll-line-items-footer-remark",
+        "toll-line-items-footer-drawer"
+      ],
+      "columnIds": [
+        "plate_number",
+        "vehicle_type",
+        "travel_date_start",
+        "travel_date_end",
+        "amount",
+        "tax_rate",
+        "tax_amount"
+      ],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["Layout-table ownership for toll line items."]
+  },
+  {
+    "key": "capability.pdf.layout.construction_service",
+    "entityType": "capability",
+    "name": "建筑服务 PDF 布局表格解析",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["construction_service"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-construction-service"
+    },
+    "notes": ["当前已接入建筑服务公共头部/金额锚点主链，以及明细表头锚点、列边界和明细详情同步抽取主链。"]
+  },
+  {
+    "key": "layout.pdf.digital-construction-service.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "建筑服务公共头部与汇总锚点组",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["construction_service"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-construction-service",
+      "anchorIds": [
+        "construction-service-title-line",
+        "construction-service-invoice-number-line",
+        "construction-service-issue-date-line",
+        "construction-service-seller-name-line",
+        "construction-service-seller-tax-id-line",
+        "construction-service-buyer-name-line",
+        "construction-service-buyer-tax-id-line",
+        "construction-service-line-items-footer-total",
+        "construction-service-tax-line",
+        "construction-service-total-amount-upper-line",
+        "construction-service-total-amount-lower-line",
+        "construction-service-line-items-footer-drawer"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["当前用于建筑服务票头、购销方、金额汇总与开票人的布局锚点主链解析。"]
+  },
+  {
+    "key": "layout.pdf.digital-construction-service.line-items",
+    "entityType": "layout-region",
+    "name": "Construction-service line-items layout region",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["construction_service"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-construction-service",
+      "regionId": "construction-service-line-items",
+      "anchorIds": [
+        "construction-service-line-items-header",
+        "construction-service-line-items-footer-total",
+        "construction-service-line-items-footer-remark",
+        "construction-service-line-items-footer-drawer"
+      ],
+      "columnIds": [
+        "occurred_site",
+        "item_name",
+        "amount",
+        "tax_rate",
+        "tax_amount"
+      ],
+      "fieldKeys": ["lineItems", "specificInfo.constructionServices.details"]
+    },
+    "notes": ["Layout-table ownership for construction-service line items and detail rows."]
+  },
+  {
+    "key": "capability.pdf.layout.freight_transport",
+    "entityType": "capability",
+    "name": "货物运输 PDF 布局主链解析",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["freight_transport"],
+    "appliesTo": ["PDF"],
+    "notes": ["当前已接入票头、购销方、金额汇总与开票人的布局锚点主链，以及项目明细区和货物运输信息区的 layout-table 主链解析。"]
+  },
+  {
+    "key": "capability.pdf.layout.passenger_transport",
+    "entityType": "capability",
+    "name": "旅客运输 PDF 布局主链解析",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["passenger_transport"],
+    "appliesTo": ["PDF"],
+    "notes": ["当前已接入票头、购销方、金额汇总与开票人的布局锚点主链，以及项目明细区和旅客运输信息区的 layout-table 主链解析。"]
+  },
+  {
+    "key": "layout.pdf.digital-freight-transport.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "货物运输公共头部与汇总锚点组",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["freight_transport"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-freight-transport",
+      "anchorIds": [
+        "freight-title-number-line",
+        "freight-issue-date-line",
+        "freight-party-name-line",
+        "freight-party-tax-id-line",
+        "freight-footer-total",
+        "freight-total-amount-line",
+        "freight-footer-drawer"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "buyer.name",
+        "buyer.taxId",
+        "seller.name",
+        "seller.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["当前用于货物运输票头、购销方、金额汇总与开票人的布局锚点主链解析。"]
+  },
+  {
+    "key": "layout.pdf.digital-passenger-transport.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "旅客运输公共头部与汇总锚点组",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["passenger_transport"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-passenger-transport",
+      "anchorIds": [
+        "passenger-title-number-line",
+        "passenger-issue-date-line",
+        "passenger-party-name-line",
+        "passenger-party-tax-id-line",
+        "passenger-footer-total",
+        "passenger-total-amount-line",
+        "passenger-footer-drawer"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "buyer.name",
+        "buyer.taxId",
+        "seller.name",
+        "seller.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["当前用于旅客运输票头、购销方、金额汇总与开票人的布局锚点主链解析。"]
+  },
+  {
+    "key": "layout.pdf.digital-freight-transport.freight-project-line-items",
+    "entityType": "layout-region",
+    "name": "货物运输项目明细布局区域",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["freight_transport"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-freight-transport",
+      "regionId": "freight-project-line-items",
+      "anchorIds": ["freight-project-header", "freight-detail-header", "freight-footer-total", "freight-footer-remark", "freight-footer-drawer"],
+      "columnIds": ["unit", "count", "price", "amount", "tax_rate", "tax_amount"]
+    },
+    "notes": ["当前用于抽取货物运输项目区通用 lineItems，命中失败时才降级到文本拆行。"]
+  },
+  {
+    "key": "layout.pdf.digital-freight-transport.freight-service-details",
+    "entityType": "layout-region",
+    "name": "货物运输特定要素布局区域",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["freight_transport"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-freight-transport",
+      "regionId": "freight-service-details",
+      "anchorIds": ["freight-detail-header", "freight-footer-total", "freight-footer-remark", "freight-footer-drawer"],
+      "columnIds": ["transport_no", "departure", "destination", "goods_name"]
+    },
+    "notes": ["当前用于抽取货物运输服务循环列表，并与项目区主链保持同一布局解释器。"]
+  },
+  {
+    "key": "layout.pdf.digital-passenger-transport.passenger-project-line-items",
+    "entityType": "layout-region",
+    "name": "旅客运输项目明细布局区域",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["passenger_transport"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-passenger-transport",
+      "regionId": "passenger-project-line-items",
+      "anchorIds": ["passenger-project-header", "passenger-detail-header", "passenger-footer-total", "passenger-footer-remark", "passenger-footer-drawer"],
+      "columnIds": ["price", "count", "amount", "tax_rate", "tax_amount"]
+    },
+    "notes": ["当前用于抽取旅客运输项目区通用 lineItems，命中失败时才降级到文本拆行。"]
+  },
+  {
+    "key": "layout.pdf.digital-passenger-transport.passenger-transport-details",
+    "entityType": "layout-region",
+    "name": "旅客运输特定要素布局区域",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["passenger_transport"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-passenger-transport",
+      "regionId": "passenger-transport-details",
+      "anchorIds": ["passenger-detail-header", "passenger-footer-total", "passenger-footer-remark", "passenger-footer-drawer"],
+      "columnIds": ["valid_id_number", "travel_date", "departure", "destination", "grade", "vehicle_type"]
+    },
+    "notes": ["当前用于抽取旅客运输服务循环列表，并与项目区主链保持同一布局解释器。"]
+  },
+  {
+    "key": "capability.pdf.layout.real_estate_sale",
+    "entityType": "capability",
+    "name": "不动产销售 PDF 布局主链解析",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["real_estate_sale"],
+    "appliesTo": ["PDF"],
+    "notes": ["当前不动产销售特定字段已优先走 layout-anchor 主链，标准明细已补到 layout-region 主链，文本规则仅保留为降级路径。"]
+  },
+  {
+    "key": "capability.pdf.layout.real_estate_lease",
+    "entityType": "capability",
+    "name": "不动产经营租赁 PDF 布局主链解析",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["real_estate_lease"],
+    "appliesTo": ["PDF"],
+    "notes": ["当前不动产经营租赁特定字段已优先走 layout-anchor 主链，标准明细已补到 layout-region 主链，文本规则仅保留为降级路径。"]
+  },
+  {
+    "key": "capability.pdf.layout.tobacco",
+    "entityType": "capability",
+    "name": "卷烟 PDF profile 主链",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["tobacco"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-tobacco",
+      "recognitionGate": "hidden-label-profile-gate",
+      "hiddenLabel": true,
+      "requiredAnyKeywordScope": "line-item-lines",
+      "allowedRecognitionSignals": ["explicit-templateId", "line-item-goods-keywords"],
+      "blockedRecognitionSignals": ["seller-name-keywords", "remark-keywords", "header-keywords", "label-text"]
+    },
+    "notes": ["当前已具备独立 PDF profile，继续允许通过显式 templateId 或明显商品词进行识别兜底。"]
+  },
+  {
+    "key": "capability.pdf.layout.electronic_tobacco",
+    "entityType": "capability",
+    "name": "电子烟 PDF profile 主链",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["electronic_tobacco"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-electronic-tobacco",
+      "recognitionGate": "hidden-label-profile-gate",
+      "hiddenLabel": true,
+      "requiredAnyKeywordScope": "line-item-lines",
+      "allowedRecognitionSignals": ["explicit-templateId", "line-item-goods-keywords"],
+      "blockedRecognitionSignals": ["seller-name-keywords", "remark-keywords", "header-keywords", "label-text"]
+    },
+    "notes": ["当前已具备独立 PDF profile，继续允许通过显式 templateId 或明显商品词进行识别兜底。"]
+  },
+  {
+    "key": "layout.pdf.digital-tobacco.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "Tobacco public field anchor group",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["tobacco"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-tobacco",
+      "anchorIds": [
+        "tobacco-title-line",
+        "tobacco-invoice-number-line",
+        "tobacco-issue-date-line",
+        "tobacco-seller-name-line",
+        "tobacco-seller-tax-id-line",
+        "tobacco-buyer-name-line",
+        "tobacco-buyer-tax-id-line",
+        "tobacco-total-line",
+        "tobacco-tax-line",
+        "tobacco-total-amount-upper-line",
+        "tobacco-total-amount-lower-line",
+        "tobacco-drawer-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["Layout-anchor ownership for tobacco public header, totals, and drawer fields."]
+  },
+  {
+    "key": "layout.pdf.digital-electronic-tobacco.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "Electronic-tobacco public field anchor group",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["electronic_tobacco"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-electronic-tobacco",
+      "anchorIds": [
+        "electronic-tobacco-title-line",
+        "electronic-tobacco-invoice-number-line",
+        "electronic-tobacco-issue-date-line",
+        "electronic-tobacco-seller-name-line",
+        "electronic-tobacco-seller-tax-id-line",
+        "electronic-tobacco-buyer-name-line",
+        "electronic-tobacco-buyer-tax-id-line",
+        "electronic-tobacco-total-line",
+        "electronic-tobacco-tax-line",
+        "electronic-tobacco-total-amount-upper-line",
+        "electronic-tobacco-total-amount-lower-line",
+        "electronic-tobacco-drawer-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["Layout-anchor ownership for electronic-tobacco public header, totals, and drawer fields."]
+  },
+  {
+    "key": "layout.pdf.digital-tobacco.standard-line-items",
+    "entityType": "layout-region",
+    "name": "Tobacco standard line-items layout region",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["tobacco"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-tobacco",
+      "regionId": "tobacco-standard-line-items",
+      "anchorIds": [
+        "tobacco-line-items-header",
+        "tobacco-remark-line",
+        "tobacco-total-line",
+        "tobacco-total-amount-upper-line",
+        "tobacco-total-amount-lower-line",
+        "tobacco-drawer-line"
+      ],
+      "columnIds": ["model", "unit", "count", "price", "amount", "tax_rate", "tax_amount"],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["Layout-table ownership for tobacco standard line items; profile recognition still relies on explicit templateId or obvious goods keywords."]
+  },
+  {
+    "key": "layout.pdf.digital-electronic-tobacco.standard-line-items",
+    "entityType": "layout-region",
+    "name": "Electronic-tobacco standard line-items layout region",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["electronic_tobacco"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-electronic-tobacco",
+      "regionId": "electronic-tobacco-standard-line-items",
+      "anchorIds": [
+        "electronic-tobacco-line-items-header",
+        "electronic-tobacco-remark-line",
+        "electronic-tobacco-total-line",
+        "electronic-tobacco-total-amount-upper-line",
+        "electronic-tobacco-total-amount-lower-line",
+        "electronic-tobacco-drawer-line"
+      ],
+      "columnIds": ["model", "unit", "count", "price", "amount", "tax_rate", "tax_amount"],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["Layout-table ownership for electronic-tobacco standard line items; profile recognition still relies on explicit templateId or obvious goods keywords."]
+  },
+  {
+    "key": "capability.pdf.layout.vehicle_vessel_tax_collection",
+    "entityType": "capability",
+    "name": "代收车船税 PDF profile 主链",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["vehicle_vessel_tax_collection"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-vehicle-vessel-tax-collection"
+    },
+    "notes": ["当前已具备独立 PDF profile，并可解析代收车船税票面特定字段。"]
+  },
+  {
+    "key": "capability.pdf.layout.tractor_harvester",
+    "entityType": "capability",
+    "name": "拖拉机和联合收割机 PDF profile 主链",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["tractor_harvester"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-tractor-harvester"
+    },
+    "notes": ["当前已具备独立 PDF profile，并可解析发动机号码、底盘号/机架号等特定字段。"]
+  },
+  {
+    "key": "layout.pdf.digital-vehicle-vessel-tax-collection.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "Vehicle-vessel tax collection public field anchor group",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["vehicle_vessel_tax_collection"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-vehicle-vessel-tax-collection",
+      "anchorIds": [
+        "vehicle-vessel-tax-collection-title-line",
+        "vehicle-vessel-tax-collection-invoice-number-line",
+        "vehicle-vessel-tax-collection-issue-date-line",
+        "vehicle-vessel-tax-collection-seller-name-line",
+        "vehicle-vessel-tax-collection-seller-tax-id-line",
+        "vehicle-vessel-tax-collection-buyer-name-line",
+        "vehicle-vessel-tax-collection-buyer-tax-id-line",
+        "vehicle-vessel-tax-collection-total-line",
+        "vehicle-vessel-tax-collection-tax-line",
+        "vehicle-vessel-tax-collection-total-amount-upper-line",
+        "vehicle-vessel-tax-collection-total-amount-lower-line",
+        "vehicle-vessel-tax-collection-drawer-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["Layout-anchor ownership for vehicle-vessel tax collection public header, totals, and drawer fields."]
+  },
+  {
+    "key": "layout.pdf.digital-vehicle-vessel-tax-collection.standard-line-items",
+    "entityType": "layout-region",
+    "name": "Vehicle-vessel tax collection standard line-items layout region",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["vehicle_vessel_tax_collection"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-vehicle-vessel-tax-collection",
+      "regionId": "vehicle-vessel-tax-collection-standard-line-items",
+      "anchorIds": [
+        "vehicle-vessel-tax-collection-line-items-header",
+        "vehicle-vessel-tax-collection-total-line",
+        "vehicle-vessel-tax-collection-total-amount-upper-line",
+        "vehicle-vessel-tax-collection-total-amount-lower-line",
+        "vehicle-vessel-tax-collection-drawer-line"
+      ],
+      "columnIds": ["model", "unit", "count", "price", "amount", "tax_rate", "tax_amount"],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["Layout-table ownership for vehicle-vessel tax collection standard line items."]
+  },
+  {
+    "key": "layout.pdf.digital-tractor-harvester.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "Tractor-harvester public field anchor group",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["tractor_harvester"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-tractor-harvester",
+      "anchorIds": [
+        "tractor-harvester-title-line",
+        "tractor-harvester-invoice-number-line",
+        "tractor-harvester-issue-date-line",
+        "tractor-harvester-seller-name-line",
+        "tractor-harvester-seller-tax-id-line",
+        "tractor-harvester-buyer-name-line",
+        "tractor-harvester-buyer-tax-id-line",
+        "tractor-harvester-total-line",
+        "tractor-harvester-tax-line",
+        "tractor-harvester-total-amount-upper-line",
+        "tractor-harvester-total-amount-lower-line",
+        "tractor-harvester-drawer-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["Layout-anchor ownership for tractor-harvester public header, totals, and drawer fields."]
+  },
+  {
+    "key": "layout.pdf.digital-tractor-harvester.standard-line-items",
+    "entityType": "layout-region",
+    "name": "Tractor-harvester standard line-items layout region",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["tractor_harvester"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-tractor-harvester",
+      "regionId": "tractor-harvester-standard-line-items",
+      "anchorIds": [
+        "tractor-harvester-line-items-header",
+        "tractor-harvester-total-line",
+        "tractor-harvester-total-amount-upper-line",
+        "tractor-harvester-total-amount-lower-line",
+        "tractor-harvester-drawer-line"
+      ],
+      "columnIds": ["model", "unit", "count", "price", "amount", "tax_rate", "tax_amount"],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["Layout-table ownership for tractor-harvester standard line items."]
+  },
+  {
+    "key": "layout.pdf.digital-real-estate-sale.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "Real-estate sale public field anchor group",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["real_estate_sale"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-real-estate-sale",
+      "anchorIds": [
+        "real-estate-sale-title-line",
+        "real-estate-sale-invoice-number-line",
+        "real-estate-sale-issue-date-line",
+        "real-estate-sale-seller-name-line",
+        "real-estate-sale-seller-tax-id-line",
+        "real-estate-sale-buyer-name-line",
+        "real-estate-sale-buyer-tax-id-line",
+        "real-estate-sale-total-line",
+        "real-estate-sale-tax-line",
+        "real-estate-sale-total-amount-upper-line",
+        "real-estate-sale-total-amount-lower-line",
+        "real-estate-sale-drawer-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["Layout-anchor ownership for real-estate sale public header, totals, and drawer fields."]
+  },
+  {
+    "key": "layout.pdf.digital-real-estate-lease.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "Real-estate lease public field anchor group",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["real_estate_lease"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-real-estate-lease",
+      "anchorIds": [
+        "real-estate-lease-title-line",
+        "real-estate-lease-invoice-number-line",
+        "real-estate-lease-issue-date-line",
+        "real-estate-lease-seller-name-line",
+        "real-estate-lease-seller-tax-id-line",
+        "real-estate-lease-buyer-name-line",
+        "real-estate-lease-buyer-tax-id-line",
+        "real-estate-lease-total-line",
+        "real-estate-lease-tax-line",
+        "real-estate-lease-total-amount-upper-line",
+        "real-estate-lease-total-amount-lower-line",
+        "real-estate-lease-drawer-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["Layout-anchor ownership for real-estate lease public header, totals, and drawer fields."]
+  },
+  {
+    "key": "layout.pdf.digital-real-estate-sale.real-estate-sale-fields",
+    "entityType": "layout-anchor-group",
+    "name": "不动产销售特定字段锚点组",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["real_estate_sale"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-real-estate-sale",
+      "anchorIds": [
+        "real-estate-sale-unit-number",
+        "real-estate-sale-unit-number-alt",
+        "real-estate-sale-address",
+        "real-estate-sale-land-project-number",
+        "real-estate-sale-cross-region",
+        "real-estate-sale-approved-tax-price",
+        "real-estate-sale-actual-transaction-amount",
+        "real-estate-sale-actual-transaction-amount-alt",
+        "real-estate-sale-warrant-number",
+        "real-estate-sale-warrant-number-alt",
+        "real-estate-sale-fields-footer"
+      ],
+      "fieldKeys": [
+        "specificInfo.realEstateSales.realEstateUnitNumber",
+        "specificInfo.realEstateSales.realEstateAddress",
+        "specificInfo.realEstateSales.landValueAddedTaxProjectNumber",
+        "specificInfo.realEstateSales.crossRegionIdentifier",
+        "specificInfo.realEstateSales.approvedTaxPrice",
+        "specificInfo.realEstateSales.actualTransactionAmountIncludingTax",
+        "specificInfo.realEstateSales.realEstateWarrantNumber"
+      ]
+    },
+    "notes": ["当前用于从票面标签行直接抽取不动产销售特定字段，字段来源会记录为 layout-anchor。"]
+  },
+  {
+    "key": "layout.pdf.digital-real-estate-lease.real-estate-lease-fields",
+    "entityType": "layout-anchor-group",
+    "name": "不动产经营租赁特定字段锚点组",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["real_estate_lease"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-real-estate-lease",
+      "anchorIds": [
+        "real-estate-lease-address",
+        "real-estate-lease-term",
+        "real-estate-lease-cross-region",
+        "real-estate-lease-warrant-number",
+        "real-estate-lease-warrant-number-alt",
+        "real-estate-lease-plate-number",
+        "real-estate-lease-fields-footer"
+      ],
+      "fieldKeys": [
+        "specificInfo.realEstateLease.realEstateAddress",
+        "specificInfo.realEstateLease.leaseTermBeginsAndEnds",
+        "specificInfo.realEstateLease.crossRegionIdentifier",
+        "specificInfo.realEstateLease.realEstateWarrantNumber",
+        "specificInfo.realEstateLease.plateNumber"
+      ]
+    },
+    "notes": ["当前用于从票面标签行直接抽取不动产经营租赁特定字段，字段来源会记录为 layout-anchor。"]
+  },
+  {
+    "key": "layout.pdf.digital-real-estate-sale.standard-line-items",
+    "entityType": "layout-region",
+    "name": "不动产销售标准明细布局区域",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["real_estate_sale"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-real-estate-sale",
+      "regionId": "real-estate-sale-standard-line-items",
+      "anchorIds": [
+        "real-estate-sale-fields-footer",
+        "real-estate-sale-total-line",
+        "real-estate-sale-total-amount-upper-line",
+        "real-estate-sale-total-amount-lower-line",
+        "real-estate-sale-drawer-line"
+      ],
+      "columnIds": ["model", "unit", "count", "price", "amount", "tax_rate", "tax_amount"],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["当前用于不动产销售标准明细的 layout-region 主链解析。"]
+  },
+  {
+    "key": "layout.pdf.digital-real-estate-lease.standard-line-items",
+    "entityType": "layout-region",
+    "name": "不动产经营租赁标准明细布局区域",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["real_estate_lease"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-real-estate-lease",
+      "regionId": "real-estate-lease-standard-line-items",
+      "anchorIds": [
+        "real-estate-lease-fields-footer",
+        "real-estate-lease-total-line",
+        "real-estate-lease-total-amount-upper-line",
+        "real-estate-lease-total-amount-lower-line",
+        "real-estate-lease-drawer-line"
+      ],
+      "columnIds": ["model", "unit", "count", "price", "amount", "tax_rate", "tax_amount"],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["当前用于不动产经营租赁标准明细的 layout-region 主链解析。"]
+  },
+  {
+    "key": "capability.pdf.layout.digital_special",
+    "entityType": "capability",
+    "name": "基础数电专票 PDF 布局主链",
+    "evidenceStatus": "sample-backed",
+    "invoiceTypes": ["digital_special"],
+    "appliesTo": ["PDF"],
+    "notes": ["当前基础数电专票已切到布局主链，受通用金样本基线保护并稳定走 pdf-layout。"]
+  },
+  {
+    "key": "layout.pdf.base-digital-special.header-fields",
+    "entityType": "layout-anchor-group",
+    "name": "Base digital special header anchor group",
+    "evidenceStatus": "sample-backed",
+    "invoiceTypes": ["digital_special"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "base-digital-special",
+      "anchorIds": [
+        "base-special-title-number-line",
+        "base-special-issue-date-line",
+        "base-special-party-name-line",
+        "base-special-party-tax-id-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "buyer.name",
+        "seller.name",
+        "buyer.taxId",
+        "seller.taxId"
+      ]
+    },
+    "notes": ["Layout-anchor ownership for base digital special header and party fields."]
+  },
+  {
+    "key": "layout.pdf.base-digital-special.standard-line-items",
+    "entityType": "layout-region",
+    "name": "基础数电专票标准明细布局区域",
+    "evidenceStatus": "sample-backed",
+    "invoiceTypes": ["digital_special"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "base-digital-special",
+      "regionId": "base-special-standard-line-items",
+      "anchorIds": ["base-special-line-items-header", "base-special-line-items-total", "base-special-total-amount-line", "base-special-drawer-line"],
+      "columnIds": ["model", "unit", "count", "price", "amount", "tax_rate", "tax_amount"],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["当前用于基础数电专票标准明细的 layout-table 主链解析。"]
+  },
+  {
+    "key": "layout.pdf.base-digital-special.remark-block",
+    "entityType": "layout-region",
+    "name": "基础数电专票备注布局区域",
+    "evidenceStatus": "sample-backed",
+    "invoiceTypes": ["digital_special"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "base-digital-special",
+      "regionId": "base-special-remark-block",
+      "anchorIds": ["base-special-total-amount-line", "base-special-drawer-line"],
+      "columnIds": [],
+      "fieldKeys": ["remarks.remark", "remarks.payee", "remarks.reviewer", "remarks.bankInfos", "remarks.paymentChannel", "remarks.transactionNumber", "additionalInfo.transactionRecords"]
+    },
+    "notes": ["当前用于基础数电专票备注块的 remark-section 主链解析。"]
+  },
+  {
+    "key": "capability.pdf.layout.digital_normal",
+    "entityType": "capability",
+    "name": "基础数电普票 PDF 布局主链",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["digital_normal"],
+    "appliesTo": ["PDF"],
+    "notes": ["当前基础数电普票已补齐锚点、标准表格区与备注区布局资产，布局命中时优先走 pdf-layout 主链。"]
+  },
+  {
+    "key": "layout.pdf.base-digital-normal.header-fields",
+    "entityType": "layout-anchor-group",
+    "name": "Base digital normal header anchor group",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["digital_normal"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "base-digital-normal",
+      "anchorIds": [
+        "base-normal-title-number-line",
+        "base-normal-title-line",
+        "base-normal-invoice-number-line",
+        "base-normal-issue-date-line",
+        "base-normal-party-name-line",
+        "base-normal-party-tax-id-line",
+        "base-normal-seller-name-line",
+        "base-normal-seller-tax-id-line",
+        "base-normal-buyer-name-line",
+        "base-normal-buyer-tax-id-line",
+        "base-normal-tax-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.taxAmount"
+      ]
+    },
+    "notes": ["Layout-anchor ownership for base digital normal header, party, and tax fields."]
+  },
+  {
+    "key": "layout.pdf.base-digital-normal.standard-line-items",
+    "entityType": "layout-region",
+    "name": "基础数电普票标准明细布局区域",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["digital_normal"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "base-digital-normal",
+      "regionId": "base-normal-standard-line-items",
+      "anchorIds": ["base-normal-line-items-header", "base-normal-total-line", "base-normal-total-amount-upper-line", "base-normal-total-amount-lower-line", "base-normal-remark-header", "base-normal-remark-header-split", "base-normal-drawer-line"],
+      "columnIds": ["model", "unit", "count", "price", "amount", "tax_rate", "tax_amount"],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["当前用于基础数电普票标准明细的 layout-table 主链解析。"]
+  },
+  {
+    "key": "layout.pdf.base-digital-normal.remark-block",
+    "entityType": "layout-region",
+    "name": "基础数电普票备注布局区域",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["digital_normal"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "base-digital-normal",
+      "regionId": "base-normal-remark-block",
+      "anchorIds": ["base-normal-remark-header", "base-normal-remark-header-split", "base-normal-drawer-line"],
+      "columnIds": [],
+      "fieldKeys": ["remarks.remark", "remarks.payee", "remarks.reviewer", "remarks.bankInfos", "remarks.paymentChannel", "remarks.transactionNumber", "additionalInfo.transactionRecords"]
+    },
+    "notes": ["当前用于基础数电普票备注块的 remark-section 主链解析。"]
+  },
+  {
+    "key": "capability.pdf.layout.medical_outpatient",
+    "entityType": "capability",
+    "name": "门诊医疗 PDF 布局分区解析",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["medical_outpatient"],
+    "appliesTo": ["PDF"],
+    "notes": ["当前门诊医疗已优先走共享布局解释器的公共头部/金额锚点主链与 table-region 主链，文本规则仅保留为兼容兜底。"]
+  },
+  {
+    "key": "layout.pdf.digital-medical-outpatient.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "门诊医疗公共头部与汇总锚点组",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["medical_outpatient"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-medical-outpatient",
+      "anchorIds": [
+        "outpatient-title-line",
+        "outpatient-invoice-number-line",
+        "outpatient-issue-date-line",
+        "outpatient-seller-name-line",
+        "outpatient-seller-tax-id-line",
+        "outpatient-buyer-name-line",
+        "outpatient-buyer-tax-id-line",
+        "outpatient-total-line",
+        "outpatient-tax-line",
+        "outpatient-total-amount-upper-line",
+        "outpatient-total-amount-lower-line",
+        "outpatient-drawer-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["当前用于门诊医疗票头、购销方、金额汇总与开票人的布局锚点主链解析。"]
+  },
+  {
+    "key": "layout.pdf.digital-medical-outpatient.outpatient-invoice-details",
+    "entityType": "layout-region",
+    "name": "门诊医疗发票明细布局区域",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["medical_outpatient"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-medical-outpatient",
+      "regionId": "outpatient-invoice-details",
+      "anchorIds": ["outpatient-invoice-details-header", "outpatient-province-custom-header", "outpatient-other-details-header"],
+      "columnIds": ["cost_details", "unit", "quantity", "amount", "tax", "other"],
+      "fieldKeys": ["specificInfo.medicalServiceOutpatient.invoiceDetails"]
+    },
+    "notes": ["当前用于门诊票主票 7 列发票明细的布局主链解析。"]
+  },
+  {
+    "key": "layout.pdf.digital-medical-outpatient.outpatient-province-custom-elements",
+    "entityType": "layout-region",
+    "name": "门诊医疗省市自定义要素布局区域",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["medical_outpatient"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-medical-outpatient",
+      "regionId": "outpatient-province-custom-elements",
+      "anchorIds": ["outpatient-province-custom-header", "outpatient-other-details-header"],
+      "columnIds": ["name", "content"],
+      "fieldKeys": ["specificInfo.medicalServiceOutpatient.provinceCustomElements"]
+    },
+    "notes": ["当前用于门诊票省市自定义要素布局主链解析。"]
+  },
+  {
+    "key": "layout.pdf.digital-medical-outpatient.outpatient-other-details",
+    "entityType": "layout-region",
+    "name": "门诊医疗其他明细布局区域",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["medical_outpatient"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-medical-outpatient",
+      "regionId": "outpatient-other-details",
+      "anchorIds": ["outpatient-other-details-header"],
+      "columnIds": ["other", "cost_details", "miis_code"],
+      "fieldKeys": ["specificInfo.medicalServiceOutpatient.otherDetails"]
+    },
+    "notes": ["当前用于门诊票 otherDetails 布局主链解析。"]
+  },
+  {
+    "key": "capability.pdf.layout.medical_inpatient",
+    "entityType": "capability",
+    "name": "住院医疗 PDF 布局分区解析",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["medical_inpatient"],
+    "appliesTo": ["PDF"],
+    "notes": ["当前住院医疗已优先走共享布局解释器的公共头部/金额锚点主链与 table-region 主链，文本规则仅保留为兼容兜底。"]
+  },
+  {
+    "key": "layout.pdf.digital-medical-inpatient.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "住院医疗公共头部与汇总锚点组",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["medical_inpatient"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-medical-inpatient",
+      "anchorIds": [
+        "inpatient-title-line",
+        "inpatient-invoice-number-line",
+        "inpatient-issue-date-line",
+        "inpatient-seller-name-line",
+        "inpatient-seller-tax-id-line",
+        "inpatient-buyer-name-line",
+        "inpatient-buyer-tax-id-line",
+        "inpatient-total-line",
+        "inpatient-tax-line",
+        "inpatient-total-amount-upper-line",
+        "inpatient-total-amount-lower-line",
+        "inpatient-drawer-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["当前用于住院医疗票头、购销方、金额汇总与开票人的布局锚点主链解析。"]
+  },
+  {
+    "key": "layout.pdf.digital-medical-inpatient.inpatient-invoice-details",
+    "entityType": "layout-region",
+    "name": "住院医疗发票明细布局区域",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["medical_inpatient"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-medical-inpatient",
+      "regionId": "inpatient-invoice-details",
+      "anchorIds": ["inpatient-invoice-details-header", "inpatient-province-custom-header", "inpatient-other-details-header", "inpatient-fee-details-header"],
+      "columnIds": ["first_item_name", "first_amount", "first_tax", "first_remark", "second_item_name", "second_amount", "second_tax", "second_remark"],
+      "fieldKeys": ["specificInfo.medicalServicesInpatient.invoiceDetails"]
+    },
+    "notes": ["当前用于住院票主票发票明细布局主链解析。"]
+  },
+  {
+    "key": "layout.pdf.digital-medical-inpatient.inpatient-province-custom-elements",
+    "entityType": "layout-region",
+    "name": "住院医疗省市自定义要素布局区域",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["medical_inpatient"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-medical-inpatient",
+      "regionId": "inpatient-province-custom-elements",
+      "anchorIds": ["inpatient-province-custom-header", "inpatient-other-details-header", "inpatient-fee-details-header"],
+      "columnIds": ["name", "content"],
+      "fieldKeys": ["specificInfo.medicalServicesInpatient.provinceCustomElements"]
+    },
+    "notes": ["当前用于住院票省市自定义要素布局主链解析。"]
+  },
+  {
+    "key": "layout.pdf.digital-medical-inpatient.inpatient-other-details",
+    "entityType": "layout-region",
+    "name": "住院医疗其他明细布局区域",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["medical_inpatient"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-medical-inpatient",
+      "regionId": "inpatient-other-details",
+      "anchorIds": ["inpatient-other-details-header", "inpatient-fee-details-header"],
+      "columnIds": ["remark"],
+      "fieldKeys": ["specificInfo.medicalServicesInpatient.otherDetails"]
+    },
+    "notes": ["当前用于住院票 otherDetails 布局主链解析。"]
+  },
+  {
+    "key": "layout.pdf.digital-medical-inpatient.medical-fee-list-page",
+    "entityType": "layout-region",
+    "name": "住院医疗收费清单页布局区域",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["medical_inpatient"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-medical-inpatient",
+      "regionId": "medical-fee-list-page",
+      "anchorIds": ["medical-fee-list-header", "medical-fee-list-subtotal", "medical-fee-list-payee"],
+      "columnIds": ["quantity", "amount", "tax", "remark"],
+      "fieldKeys": ["specificInfo.medicalServicesInpatient.feeDetails"]
+    },
+    "notes": ["当前用于住院收费清单页布局主链解析。"]
+  },
+  {
+    "key": "capability.pdf.layout.civil_aviation",
+    "entityType": "capability",
+    "name": "民航 PDF profile 头部识别主链",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["civil_aviation"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-civil-aviation"
+    },
+    "notes": ["当前已具备独立 PDF profile，但仅用于头部票种识别与规则联动，专有业务字段继续 blocked。"]
+  },
+  {
+    "key": "capability.pdf.layout.railway",
+    "entityType": "capability",
+    "name": "铁路 PDF profile 头部识别主链",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["railway"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-railway"
+    },
+    "notes": ["当前已具备独立 PDF profile，但仅用于头部票种识别与规则联动，专有业务字段继续 blocked。"]
+  },
+  {
+    "key": "capability.pdf.layout.scrap_product_purchase",
+    "entityType": "capability",
+    "name": "报废产品收购 PDF profile 主链",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["scrap_product_purchase"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-scrap-product-purchase"
+    },
+    "notes": ["当前已具备独立 PDF profile，用于承接报废产品收购票面标签、备注与支付信息解析。"]
+  },
+  {
+    "key": "layout.pdf.digital-scrap-product-purchase.public-fields",
+    "entityType": "layout-anchor-group",
+    "name": "Scrap-product-purchase public field anchor group",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["scrap_product_purchase"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-scrap-product-purchase",
+      "anchorIds": [
+        "scrap-product-purchase-title-line",
+        "scrap-product-purchase-invoice-number-line",
+        "scrap-product-purchase-issue-date-line",
+        "scrap-product-purchase-seller-name-line",
+        "scrap-product-purchase-seller-tax-id-line",
+        "scrap-product-purchase-buyer-name-line",
+        "scrap-product-purchase-buyer-tax-id-line",
+        "scrap-product-purchase-total-line",
+        "scrap-product-purchase-tax-line",
+        "scrap-product-purchase-total-amount-upper-line",
+        "scrap-product-purchase-total-amount-lower-line",
+        "scrap-product-purchase-drawer-line"
+      ],
+      "fieldKeys": [
+        "documentInfo.title",
+        "documentInfo.invoiceNumber",
+        "documentInfo.issueDate",
+        "seller.name",
+        "seller.taxId",
+        "buyer.name",
+        "buyer.taxId",
+        "totals.amountExcludingTax",
+        "totals.taxAmount",
+        "totals.amountIncludingTaxUpper",
+        "totals.amountIncludingTax",
+        "remarks.drawer"
+      ]
+    },
+    "notes": ["Layout-anchor ownership for scrap-product-purchase public header, totals, and drawer fields."]
+  },
+  {
+    "key": "layout.pdf.digital-scrap-product-purchase.standard-line-items",
+    "entityType": "layout-region",
+    "name": "Scrap-product-purchase standard line-items layout region",
+    "evidenceStatus": "example-backed",
+    "invoiceTypes": ["scrap_product_purchase"],
+    "appliesTo": ["PDF"],
+    "attributes": {
+      "profileId": "digital-scrap-product-purchase",
+      "regionId": "scrap-product-purchase-standard-line-items",
+      "anchorIds": [
+        "scrap-product-purchase-line-items-header",
+        "scrap-product-purchase-remark-line",
+        "scrap-product-purchase-total-line",
+        "scrap-product-purchase-total-amount-upper-line",
+        "scrap-product-purchase-total-amount-lower-line",
+        "scrap-product-purchase-drawer-line"
+      ],
+      "columnIds": ["model", "unit", "count", "price", "amount", "tax_rate", "tax_amount"],
+      "fieldKeys": ["lineItems"]
+    },
+    "notes": ["Layout-table ownership for scrap-product-purchase standard line items; the public support boundary still excludes a dedicated XML/OFD specificInfo submodel."]
+  },
+  {
+    "key": "capability.qr.pdf",
+    "entityType": "capability",
+    "name": "PDF 二维码识别",
+    "evidenceStatus": "sample-backed",
+    "appliesTo": ["PDF"],
+    "notes": ["当前 PDF 侧已落地二维码主串解析与 CRC 校验。"]
+  },
+  {
+    "key": "capability.qr.xml",
+    "entityType": "capability",
+    "name": "XML QR structured parity",
+    "evidenceStatus": "example-backed",
+    "appliesTo": ["XML"],
+    "attributes": {
+      "fieldKeys": [
+        "documentInfo.qrInfo.version",
+        "documentInfo.qrInfo.invoiceTypeCode",
+        "documentInfo.qrInfo.invoiceNumber",
+        "documentInfo.qrInfo.amountIncludingTax",
+        "documentInfo.qrInfo.issueDate"
+      ],
+      "pendingFieldKeys": [
+        "documentInfo.qrInfo.invoiceCode",
+        "documentInfo.qrInfo.crc"
+      ],
+      "sourceStrategies": [
+        "xml-derived"
+      ],
+      "specLineRanges": [
+        "5824-5875"
+      ]
+    },
+    "notes": [
+      "XML now directly maps QR core fields from structured invoice fields when visibility can be proven.",
+      "invoiceCode and crc remain evidence-gated and currently stay NOT_VISIBLE on the XML path.",
+      "Internal values without matching xml-derived source records must not widen XML QR visibility."
+    ]
+  },
+  {
+    "key": "capability.qr.ofd",
+    "entityType": "capability",
+    "name": "OFD QR parity and extraction",
+    "evidenceStatus": "example-backed",
+    "appliesTo": ["OFD"],
+    "attributes": {
+      "fieldKeys": [
+        "documentInfo.qrInfo.version",
+        "documentInfo.qrInfo.invoiceTypeCode",
+        "documentInfo.qrInfo.invoiceNumber",
+        "documentInfo.qrInfo.amountIncludingTax",
+        "documentInfo.qrInfo.issueDate"
+      ],
+      "pendingFieldKeys": [
+        "documentInfo.qrInfo.invoiceCode",
+        "documentInfo.qrInfo.crc"
+      ],
+      "sourceStrategies": [
+        "xml-derived",
+        "qr-code"
+      ],
+      "specLineRanges": [
+        "5824-5875"
+      ]
+    },
+    "notes": [
+      "OFD embedded-xml keeps parity with XML for directly mappable QR core fields, and ofd-layout now performs independent QR payload extraction.",
+      "invoiceCode and crc remain evidence-gated until explicit source-visible proof or CRC evidence closure is available.",
+      "ofd-layout-text remains a NOT_VISIBLE QR boundary and must not be promoted by internal fallback values."
+    ]
+  },
+  {
+    "key": "evidence.qr-crc.base-digital-special.gold-baseline",
+    "entityType": "evidence",
+    "name": "基础专票金样本的二维码 CRC 证据门禁",
+    "evidenceStatus": "pending",
+    "notes": ["当前真实样本已锁定二维码主串和票面 CRC，但算法口径仍待补充官方证据或更多稳定样本。"],
+    "attributes": {
+      "sampleId": "base-digital-special-gold-baseline-pdf",
+      "sampleName": "digital-special-gold-baseline.pdf",
+      "profileId": "base-digital-special",
+      "ruleId": "qr-crc-format",
+      "gateDecision": "pending-warn",
+      "specLineRanges": [
+        "5824-5875"
+      ],
+      "promotionConditions": [
+        "official-example-or-spec-evidence",
+        "two-independent-real-samples-across-two-type-codes"
+      ]
+    }
+  }
+]

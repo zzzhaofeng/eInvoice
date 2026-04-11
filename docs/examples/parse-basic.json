@@ -1,0 +1,59 @@
+{
+  "invoice": {
+    "documentInfo": {
+      "invoiceNumber": "24442000000012345678",
+      "issueDate": "2026-04-10",
+      "title": "电子发票（普通发票）",
+      "invoiceTypeCode": "82",
+      "invoiceTypeName": "增值税电子普通发票",
+      "eInvoiceTypeCode": "02",
+      "eInvoiceTypeName": "数字化电子发票（普通发票）",
+      "generalOrSpecialVatCode": "02",
+      "generalOrSpecialVatName": "普通发票",
+      "platformNumber": "12345678901234567890",
+      "qrInfo": {
+        "version": "01",
+        "invoiceTypeCode": "32",
+        "invoiceNumber": "24442000000012345678",
+        "amountIncludingTax": 113.0,
+        "issueDate": "20260410",
+        "crc": "12345678"
+      }
+    },
+    "buyer": {
+      "name": "购方示例有限公司",
+      "taxId": "91420100EXAMPLE01"
+    },
+    "seller": {
+      "name": "销方示例有限公司",
+      "taxId": "91420100EXAMPLE99",
+      "bankName": "中国银行武汉分行",
+      "bankAccount": "420000000000000001"
+    },
+    "totals": {
+      "amountExcludingTax": 100.0,
+      "taxAmount": 13.0,
+      "amountIncludingTax": 113.0,
+      "amountIncludingTaxUpper": "壹佰壹拾叁元整"
+    },
+    "lineItems": [
+      {
+        "serialNumber": "1",
+        "name": "咨询服务",
+        "model": "标准版",
+        "unit": "次",
+        "count": 1,
+        "price": 100.0,
+        "amount": 100.0,
+        "taxRate": 0.13,
+        "taxRateDisplay": "13%",
+        "taxAmount": 13.0
+      }
+    ],
+    "remarks": {
+      "payee": "张三",
+      "reviewer": "李四",
+      "drawer": "王五"
+    }
+  }
+}

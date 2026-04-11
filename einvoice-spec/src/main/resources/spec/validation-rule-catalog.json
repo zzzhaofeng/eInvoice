@@ -1,0 +1,615 @@
+[
+  {
+    "id": "required-common",
+    "description": "票面或结构化来源可见的基础必填字段不能为空。",
+    "severity": "ERROR",
+    "category": "required",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/1、3、4"
+  },
+  {
+    "id": "invoice-number-format",
+    "description": "数电发票号码必须为20位数字，前2位对应年份后2位。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/3、4"
+  },
+  {
+    "id": "issue-date-format",
+    "description": "开票日期应符合规范要求的日期或日期时间格式。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第三章/1.3、第五章/3、4"
+  },
+  {
+    "id": "invoice-type-code-range",
+    "description": "当前仓库中的发票票种代码字段仅承载基础数电票种代码，取值范围为01或02。",
+    "severity": "ERROR",
+    "category": "dictionary",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/3、4"
+  },
+  {
+    "id": "header-invoice-type-dictionary",
+    "description": "XML/OFD 头部 EInvoiceType、GeneralOrSpecialVAT 的代码和名称应成对出现并符合规范字典。",
+    "severity": "ERROR",
+    "category": "dictionary",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/3、4"
+  },
+  {
+    "id": "red-blue-flag-range",
+    "description": "蓝字发票标志取值范围应为0或1。",
+    "severity": "ERROR",
+    "category": "dictionary",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/3、4"
+  },
+  {
+    "id": "amount-balance",
+    "description": "合计金额 + 合计税额 = 价税合计，误差不超过0.01。",
+    "severity": "ERROR",
+    "category": "amount",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "line-item-quantity-price-pair",
+    "description": "数量和单价应同时为空或同时不为空。",
+    "severity": "ERROR",
+    "category": "line-item",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第三章/1.2、第五章/1"
+  },
+  {
+    "id": "line-item-amount-formula",
+    "description": "单价 * 数量 与 金额 的误差应不超过0.01。",
+    "severity": "ERROR",
+    "category": "line-item",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "line-item-amount-sum",
+    "description": "全部商品行不含税金额之和应与票面合计金额一致，误差不超过0.01。",
+    "severity": "ERROR",
+    "category": "line-item",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "line-item-tax-formula",
+    "description": "普通征税场景下，单行不含税金额乘以税率与税额的误差应不超过0.06。",
+    "severity": "WARN",
+    "category": "line-item",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "line-item-tax-calculation-sum",
+    "description": "普通征税场景下，按全部商品行不含税金额与税率计算的税额汇总应与票面税额合计一致，误差不超过1.27。",
+    "severity": "WARN",
+    "category": "line-item",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "line-item-tax-sum",
+    "description": "全部商品行税额之和应与票面税额合计一致，误差不超过1.27。",
+    "severity": "WARN",
+    "category": "line-item",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "line-item-field-format",
+    "description": "发票明细中的序号、项目名称、规格型号、单位、金额、税率、税额、含税金额、商品和服务税收分类编码、对应蓝字发票明细序号应符合规范中的 8/600/150/300/18,2/16,6/19 位长度和数值精度定义。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "line-item-dictionary",
+    "description": "发票明细中的发票行性质取值范围应为 00、01、02；优惠政策标识不为空时取值范围应为 01 到 18。",
+    "severity": "ERROR",
+    "category": "dictionary",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "serial-number-increment",
+    "description": "明细序号应按自然数递增。",
+    "severity": "ERROR",
+    "category": "line-item",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "medical-province-custom-element-count-match",
+    "description": "医疗门诊/住院中的省市自定义要素数量字段应符合 number(2) 整数定义，且与实际列表条数一致。",
+    "severity": "ERROR",
+    "category": "specific-element",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD"],
+    "invoiceTypes": ["medical_outpatient", "medical_inpatient"],
+    "source": "当前规范 第五章/3、4"
+  },
+  {
+    "id": "medical-province-custom-element-name-content-pair",
+    "description": "医疗门诊/住院中的省市自定义要素名称和内容应成对出现，任一栏次非空时另一栏次不能为空。",
+    "severity": "ERROR",
+    "category": "specific-element",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_outpatient", "medical_inpatient"],
+    "source": "当前规范 第三章/3.5、第四章/4.5"
+  },
+  {
+    "id": "medical-org-type-mutual-exclusive",
+    "description": "医疗门诊/住院中的医疗机构类型代码和其他医疗机构类型只能填写一个，不得同时填写。",
+    "severity": "ERROR",
+    "category": "specific-element",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_outpatient", "medical_inpatient"],
+    "source": "当前规范 第三章/3.5、第四章/4.5"
+  },
+  {
+    "id": "medical-insurance-type-mutual-exclusive",
+    "description": "医疗门诊/住院中的医保类型代码和其他医保类型只能填写一个，不得同时填写。",
+    "severity": "ERROR",
+    "category": "specific-element",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_outpatient", "medical_inpatient"],
+    "source": "当前规范 第三章/3.5、第四章/4.5"
+  },
+  {
+    "id": "medical-insurance-type-range",
+    "description": "医疗门诊/住院中的医保类型代码取值范围应为 01、02、03、04、05。",
+    "severity": "ERROR",
+    "category": "dictionary",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_outpatient", "medical_inpatient"],
+    "source": "当前规范 第三章/3.5、第四章/4.5"
+  },
+  {
+    "id": "medical-gender-range",
+    "description": "医疗门诊/住院中的性别代码取值范围应为 1 或 2。",
+    "severity": "ERROR",
+    "category": "dictionary",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_outpatient", "medical_inpatient"],
+    "source": "当前规范 第三章/3.5、第四章/4.5"
+  },
+  {
+    "id": "medical-date-format",
+    "description": "医疗门诊就诊时间应符合 yyyy-MM-dd HH:mm:ss，医疗住院住院时间起和住院时间止应符合 yyyyMMdd。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_outpatient", "medical_inpatient"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "medical-id-field-length",
+    "description": "医疗门诊/住院中的医保编号、患者身份证件类型、患者身份证件号码长度应符合规范中的 varchar 长度定义。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_outpatient", "medical_inpatient"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "medical-basic-field-length",
+    "description": "医疗门诊/住院中的业务流水号、门诊号、病历号、住院号、住院科别、其他医疗机构类型、其他医保类型、患者姓名长度应符合规范中的 varchar 长度定义。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_outpatient", "medical_inpatient"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "medical-payment-amount-format",
+    "description": "医疗门诊/住院中的预缴、补缴、退费及各类支付金额字段应符合规范中的 number(18,4) 定义。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_outpatient", "medical_inpatient"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "medical-list-field-format",
+    "description": "医疗门诊/住院主票发票明细中的项目名称、单位、数量原文、金额、税额，以及省市自定义要素、其他明细、住院收费明细中的序号、文本、金额、税额、税率字段应符合规范中的长度和数值精度定义。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_outpatient", "medical_inpatient"],
+    "source": "当前规范 第五章/1、3"
+  },
+  {
+    "id": "medical-inpatient-fee-detail-quantity-length",
+    "description": "医疗住院收费明细中的 Quantity 原文长度应符合规范中的 varchar(25) 定义；当前统一消费解析后的纯数量原文字段，不直接对“数量/单位”混合展示段做长度判断。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_inpatient"],
+    "source": "当前规范 第五章/3"
+  },
+  {
+    "id": "medical-list-serial-number-check",
+    "description": "医疗门诊/住院各类列表中的序号字段应为正整数，省市自定义要素、其他明细、住院发票明细和住院收费明细序号应从 1 开始按 1 递增。",
+    "severity": "ERROR",
+    "category": "specific-element",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_outpatient", "medical_inpatient"],
+    "source": "当前规范 第五章/3"
+  },
+  {
+    "id": "medical-inpatient-fee-detail-reference-match",
+    "description": "医疗住院收费明细中的住院发票明细序号应可关联到已解析的主票发票明细序号。",
+    "severity": "ERROR",
+    "category": "specific-element",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_inpatient"],
+    "source": "当前规范 第五章/3"
+  },
+  {
+    "id": "medical-inpatient-fee-detail-amount-match",
+    "description": "医疗住院收费明细按住院发票明细序号汇总后的金额、税额应与主票对应发票明细一致。",
+    "severity": "ERROR",
+    "category": "specific-element",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_inpatient"],
+    "source": "当前规范 第五章/3"
+  },
+  {
+    "id": "medical-invoice-detail-amount-sum-match",
+    "description": "医疗门诊/住院主票发票明细金额汇总应与票面合计金额一致。",
+    "severity": "ERROR",
+    "category": "specific-element",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_outpatient", "medical_inpatient"],
+    "source": "当前规范 第五章/1、第三章/3.5、第四章/4.5"
+  },
+  {
+    "id": "medical-invoice-detail-tax-sum-match",
+    "description": "医疗门诊/住院主票发票明细税额汇总应与票面税额合计一致，误差不超过1.27。",
+    "severity": "WARN",
+    "category": "specific-element",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["medical_outpatient", "medical_inpatient"],
+    "source": "当前规范 第五章/1、第三章/3.5、第四章/4.5"
+  },
+  {
+    "id": "party-contact-field-length",
+    "description": "购销方名称、地址、电话、开户行、账号字段长度应符合规范中的 300/60/120/50 位上限定义。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章 通用字段定义"
+  },
+  {
+    "id": "buyer-tax-id-required-for-special",
+    "description": "数电专票购买方纳税人识别号不能为空。",
+    "severity": "ERROR",
+    "category": "party",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["digital_special"],
+    "source": "当前规范 第五章/1、3、4"
+  },
+  {
+    "id": "tax-id-format",
+    "description": "纳税人识别号长度15到20位，由数字和大写字母组成。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/1、3、4"
+  },
+  {
+    "id": "platform-number-field-length",
+    "description": "平台编号长度应符合规范中的 20 位上限定义。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/3、4"
+  },
+  {
+    "id": "construction-service-field-format",
+    "description": "建筑服务中的发生地、项目名称、土地增值税项目编号、跨地（市）标志应符合规范中的 120/80/16/1 位长度定义。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["construction_service"],
+    "source": "当前规范 第五章/3、4"
+  },
+  {
+    "id": "natural-person-buyer-name-suffix",
+    "description": "购买方自然人标志为Y时，购买方名称应以“（个人）”结尾。",
+    "severity": "ERROR",
+    "category": "party",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "specific-element-type-match",
+    "description": "特定要素票种、XML节点和版式标题应相互匹配，不得用基础版样式生成特定要素发票。",
+    "severity": "ERROR",
+    "category": "specific-element",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 规范介绍、第五章/1"
+  },
+  {
+    "id": "generation-context-presence",
+    "description": "执行 FULL_COMPLIANCE 校验时应提供生成上下文；缺少 generationContext 时需要给出提示。",
+    "severity": "WARN",
+    "category": "compliance",
+    "implemented": true,
+    "scope": "FULL_COMPLIANCE",
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "仓库 FULL_COMPLIANCE 扩展规则"
+  },
+  {
+    "id": "xml-version-v4-035",
+    "description": "结构化 XML 主链中的 EInvoice/Version 必须固定为 0.35；比较时忽略空白字符。",
+    "severity": "ERROR",
+    "category": "dictionary",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD"],
+    "invoiceTypes": ["*"],
+    "source": "XML 结构章节与示例"
+  },
+  {
+    "id": "differential-tax-required-fields",
+    "description": "差额征税发票中，差额征税类型代码和扣除额应同时不为空。",
+    "severity": "ERROR",
+    "category": "specific-element",
+    "implemented": true,
+    "scope": "FULL_COMPLIANCE",
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["differential_taxation"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "differential-tax-single-line-only",
+    "description": "差额征税发票明细行只能有一行。",
+    "severity": "ERROR",
+    "category": "specific-element",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["differential_taxation"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "differential-tax-line-tax-formula",
+    "description": "差额征税场景下，首行税额应与含税销售额、扣除额和税率反算结果一致。",
+    "severity": "WARN",
+    "category": "specific-element",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["differential_taxation"],
+    "source": "当前规范 第五章/1"
+  },
+  {
+    "id": "special-tax-rate-display",
+    "description": "不征税、免税、0税率、差额征税等特殊税率场景应满足规范中的税率/税额展示规则。",
+    "severity": "WARN",
+    "category": "tax-display",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第三章/1.5、第五章/1"
+  },
+  {
+    "id": "red-invoice-core-fields",
+    "description": "红字发票确认单编号、对应蓝字发票号码等核心红字字段应完整。",
+    "severity": "ERROR",
+    "category": "red-invoice",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["red_invoice"],
+    "source": "当前规范 第五章/2、4"
+  },
+  {
+    "id": "red-invoice-field-length",
+    "description": "红字发票中的被红冲蓝字数电发票号码、红字发票信息确认单编号长度应符合规范中的 20 位上限定义。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["red_invoice"],
+    "source": "当前规范 第五章/3、4"
+  },
+  {
+    "id": "red-invoice-negative-amount",
+    "description": "红字发票相关金额和税额必须小于0。",
+    "severity": "ERROR",
+    "category": "red-invoice",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["red_invoice"],
+    "source": "当前规范 第五章/2"
+  },
+  {
+    "id": "red-invoice-confirmation-match",
+    "description": "红字发票与红字确认单的关键标识、状态、主要信息和明细信息应一致，并满足可开具条件。",
+    "severity": "ERROR",
+    "category": "red-invoice",
+    "implemented": true,
+    "scope": "FULL_COMPLIANCE",
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["red_invoice"],
+    "source": "当前规范 第五章/2"
+  },
+  {
+    "id": "remark-core-field-length",
+    "description": "备注、收款人姓名、复核人姓名、开票人字段长度应符合规范中的 450/150/75/300 位上限定义。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第五章 通用字段定义"
+  },
+  {
+    "id": "payment-info-remark-rule",
+    "description": "支付渠道和交易单号填写时，应在备注栏按规范顺序单独成行展示。",
+    "severity": "WARN",
+    "category": "remark",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["digital_normal", "digital_special", "scrap_product_purchase", "real_estate_lease", "refined_oil", "agricultural_purchase"],
+    "source": "当前规范 第三章/1.6、当前规范修改说明"
+  },
+  {
+    "id": "bank-info-remark-rule",
+    "description": "购销方银行账号标签开启时，应在备注栏展示购方/销方开户银行和账号。",
+    "severity": "WARN",
+    "category": "remark",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第三章/1.6"
+  },
+  {
+    "id": "remark-layout-order-rule",
+    "description": "备注栏中的结构化内容应符合 当前规范 规定的顺序和分行展示规则。",
+    "severity": "WARN",
+    "category": "remark",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第三章 1.6"
+  },
+  {
+    "id": "label-rule",
+    "description": "差额征税、成品油、XT、农产品收购等特定要素应遵循标签展示或隐藏规则。",
+    "severity": "WARN",
+    "category": "layout",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第三章、当前规范修改说明"
+  },
+  {
+    "id": "vehicle-vessel-tax-total-balance",
+    "description": "代收车船税金额与滞纳金金额之和应与金额合计一致，误差不超过0.01。",
+    "severity": "ERROR",
+    "category": "specific-element",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["vehicle_vessel_tax_collection"],
+    "source": "当前规范 第五章/4、数字化电子（代收车船税）发票版式规则"
+  },
+  {
+    "id": "real-estate-lease-field-format",
+    "description": "不动产经营租赁服务字段长度与租期格式应符合规范定义：产权证书号/不动产地址/租赁期起止/跨地（市）标志分别满足 varchar(28/120)、date(40)、varchar(1)；租赁期起止兼容 XML/OFD 的 yyyy-MM-dd 空格 yyyy-MM-dd，以及当前 PDF 票面展示的 yyyy-MM-dd至yyyy-MM-dd。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["real_estate_lease"],
+    "source": "当前规范 第五章/数字化电子（不动产经营租赁服务）发票版式规则"
+  },
+  {
+    "id": "real-estate-sale-field-format",
+    "description": "不动产销售服务字段长度与金额精度应符合规范定义：产权证书号/不动产地址/不动产单元编码/土地增值税项目编号/跨地（市）标志分别满足 varchar(28/120/28/16/1)，房屋实际成交含税金额和核定计税价格满足 number(18,2)。",
+    "severity": "ERROR",
+    "category": "format",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["real_estate_sale"],
+    "source": "当前规范 第五章/数字化电子（不动产销售服务）发票版式规则"
+  },
+  {
+    "id": "real-estate-sale-approved-tax-price-required-fields",
+    "description": "不动产销售服务按核定计税价格征税时，实际成交含税金额不能为空。",
+    "severity": "ERROR",
+    "category": "specific-element",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["real_estate_sale"],
+    "source": "当前规范 数字化电子（不动产销售服务）发票版式规则"
+  },
+  {
+    "id": "qr-core-fields",
+    "description": "二维码主串的版本、票种、发票号码、价税合计、开票日期和CRC仅在当前来源路径可见时要求成套完整；XML/OFD embedded-xml 只校验 direct-mapped 子集。",
+    "severity": "WARN",
+    "category": "qr",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第六章"
+  },
+  {
+    "id": "qr-crc-format",
+    "description": "二维码CRC仅在当前来源路径可见时校验4位结果格式，并按当前实现校验；真实样本算法口径仍受证据门禁约束。",
+    "severity": "WARN",
+    "category": "qr",
+    "implemented": true,
+    "appliesTo": ["XML", "OFD", "PDF"],
+    "invoiceTypes": ["*"],
+    "source": "当前规范 第六章"
+  }
+]

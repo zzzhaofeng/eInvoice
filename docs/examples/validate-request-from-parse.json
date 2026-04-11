@@ -1,0 +1,34 @@
+{
+  "scope": "DOCUMENT_ONLY",
+  "invoice": {
+    "documentInfo": {
+      "invoiceNumber": "24442000000012345678",
+      "invoiceTypeName": "增值税电子普通发票"
+    },
+    "buyer": {
+      "name": "购方示例有限公司",
+      "taxId": "91420100EXAMPLE01"
+    },
+    "seller": {
+      "name": "销方示例有限公司",
+      "taxId": "91420100EXAMPLE99"
+    },
+    "totals": {
+      "amountExcludingTax": 100.00,
+      "taxAmount": 13.00,
+      "amountIncludingTax": 113.00
+    },
+    "lineItems": [
+      {
+        "serialNumber": "1",
+        "name": "咨询服务",
+        "amount": 100.00,
+        "taxRateDisplay": "13%",
+        "taxAmount": 13.00
+      }
+    ],
+    "remarks": {
+      "drawer": "王五"
+    }
+  }
+}

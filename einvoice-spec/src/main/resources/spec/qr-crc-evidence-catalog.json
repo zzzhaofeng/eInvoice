@@ -1,0 +1,51 @@
+[
+  {
+    "sampleId": "base-digital-special-gold-baseline-pdf",
+    "sampleName": "digital-special-gold-baseline.pdf",
+    "source": "PDF",
+    "rawPayload": "01,31,,24922000000041487378,1122000.00,20240801,,82E6",
+    "observedCrc": "82E6",
+    "invoiceTypeCode": "31",
+    "evidenceStatus": "pending",
+    "note": "真实样本已证明二维码主串可识别，但当前实现算法与票面 CRC 不一致，需继续补证据后再决定是否替换算法。",
+    "attributes": {
+      "ruleId": "qr-crc-format",
+      "gateDecision": "pending-warn",
+      "specLineRanges": [
+        "5824-5875"
+      ],
+      "promotionConditions": [
+        "official-example-or-spec-evidence",
+        "two-independent-real-samples-across-two-type-codes"
+      ]
+    }
+  },
+  {
+    "sampleId": "unit-sample-pdf-qr-23442000000000130159",
+    "sampleName": "sample-with-qr.pdf",
+    "source": "PDF",
+    "rawPayload": "01,32,,23442000000000130159,113.00,20240106,,14B5",
+    "observedCrc": "14B5",
+    "invoiceTypeCode": "32",
+    "evidenceStatus": "implementation-confirmed",
+    "note": "人工构造单测样例，仅用于锁定当前实现行为，不替代真实样本证据。",
+    "attributes": {
+      "gateDecision": "implementation-confirmed",
+      "usage": "unit-test-lock"
+    }
+  },
+  {
+    "sampleId": "unit-sample-validation-qr-23442000000000130160",
+    "sampleName": "validation-unit-sample",
+    "source": "PDF",
+    "rawPayload": "01,32,,23442000000000130160,113.00,20241126,,D32E",
+    "observedCrc": "D32E",
+    "invoiceTypeCode": "32",
+    "evidenceStatus": "implementation-confirmed",
+    "note": "人工构造单测样例，仅用于锁定当前实现行为，不替代真实样本证据。",
+    "attributes": {
+      "gateDecision": "implementation-confirmed",
+      "usage": "unit-test-lock"
+    }
+  }
+]

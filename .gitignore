@@ -1,0 +1,34 @@
+# Build outputs
+**/target/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and runtime artifacts
+runtime/
+*.log
+
+# Local workspace and internal notes
+.workspace/
+CURRENT_CONTEXT.md
+V4_REVIEW.md
+files.txt
+files_utf8.txt
+spec-fitz.txt
+
+# Sample inspection outputs
+*.parse-result.json
+*.layout-lines.txt
+*.pdfbox-text.txt
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp

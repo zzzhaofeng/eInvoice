@@ -1,0 +1,1531 @@
+[
+  {
+    "fieldKey": "documentInfo.invoiceNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='InvoiceNumber']/text()",
+      "//*[local-name()='InvoiceNo']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "documentInfo.issueDate",
+    "mode": "scalar",
+    "valueType": "string",
+    "transform": "date-or-datetime-string",
+    "paths": [
+      "//*[local-name()='IssueTime']/text()",
+      "//*[local-name()='IssueDate']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "documentInfo.invoiceTypeCode",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='InvoiceType']/text()",
+      "//*[local-name()='InvoiceTypeCode']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "documentInfo.invoiceTypeName",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='InvoiceTypeName']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "documentInfo.eInvoiceTypeCode",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='EInvoiceType']/*[local-name()='LabelCode']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "documentInfo.eInvoiceTypeName",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='EInvoiceType']/*[local-name()='LabelName']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "documentInfo.generalOrSpecialVatCode",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='GeneralOrSpecialVAT']/*[local-name()='LabelCode']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "documentInfo.generalOrSpecialVatName",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='GeneralOrSpecialVAT']/*[local-name()='LabelName']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "documentInfo.title",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='InvoiceTitle']/text()",
+      "//*[local-name()='Title']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "documentInfo.redBlueFlag",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='BlueInvoiceFlag']/text()",
+      "//*[local-name()='RedBlueFlag']/text()",
+      "//*[local-name()='RedInvoiceFlag']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "documentInfo.label",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='Label']/text()",
+      "//*[local-name()='Tag']/text()",
+      "//*[local-name()='InvoiceTag']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "seller.name",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SellerName']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "seller.taxId",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SellerTaxID']/text()",
+      "//*[local-name()='SellerTaxNo']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "seller.address",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SellerAddress']/text()",
+      "//*[local-name()='SellerAddr']/text()",
+      "//*[local-name()='SellerAddrTel']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "seller.phone",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SellerTelephone']/text()",
+      "//*[local-name()='SellerPhone']/text()",
+      "//*[local-name()='SellerTel']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "seller.account",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SellerFinancialAccount']/text()",
+      "//*[local-name()='SellerBankAccount']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "buyer.name",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='BuyerName']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "buyer.taxId",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='BuyerTaxID']/text()",
+      "//*[local-name()='BuyerTaxNo']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "buyer.address",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='BuyerAddress']/text()",
+      "//*[local-name()='BuyerAddr']/text()",
+      "//*[local-name()='BuyerAddrTel']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "buyer.phone",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='BuyerTelephone']/text()",
+      "//*[local-name()='BuyerPhone']/text()",
+      "//*[local-name()='BuyerTel']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "buyer.account",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='BuyerFinancialAccount']/text()",
+      "//*[local-name()='BuyerBankAccount']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "buyer.naturalPersonFlag",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='BuyerNaturalPersonFlag']/text()",
+      "//*[local-name()='NaturalPersonFlag']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "totals.amountExcludingTax",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='TaxExclusiveTotalAmount']/text()",
+      "//*[local-name()='TotalAmount']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "totals.taxAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='TaxTotalAmount']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "totals.amountIncludingTax",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='TaxInclusiveTotalAmount']/text()",
+      "//*[local-name()='PriceTaxTotalAmount']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "totals.amountIncludingTaxUpper",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='PriceTaxTotalAmountUpper']/text()",
+      "//*[local-name()='TaxInclusiveTotalAmountUpper']/text()",
+      "//*[local-name()='PriceTaxTotalAmountInWords']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "totals.specialTaxRateDescription",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecialTaxRateDescription']/text()",
+      "//*[local-name()='TaxRateDescription']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "remarks.payee",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='Payee']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "remarks.reviewer",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='Checker']/text()",
+      "//*[local-name()='Reviewer']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "remarks.drawer",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='InvoiceClerk']/text()",
+      "//*[local-name()='Drawer']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "remarks.remark",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='Remark']/text()",
+      "//*[local-name()='Remarks']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "remarks.paymentChannel",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "(//*[local-name()='TransactionRecord']/*[local-name()='PaymentChannel']/text())[1]"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "remarks.transactionNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "(//*[local-name()='TransactionRecord']/*[local-name()='TransactionNumber']/text())[1]"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "documentInfo.platformNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='ptbh']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "specificInfo",
+    "mode": "subtree",
+    "valueType": "object",
+    "paths": [
+      "//*[local-name()='SpecificInformation']"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "specificInfo.constructionServices",
+    "mode": "subtree",
+    "valueType": "object",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='ConstructionServices']",
+      "//*[local-name()='SpecificInformation']/*[local-name()='ConstructionService']"
+    ],
+    "invoiceTypes": ["construction_service"]
+  },
+  {
+    "fieldKey": "specificInfo.constructionServices.occurredSite",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='ConstructionServices']/*[local-name()='OccurredSite']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='ConstructionService']/*[local-name()='OccurredSite']/text()"
+    ],
+    "invoiceTypes": ["construction_service"]
+  },
+  {
+    "fieldKey": "specificInfo.constructionServices.itemName",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='ConstructionServices']/*[local-name()='ItemName']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='ConstructionService']/*[local-name()='ItemName']/text()"
+    ],
+    "invoiceTypes": ["construction_service"]
+  },
+  {
+    "fieldKey": "specificInfo.constructionServices.landValueAddedTaxProjectNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='ConstructionServices']/*[local-name()='LandValueAddedTaxProjectNumber']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='ConstructionService']/*[local-name()='LandValueAddedTaxProjectNumber']/text()"
+    ],
+    "invoiceTypes": ["construction_service"]
+  },
+  {
+    "fieldKey": "specificInfo.constructionServices.crossRegionIdentifier",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='ConstructionServices']/*[local-name()='CrossRegionIdentifier']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='ConstructionService']/*[local-name()='CrossRegionIdentifier']/text()"
+    ],
+    "invoiceTypes": ["construction_service"]
+  },
+  {
+    "fieldKey": "specificInfo.realEstateSales",
+    "mode": "subtree",
+    "valueType": "object",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RealEstateSales']"
+    ],
+    "invoiceTypes": ["real_estate_sale"]
+  },
+  {
+    "fieldKey": "specificInfo.realEstateSales.realEstateWarrantNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RealEstateSales']/*[local-name()='RealEstateWarrantNumber']/text()"
+    ],
+    "invoiceTypes": ["real_estate_sale"]
+  },
+  {
+    "fieldKey": "specificInfo.realEstateSales.realEstateAddress",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RealEstateSales']/*[local-name()='RealEstateAddress']/text()"
+    ],
+    "invoiceTypes": ["real_estate_sale"]
+  },
+  {
+    "fieldKey": "specificInfo.realEstateSales.realEstateUnitNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RealEstateSales']/*[local-name()='RealEstateUnitNumber']/text()"
+    ],
+    "invoiceTypes": ["real_estate_sale"]
+  },
+  {
+    "fieldKey": "specificInfo.realEstateSales.actualTransactionAmountIncludingTax",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RealEstateSales']/*[local-name()='ActualTransactionAmountIncludingTax']/text()"
+    ],
+    "invoiceTypes": ["real_estate_sale"]
+  },
+  {
+    "fieldKey": "specificInfo.realEstateSales.landValueAddedTaxProjectNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RealEstateSales']/*[local-name()='LandValueAddedTaxProjectNumber']/text()"
+    ],
+    "invoiceTypes": ["real_estate_sale"]
+  },
+  {
+    "fieldKey": "specificInfo.realEstateSales.crossRegionIdentifier",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RealEstateSales']/*[local-name()='CrossRegionIdentifier']/text()"
+    ],
+    "invoiceTypes": ["real_estate_sale"]
+  },
+  {
+    "fieldKey": "specificInfo.realEstateSales.approvedTaxPrice",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RealEstateSales']/*[local-name()='ApprovedTaxPrice']/text()"
+    ],
+    "invoiceTypes": ["real_estate_sale"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient",
+    "mode": "subtree",
+    "valueType": "object",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.bizCode",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='BizCode']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='BizCode']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.patientNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='PatientNumber']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='PatientNumber']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.medicalDate",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='MedicalDate']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='MedicalDate']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.orgType",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='OrgType']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='OrgType']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.otherOrgType",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='OtherOrgType']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='OtherOrgType']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.medicalInsuranceType",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='MedicalInsuranceType']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='MedicalInsuranceType']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.otherMedicalInsuranceType",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='OtherMedicalInsuranceType']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='OtherMedicalInsuranceType']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.medicalInsuranceId",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='MedicalInsuranceID']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='MedicalInsuranceId']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='MedicalInsuranceID']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='MedicalInsuranceId']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.gender",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='Gender']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='Gender']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.fundPayAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='FundPayAmount']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='FundPayAmount']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.otherPayAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='OtherPayAmount']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='OtherPayAmount']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.accountPayAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='AccountPayAmount']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='AccountPayAmount']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.ownPayAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='OwnPayAmount']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='OwnPayAmount']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.selfpaymentAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='SelfpaymentAmount']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='SelfpaymentAmount']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.selfpaymentCost",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='SelfpaymentCost']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='SelfpaymentCost']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.patientName",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='PatientName']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='PatientName']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.patientIdType",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='PatientIdType']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='PatientIDType']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='PatientIdType']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='PatientIDType']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.patientIdNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='PatientIdNumber']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='PatientIDNumber']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='PatientIdNumber']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='PatientIDNumber']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.provinceCustomElementCount",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='QuantityOfProvinceCustomElement']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='QuantityOfProvinceCustomElement']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.provinceCustomElements",
+    "mode": "subtree-list",
+    "valueType": "object-list",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='ProvinceCustomElement']",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='ProvinceCustomElement']"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.provinceCustomElements.serialNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='ProvinceCustomElement']/*[local-name()='SerialNumberOfProvinceCustomElement']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='ProvinceCustomElement']/*[local-name()='SerialNumberOfProvinceCustomElement']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.provinceCustomElements.name",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='ProvinceCustomElement']/*[local-name()='NameOfProvinceCustomElement']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='ProvinceCustomElement']/*[local-name()='NameOfProvinceCustomElement']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.provinceCustomElements.content",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='ProvinceCustomElement']/*[local-name()='ContentOfProvinceCustomElement']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='ProvinceCustomElement']/*[local-name()='ContentOfProvinceCustomElement']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.otherDetails",
+    "mode": "subtree-list",
+    "valueType": "object-list",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='OtherDetailsOfOutpatientClinic']",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='OtherDetailsOfOutpatientClinic']"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.otherDetails.detailSerialNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='OtherDetailsOfOutpatientClinic']/*[local-name()='DetailSerialNumber']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='OtherDetailsOfOutpatientClinic']/*[local-name()='DetailSerialNumber']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.otherDetails.other",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='OtherDetailsOfOutpatientClinic']/*[local-name()='Other']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='OtherDetailsOfOutpatientClinic']/*[local-name()='Other']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.otherDetails.costDetails",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='OtherDetailsOfOutpatientClinic']/*[local-name()='CostDetails']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='OtherDetailsOfOutpatientClinic']/*[local-name()='CostDetails']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServiceOutpatient.otherDetails.miisCode",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalService-Outpatient']/*[local-name()='OtherDetailsOfOutpatientClinic']/*[local-name()='MIISCode']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Outpatient']/*[local-name()='OtherDetailsOfOutpatientClinic']/*[local-name()='MIISCode']/text()"
+    ],
+    "invoiceTypes": ["medical_outpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient",
+    "mode": "subtree",
+    "valueType": "object",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.bizCode",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='BizCode']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.caseNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='CaseNumber']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.hospitalizationNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='HospitalizationNumber']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.departmentName",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='DepartmentName']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.inHospitalDate",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='InHospitalDate']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.outHospitalDate",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='OutHospitalDate']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.prepayAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='PrepayAmount']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.rechargeAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='RechargeAmount']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.refundAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='RefundAmount']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.orgType",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='OrgType']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.otherOrgType",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='OtherOrgType']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.medicalInsuranceType",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='MedicalInsuranceType']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.otherMedicalInsuranceType",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='OtherMedicalInsuranceType']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.medicalInsuranceId",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='MedicalInsuranceID']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.gender",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='Gender']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.fundPayAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='FundPayAmount']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.otherPayAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='OtherPayAmount']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.accountPayAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='AccountPayAmount']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.ownPayAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='OwnPayAmount']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.selfpaymentAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='SelfpaymentAmount']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.selfpaymentCost",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='SelfpaymentCost']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.patientName",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='PatientName']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.patientIdType",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='PatientIDType']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.patientIdNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='PatientIDNumber']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.provinceCustomElementCount",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='QuantityOfProvinceCustomElement']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.payerParty",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='PayerParty']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.payee",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='Payee']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.provinceCustomElements",
+    "mode": "subtree-list",
+    "valueType": "object-list",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='ProvinceCustomElement']"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.provinceCustomElements.serialNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='ProvinceCustomElement']/*[local-name()='SerialNumberOfProvinceCustomElement']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.provinceCustomElements.name",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='ProvinceCustomElement']/*[local-name()='NameOfProvinceCustomElement']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.provinceCustomElements.content",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='ProvinceCustomElement']/*[local-name()='ContentOfProvinceCustomElement']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.otherDetails",
+    "mode": "subtree-list",
+    "valueType": "object-list",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='OtherDetailsOfHospitalization']"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.otherDetails.serialNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='OtherDetailsOfHospitalization']/*[local-name()='DetailSerialNumber']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.otherDetails.remark",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='OtherDetailsOfHospitalization']/*[local-name()='Remark']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.feeDetails",
+    "mode": "subtree-list",
+    "valueType": "object-list",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='FeeDetails']"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.feeDetails.hospitalizationChargesDetailedSerialNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='FeeDetails']/*[local-name()='HospitalizationChargesDetailedSerialNumber']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.feeDetails.hospitalInvoiceDetailsSerialNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='FeeDetails']/*[local-name()='HospitalInvoiceDetailsSerialNumber']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.feeDetails.costDetails",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='FeeDetails']/*[local-name()='CostDetails']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.feeDetails.meaUnits",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='FeeDetails']/*[local-name()='MeaUnits']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.feeDetails.quantityDisplay",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='FeeDetails']/*[local-name()='Quantity']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.feeDetails.quantityValueDisplay",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='FeeDetails']/*[local-name()='Quantity']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.feeDetails.quantity",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='FeeDetails']/*[local-name()='Quantity']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.feeDetails.amount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='FeeDetails']/*[local-name()='Amount']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.feeDetails.comTaxAm",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='FeeDetails']/*[local-name()='ComTaxAm']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.feeDetails.taxRateDisplay",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='FeeDetails']/*[local-name()='TaxRate']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.feeDetails.taxRate",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='FeeDetails']/*[local-name()='TaxRate']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.feeDetails.miisCode",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='FeeDetails']/*[local-name()='MIISCode']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.medicalServicesInpatient.feeDetails.remark",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='MedicalServices-Inpatient']/*[local-name()='FeeDetails']/*[local-name()='Remark']/text()"
+    ],
+    "invoiceTypes": ["medical_inpatient"]
+  },
+  {
+    "fieldKey": "specificInfo.freightServices",
+    "mode": "subtree-list",
+    "valueType": "object-list",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='FreightService']",
+      "//*[local-name()='SpecificInformation']/*[local-name()='FreightTransport']"
+    ],
+    "invoiceTypes": ["freight_transport"]
+  },
+  {
+    "fieldKey": "specificInfo.passengerTransportations",
+    "mode": "subtree-list",
+    "valueType": "object-list",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='PassengerTransportation']",
+      "//*[local-name()='SpecificInformation']/*[local-name()='PassengerTransport']"
+    ],
+    "invoiceTypes": ["passenger_transport"]
+  },
+  {
+    "fieldKey": "specificInfo.differentialTaxation",
+    "mode": "subtree",
+    "valueType": "object",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='DifferentialTaxation']"
+    ],
+    "invoiceTypes": ["differential_taxation"]
+  },
+  {
+    "fieldKey": "specificInfo.differentialTaxation.deduction",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='DifferentialTaxation']/*[local-name()='Deduction']/text()"
+    ],
+    "invoiceTypes": ["differential_taxation"]
+  },
+  {
+    "fieldKey": "specificInfo.differentialTaxation.salesIncludingTax",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='DifferentialTaxation']/*[local-name()='SalesIncludingTax']/text()"
+    ],
+    "invoiceTypes": ["differential_taxation"]
+  },
+  {
+    "fieldKey": "specificInfo.redEInvoice",
+    "mode": "subtree",
+    "valueType": "object",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RedEInvoice']"
+    ],
+    "invoiceTypes": ["red_invoice"]
+  },
+  {
+    "fieldKey": "specificInfo.redEInvoice.originalInvoiceCode",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RedEInvoice']/*[local-name()='OriginalInvoiceCode']/text()"
+    ],
+    "invoiceTypes": ["red_invoice"]
+  },
+  {
+    "fieldKey": "specificInfo.redEInvoice.creditNoteNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RedEInvoice']/*[local-name()='CreditNoteNumber']/text()"
+    ],
+    "invoiceTypes": ["red_invoice"]
+  },
+  {
+    "fieldKey": "specificInfo.realEstateLease",
+    "mode": "subtree",
+    "valueType": "object",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RealEstateLease']"
+    ],
+    "invoiceTypes": ["real_estate_lease"]
+  },
+  {
+    "fieldKey": "specificInfo.realEstateLease.realEstateWarrantNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RealEstateLease']/*[local-name()='RealEstateWarrantNumber']/text()"
+    ],
+    "invoiceTypes": ["real_estate_lease"]
+  },
+  {
+    "fieldKey": "specificInfo.realEstateLease.realEstateAddress",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RealEstateLease']/*[local-name()='RealEstateAddress']/text()"
+    ],
+    "invoiceTypes": ["real_estate_lease"]
+  },
+  {
+    "fieldKey": "specificInfo.realEstateLease.leaseTermBeginsAndEnds",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RealEstateLease']/*[local-name()='TheLeaseTermBeginsAndEnds']/text()"
+    ],
+    "invoiceTypes": ["real_estate_lease"]
+  },
+  {
+    "fieldKey": "specificInfo.realEstateLease.crossRegionIdentifier",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RealEstateLease']/*[local-name()='CrossRegionIdentifier']/text()"
+    ],
+    "invoiceTypes": ["real_estate_lease"]
+  },
+  {
+    "fieldKey": "specificInfo.realEstateLease.plateNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='RealEstateLease']/*[local-name()='PlateNumber']/text()"
+    ],
+    "invoiceTypes": ["real_estate_lease"]
+  },
+  {
+    "fieldKey": "specificInfo.taxationOfVehicleAndVesselUseTax",
+    "mode": "subtree",
+    "valueType": "object",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='TaxationOfVehicleAndVesselUseTax']",
+      "//*[local-name()='SpecificInformation']/*[local-name()='VehicleAndVesselTaxCollection']"
+    ],
+    "invoiceTypes": ["vehicle_vessel_tax_collection"]
+  },
+  {
+    "fieldKey": "specificInfo.taxationOfVehicleAndVesselUseTax.policyNo",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='TaxationOfVehicleAndVesselUseTax']/*[local-name()='PolicyNo']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='VehicleAndVesselTaxCollection']/*[local-name()='PolicyNo']/text()"
+    ],
+    "invoiceTypes": ["vehicle_vessel_tax_collection"]
+  },
+  {
+    "fieldKey": "specificInfo.taxationOfVehicleAndVesselUseTax.classNo",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='TaxationOfVehicleAndVesselUseTax']/*[local-name()='ClassNO']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='VehicleAndVesselTaxCollection']/*[local-name()='ClassNO']/text()"
+    ],
+    "invoiceTypes": ["vehicle_vessel_tax_collection"]
+  },
+  {
+    "fieldKey": "specificInfo.taxationOfVehicleAndVesselUseTax.taxPeriod",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='TaxationOfVehicleAndVesselUseTax']/*[local-name()='TaxPeriod']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='VehicleAndVesselTaxCollection']/*[local-name()='TaxPeriod']/text()"
+    ],
+    "invoiceTypes": ["vehicle_vessel_tax_collection"]
+  },
+  {
+    "fieldKey": "specificInfo.taxationOfVehicleAndVesselUseTax.amount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='TaxationOfVehicleAndVesselUseTax']/*[local-name()='Amount']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='VehicleAndVesselTaxCollection']/*[local-name()='Amount']/text()"
+    ],
+    "invoiceTypes": ["vehicle_vessel_tax_collection"]
+  },
+  {
+    "fieldKey": "specificInfo.taxationOfVehicleAndVesselUseTax.lateFeeAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='TaxationOfVehicleAndVesselUseTax']/*[local-name()='LateFeeAmount']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='VehicleAndVesselTaxCollection']/*[local-name()='LateFeeAmount']/text()"
+    ],
+    "invoiceTypes": ["vehicle_vessel_tax_collection"]
+  },
+  {
+    "fieldKey": "specificInfo.taxationOfVehicleAndVesselUseTax.totalAmount",
+    "mode": "scalar",
+    "valueType": "decimal",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='TaxationOfVehicleAndVesselUseTax']/*[local-name()='TotalAmount']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='VehicleAndVesselTaxCollection']/*[local-name()='TotalAmount']/text()"
+    ],
+    "invoiceTypes": ["vehicle_vessel_tax_collection"]
+  },
+  {
+    "fieldKey": "specificInfo.taxationOfVehicleAndVesselUseTax.frameNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='TaxationOfVehicleAndVesselUseTax']/*[local-name()='FrameNumber']/text()",
+      "//*[local-name()='SpecificInformation']/*[local-name()='VehicleAndVesselTaxCollection']/*[local-name()='FrameNumber']/text()"
+    ],
+    "invoiceTypes": ["vehicle_vessel_tax_collection"]
+  },
+  {
+    "fieldKey": "specificInfo.tractorAndHarvester",
+    "mode": "subtree",
+    "valueType": "object",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='TractorandHarvester']"
+    ],
+    "invoiceTypes": ["tractor_harvester"]
+  },
+  {
+    "fieldKey": "specificInfo.tractorAndHarvester.engineCode",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='TractorandHarvester']/*[local-name()='EngineCode']/text()"
+    ],
+    "invoiceTypes": ["tractor_harvester"]
+  },
+  {
+    "fieldKey": "specificInfo.tractorAndHarvester.chassisCode",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='SpecificInformation']/*[local-name()='TractorandHarvester']/*[local-name()='ChassisCode']/text()"
+    ],
+    "invoiceTypes": ["tractor_harvester"]
+  },
+  {
+    "fieldKey": "additionalInfo",
+    "mode": "subtree",
+    "valueType": "object",
+    "paths": [
+      "//*[local-name()='AdditionalInformation']"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "additionalInfo.remark",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='AdditionalInformation']/*[local-name()='Remark']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "additionalInfo.additions",
+    "mode": "subtree-list",
+    "valueType": "object-list",
+    "paths": [
+      "//*[local-name()='AdditionalInformation']/*[local-name()='Additional']"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "additionalInfo.transactionRecords",
+    "mode": "subtree-list",
+    "valueType": "object-list",
+    "paths": [
+      "//*[local-name()='AdditionalInformation']//*[local-name()='TransactionRecord']"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "taxSupervisionInfo",
+    "mode": "subtree",
+    "valueType": "object",
+    "paths": [
+      "//*[local-name()='TaxSupervisionInfo']"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "taxSupervisionInfo.invoiceNumber",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='TaxSupervisionInfo']/*[local-name()='InvoiceNumber']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "taxSupervisionInfo.issueTime",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='TaxSupervisionInfo']/*[local-name()='IssueTime']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "taxSupervisionInfo.taxBureauCode",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='TaxSupervisionInfo']/*[local-name()='TaxBureauCode']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "taxSupervisionInfo.taxBureauName",
+    "mode": "scalar",
+    "valueType": "string",
+    "paths": [
+      "//*[local-name()='TaxSupervisionInfo']/*[local-name()='TaxBureauName']/text()"
+    ],
+    "invoiceTypes": ["*"]
+  },
+  {
+    "fieldKey": "lineItems",
+    "mode": "subtree-list",
+    "valueType": "object-list",
+    "paths": [
+      "//*[local-name()='GoodsInfos']/*"
+    ],
+    "invoiceTypes": ["*"]
+  }
+]

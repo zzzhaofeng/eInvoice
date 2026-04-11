@@ -1,0 +1,252 @@
+﻿{
+  "id": "digital-toll",
+  "name": "Digital Toll Invoice",
+  "description": "Layout-first profile for toll digital-origin PDF invoices under 当前版式与XML规范. 当前主链优先走公共头部/金额锚点与通行费明细表格的 regions + anchors + columns 解析，文本拆行仅保留为降级路径。",
+  "invoiceTypes": [
+    "toll"
+  ],
+  "templateVersion": "4.0.0",
+  "detectionKeywords": [
+    "电子发票",
+    "发票号码",
+    "开票日期",
+    "价税合计",
+    "通行费",
+    "车牌号",
+    "车辆类型",
+    "通行日期起",
+    "通行日期止"
+  ],
+  "anchors": [
+    {
+      "id": "toll-title-line",
+      "type": "text-prefix",
+      "text": "电子发票（普通发票）"
+    },
+    {
+      "id": "toll-invoice-number-line",
+      "type": "text-prefix",
+      "text": "发票号码"
+    },
+    {
+      "id": "toll-issue-date-line",
+      "type": "text-prefix",
+      "text": "开票日期"
+    },
+    {
+      "id": "toll-seller-name-line",
+      "type": "text-prefix",
+      "text": "销售方名称"
+    },
+    {
+      "id": "toll-seller-tax-id-line",
+      "type": "text-prefix",
+      "text": "销售方统一社会信用代码/纳税人识别号"
+    },
+    {
+      "id": "toll-buyer-name-line",
+      "type": "text-prefix",
+      "text": "购买方名称"
+    },
+    {
+      "id": "toll-buyer-tax-id-line",
+      "type": "text-prefix",
+      "text": "购买方统一社会信用代码/纳税人识别号"
+    },
+    {
+      "id": "toll-line-items-header",
+      "type": "text-prefix",
+      "text": "项目名称"
+    },
+    {
+      "id": "toll-tax-line",
+      "type": "text-prefix",
+      "text": "税额"
+    },
+    {
+      "id": "toll-total-amount-upper-line",
+      "type": "text-prefix",
+      "text": "价税合计（大写）"
+    },
+    {
+      "id": "toll-total-amount-lower-line",
+      "type": "text-prefix",
+      "text": "价税合计（小写）"
+    },
+    {
+      "id": "toll-line-items-footer-total",
+      "type": "text-prefix",
+      "text": "合计"
+    },
+    {
+      "id": "toll-line-items-footer-remark",
+      "type": "text-prefix",
+      "text": "备注"
+    },
+    {
+      "id": "toll-line-items-footer-drawer",
+      "type": "text-prefix",
+      "text": "开票人"
+    }
+  ],
+  "regions": [
+    {
+      "id": "toll-line-items",
+      "mode": "table",
+      "pageAnchorIds": [
+        "toll-line-items-header"
+      ],
+      "startAnchorIds": [
+        "toll-line-items-header"
+      ],
+      "endAnchorIds": [
+        "toll-line-items-footer-total",
+        "toll-line-items-footer-remark",
+        "toll-line-items-footer-drawer"
+      ],
+      "columns": [
+        {
+          "id": "plate_number",
+          "keywords": [
+            "车牌号"
+          ]
+        },
+        {
+          "id": "vehicle_type",
+          "keywords": [
+            "车辆类型"
+          ]
+        },
+        {
+          "id": "travel_date_start",
+          "keywords": [
+            "通行日期起"
+          ]
+        },
+        {
+          "id": "travel_date_end",
+          "keywords": [
+            "通行日期止"
+          ]
+        },
+        {
+          "id": "amount",
+          "keywords": [
+            "金额"
+          ]
+        },
+        {
+          "id": "tax_rate",
+          "keywords": [
+            "税率/征收率"
+          ]
+        },
+        {
+          "id": "tax_amount",
+          "keywords": [
+            "税额"
+          ]
+        }
+      ]
+    }
+  ],
+  "fieldRules": [
+    {
+      "fieldKey": "documentInfo.title",
+      "scope": "TEXT",
+      "pattern": "(?m)(?<value>电子发票[（(][^)）\\r\\n]+[)）])"
+    },
+    {
+      "fieldKey": "documentInfo.label",
+      "scope": "TEXT",
+      "pattern": "(?m)^\\s*(?<value>通行费)\\s*$"
+    },
+    {
+      "fieldKey": "documentInfo.invoiceNumber",
+      "scope": "TEXT",
+      "pattern": "发票号码[:：]?\\s*(?<value>\\d{20})"
+    },
+    {
+      "fieldKey": "documentInfo.issueDate",
+      "scope": "TEXT",
+      "pattern": "开票日期[:：]?\\s*(?<value>\\d{4}[年/-]\\d{2}[月/-]\\d{2}日?)"
+    },
+    {
+      "fieldKey": "seller.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "seller.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?销售方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "buyer.name",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?名称[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "buyer.taxId",
+      "scope": "TEXT",
+      "pattern": "[(（]?购买方[)）]?统一社会信用代码/纳税人识别号[:：]?\\s*(?<value>[0-9A-Z]{15,20})"
+    },
+    {
+      "fieldKey": "totals.amountExcludingTax",
+      "scope": "TEXT",
+      "pattern": "合计\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.taxAmount",
+      "scope": "TEXT",
+      "pattern": "税额\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTaxUpper",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]大写[)）]\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "totals.amountIncludingTax",
+      "scope": "TEXT",
+      "pattern": "价税合计[（(]小写[)）]\\s*¥?(?<value>-?\\d+(?:\\.\\d{1,2})?)"
+    },
+    {
+      "fieldKey": "remarks.drawer",
+      "scope": "TEXT",
+      "pattern": "开票人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.payee",
+      "scope": "TEXT",
+      "pattern": "收款人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    },
+    {
+      "fieldKey": "remarks.reviewer",
+      "scope": "TEXT",
+      "pattern": "复核人[:：]?\\s*(?<value>[^\\r\\n]+)"
+    }
+  ],
+  "lineItemStartKeywords": [
+    "项目名称",
+    "应税明细"
+  ],
+  "lineItemEndKeywords": [
+    "合计",
+    "价税合计",
+    "备注",
+    "开票人"
+  ],
+  "unsupportedFields": [
+    "taxSupervisionInfo.*"
+  ],
+  "attributes": {
+    "requiredKeywords": [
+      "车牌号",
+      "车辆类型",
+      "通行日期起",
+      "通行日期止"
+    ]
+  }
+}
+
