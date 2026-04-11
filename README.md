@@ -1,10 +1,19 @@
 # 电子发票解析平台
 
+[![CI](https://github.com/zzzhaofeng/eInvoice/actions/workflows/ci.yml/badge.svg)](https://github.com/zzzhaofeng/eInvoice/actions/workflows/ci.yml)
+[![Release](https://github.com/zzzhaofeng/eInvoice/actions/workflows/release.yml/badge.svg)](https://github.com/zzzhaofeng/eInvoice/actions/workflows/release.yml)
+
 一个面向 `PDF / OFD / XML` 数电发票的统一结构化解析与校验服务。
 
 它的目标不是“每种票维护一套模板脚本”，而是把不同来源的电子发票归一到同一套票面 JSON，再按票种稀疏补充 `specificInfo` 差异字段，方便外部系统稳定接入。
 
 当前基础包名为 `com.zhaofeng.einvoice`。
+
+## 当前发布
+
+- 预览版本：[`v0.1.0-preview.1`](https://github.com/zzzhaofeng/eInvoice/releases/tag/v0.1.0-preview.1)
+- 发布定位：技术预览版
+- 许可定位：`source-available / 非商用许可`
 
 ## 这是什么
 

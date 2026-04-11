@@ -15,6 +15,12 @@
 - 调试页新增“按需附带诊断数据”开关，默认不再强制返回 diagnostics
 - `/validate` 支持直接消费 `/parse` 返回的公开 `invoice` 结构
 - 服务侧补充上传大小限制：`20MB`
+- 补充 GitHub 公开协作文件：
+  - `SECURITY.md`
+  - `CODE_OF_CONDUCT.md`
+  - `Issue Templates`
+  - `Pull Request Template`
+- 新增 GitHub Release 自动发布工作流和首发 Release 文案
 
 ### Changed
 
