@@ -1,0 +1,47 @@
+name: 功能建议
+description: 提交一个能力增强或文档改进建议
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请优先说明需求是否有规范依据，以及它会影响哪些票种、字段或接口约定。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么问题
+      description: 先描述场景和痛点，再描述方案
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 说明你希望的实现方向或文档变更方式
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 规范或证据依据
+      description: 请写出条款、字段名、节点名、样例来源或其他能支撑判断的依据
+      placeholder: 例如：某规范章节、某 XML 节点名、某票种字段示例
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 影响范围
+      options:
+        - PDF
+        - OFD
+        - XML
+        - QR / CRC
+        - SpecificInformation
+        - 文档 / 报表
+        - API / 调试页面
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 可补充兼容性风险、迁移建议、测试建议等

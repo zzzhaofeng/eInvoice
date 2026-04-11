@@ -1,0 +1,53 @@
+name: Bug 报告
+description: 提交一个可复现的问题报告
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请尽量提供最小复现信息。若问题涉及真实票据，请先脱敏。
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题描述
+      description: 清楚描述你遇到的问题和实际表现
+      placeholder: 例如：某类发票在 PDF 主链命中后仍被错误降级
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+      description: 说明你认为应该得到的行为或输出
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 给出尽可能稳定的复现步骤
+      placeholder: |
+        1. 启动服务
+        2. 调用 /api/v1/einvoices/parse
+        3. 观察返回中的字段/告警/降级原因
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: 输入样本说明
+      description: 请说明是 PDF / OFD / XML，是否脱敏，是否可公开
+      placeholder: 例如：脱敏 PDF，数电普通发票，单页
+  - type: textarea
+    id: environment
+    attributes:
+      label: 环境信息
+      description: Java、Maven、系统、分支或提交号等
+      placeholder: 例如：Java 17 / Maven 3.9 / Windows 11 / main@abcdef
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 可补充日志、截图、规范依据、相关字段路径等
